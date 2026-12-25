@@ -1,15 +1,19 @@
 function info = animate_flights(logs, W, file, V, opts)
-%ANIMATE_FLIGHTS  Animated GIF: three drones on the figure of eight with motor thrust bars.
+%ANIMATE_FLIGHTS  Animated GIF: the three controllers side by side, flying through the gust.
 %   info = quadwind.report.animate_flights(logs, W, file, V) for the three flight logs
 %   (quadwind.sim.fly, in the order of quadwind.report.style's controllers) flown through
-%   the wind field W, the GIF file and the vehicle V. Left: the reference in 3D, each drone
-%   drawn from its flown position and attitude (arms enlarged for visibility) with a 3 s
-%   trail, and an arrow while the gust blows. Right: the thrust of each motor as a share of
-%   its limit, red while its command is at a limit.
+%   the wind field W, the GIF file and the vehicle V. One 3D view per controller, all with
+%   the same camera: the reference path, the part flown during the gust, wind streaks while
+%   it blows, and the drone drawn from its flown position and attitude (a shaded model,
+%   quadwind.report.draw_quadrotor, enlarged so it can be seen) with its shadow and a 2.5 s
+%   trail. Above each view, the controller and its live position error; below it, the
+%   thrust of each motor as a share of its limit, red while its command is at a limit.
+%   A timeline at the top marks the gust and the time.
 %   Options (name-value): 'frameStep' simulated seconds per frame (0.2), 'delay' seconds
 %   per frame on playback (0.1, so twice real time), 'height' and 'width' of the GIF in
-%   pixels (450, 880), 'maxBytes' (8e6): if the file is larger the frame step is doubled
-%   and the GIF written again. info has the frame count, frame step and file size.
+%   pixels (520, 960), 'scale' drawing scale of the drones (2.5), 'maxBytes' (8e6): if
+%   the file is larger the frame step and the delay are doubled and the GIF written again.
+%   info has the frame count, frame step, delay and file size.
 arguments
     logs cell
     W struct
@@ -17,8 +21,9 @@ arguments
     V struct
     opts.frameStep (1, 1) double = 0.2
     opts.delay (1, 1) double = 0.1
-    opts.height (1, 1) double = 450
-    opts.width (1, 1) double = 880
+    opts.height (1, 1) double = 520
+    opts.width (1, 1) double = 960
+    opts.scale (1, 1) double = 2.5
     opts.maxBytes (1, 1) double = 8e6
 end
 file = char(file);
@@ -46,109 +51,86 @@ function nFrames = write_gif(logs, W, file, V, step, opts)
 S = quadwind.report.style();
 map = quadwind.report.gif_palette(S);
 fig = figure('WindowStyle', 'normal', 'Units', 'pixels', 'Color', S.surface, ...
-    'Position', [20, 20, opts.width, opts.height]);
+    'Position', [20, 20, opts.width, opts.height], 'Renderer', 'opengl');
 cleanup = onCleanup(@() close(fig));
-ax = axes(fig, 'Position', [0.08, 0.10, 0.55, 0.74]);
-hold(ax, 'on');
-ref = logs{1}.pRef;
-plot3(ax, ref(1, :), ref(2, :), ref(3, :), '--', 'Color', S.reference, 'LineWidth', 1);
-axis(ax, 'equal');
-pad = 1.2;
-xlim(ax, [min(ref(1, :)) - pad, max(ref(1, :)) + pad]);
-ylim(ax, [min(ref(2, :)) - pad, max(ref(2, :)) + pad]);
-zlim(ax, mean(ref(3, :)) + [-1.2, 1.2]);
-view(ax, -32, 30);
-quadwind.report.style_axes(ax, S);
-ax.ZColor = S.tick;
-xlabel(ax, 'East (m)');
-ylabel(ax, 'North (m)');
-zlabel(ax, 'Up (m)');
 n = numel(logs);
-[trail, arms, hub] = deal(gobjects(n, 1));
-for i = 1:n
-    c = S.ctrl(i).color;
-    trail(i) = plot3(ax, NaN, NaN, NaN, '-', 'Color', c, 'LineWidth', 1.2);
-    arms(i) = plot3(ax, NaN, NaN, NaN, '-', 'Color', c, 'LineWidth', 2.4);
-    hub(i) = plot3(ax, NaN, NaN, NaN, 'o', 'Color', c, 'MarkerFaceColor', c, 'MarkerSize', 4);
-end
-lg = legend(ax, trail, {S.ctrl(1:n).label}, 'Orientation', 'horizontal', ...
-    'AutoUpdate', 'off', 'TextColor', S.text, 'Color', S.surface, 'EdgeColor', S.grid);
-lg.Position(1:2) = [0.08, 0.93];
-x0 = [min(ref(1, :)) - 0.8; min(ref(2, :)) - 0.8; max(ref(3, :)) + 0.8];
-arrow = quiver3(ax, x0(1), x0(2), x0(3), 0, 0, 0, 0, 'Color', S.text, 'LineWidth', 2, ...
-    'MaxHeadSize', 0.8, 'Visible', 'off', 'HandleVisibility', 'off');
-arrowText = text(ax, x0(1), x0(2), x0(3) + 0.35, '', 'Color', S.text, ...
-    'FontSize', S.font - 1);
-stamp = title(ax, '', 'Color', S.text, 'FontSize', S.font);
-
-axB = axes(fig, 'Position', [0.69, 0.16, 0.29, 0.66]);
-hold(axB, 'on');
-xb = [1:4, 6:9, 11:14];
-xb = xb(1:4 * n);
-bars = bar(axB, xb, zeros(size(xb)), 0.8, 'FaceColor', 'flat', 'EdgeColor', 'none');
-base = zeros(numel(xb), 3);
-for i = 1:n
-    base(4 * (i - 1) + (1:4), :) = repmat(S.ctrl(i).color, 4, 1);
-end
-bars.CData = base;
-yline(axB, 1, '-', 'Limit', 'Color', S.limit, 'LineWidth', 1.2, ...
-    'LabelHorizontalAlignment', 'left');
-ylim(axB, [0, 1.15]);
-xlim(axB, [0, max(xb) + 1]);
-xticks(axB, 2.5 + 5 * (0:n - 1));
-xticklabels(axB, {'PID', 'LQR', 'MPC'});
-ylabel(axB, 'Motor thrust / limit');
-quadwind.report.style_axes(axB, S);
-title(axB, 'Four motors each', 'Color', S.text, 'FontSize', S.font - 1);
-
 t = logs{1}.t;
 Ts = t(2) - t(1);
 nSteps = min(cellfun(@(L) L.steps, logs));
+ref = logs{1}.pRef(:, 1:nSteps);
+g = zeros(1, nSteps);
+for k = 1:nSteps
+    g(k) = quadwind.wind.gust(t(k), W.gust);
+end
+gMax = max([g, eps]);
+inGust = g > 0.02 * gMax;
+
+[timeText, gustText, marker] = timeline(fig, S, t(1:nSteps), inGust);
+[body, shadow, trail, errText, bars, sc] = deal(cell(1, n));
+xb = 1:4;
+for i = 1:n
+    left = 0.005 + (i - 1) * 0.333;
+    ax = axes(fig, 'Position', [left, 0.27, 0.325, 0.56]);
+    sc{i} = quadwind.report.flight_scene(ax, ref, ref(:, inGust), W.gustDir, 'streaks', 10);
+    c = S.ctrl(i).color;
+    trail{i} = plot3(ax, NaN, NaN, NaN, '-', 'Color', c, 'LineWidth', 2.2);
+    shadow{i} = quadwind.report.draw_quadrotor(ax, V, c, 'shadow', true, 'detail', 14);
+    body{i} = quadwind.report.draw_quadrotor(ax, V, c, 'detail', 14);
+    axL = axes(fig, 'Position', [left, 0.82, 0.325, 0.07]);
+    axis(axL, 'off');
+    xlim(axL, [0, 1]);
+    ylim(axL, [0, 1]);
+    text(axL, 0.5, 0.78, S.ctrl(i).label, 'Color', c, 'FontSize', S.font + 1, ...
+        'FontWeight', 'bold', 'HorizontalAlignment', 'center');
+    errText{i} = text(axL, 0.5, 0.18, '', 'Color', S.tick, 'FontSize', S.font, ...
+        'HorizontalAlignment', 'center');
+    axB = axes(fig, 'Position', [left + 0.075, 0.06, 0.2, 0.17]);
+    hold(axB, 'on');
+    bars{i} = bar(axB, xb, zeros(1, 4), 0.7, 'FaceColor', 'flat', 'EdgeColor', 'none');
+    bars{i}.CData = repmat(c, 4, 1);
+    yline(axB, 1, '-', 'Color', S.limit, 'LineWidth', 1.2);
+    ylim(axB, [0, 1.15]);
+    xlim(axB, [0.3, 4.7]);
+    xticks(axB, xb);
+    xticklabels(axB, {'1', '2', '3', '4'});
+    yticks(axB, [0, 0.5, 1]);
+    quadwind.report.style_axes(axB, S);
+    if i == 1
+        ylabel(axB, {'Motor thrust', '/ limit'});
+    end
+    xlabel(axB, 'Motor');
+end
+
 stride = max(1, round(step / Ts));
 frames = 1:stride:nSteps;
-trailSteps = round(3 / Ts);
-arm = 3 * V.rotorPos';
+trailSteps = round(2.5 / Ts);
 tol = 1e-3 * V.fMax;
 for f = 1:numel(frames)
     k = frames(f);
-    share = zeros(1, numel(xb));
-    colours = base;
     for i = 1:n
         L = logs{i};
         p = L.p(:, k);
         Rb = quadwind.vehicle.quat_to_rot(quadwind.vehicle.euler_to_quat(L.eta(:, k)));
-        tips = p + Rb * arm;
-        xyz = nan(3, 12);
-        for j = 1:4
-            xyz(:, 3 * j - 2) = p;
-            xyz(:, 3 * j - 1) = tips(:, j);
-        end
-        set(arms(i), 'XData', xyz(1, :), 'YData', xyz(2, :), 'ZData', xyz(3, :));
-        set(hub(i), 'XData', p(1), 'YData', p(2), 'ZData', p(3));
+        body{i}.Matrix = quadwind.report.pose_matrix(p, Rb, opts.scale);
+        shadow{i}.Matrix = quadwind.report.pose_matrix(p, Rb, opts.scale, sc{i}.floorZ + 0.003);
         span = max(1, k - trailSteps):k;
-        set(trail(i), 'XData', L.p(1, span), 'YData', L.p(2, span), 'ZData', L.p(3, span));
-        rows = 4 * (i - 1) + (1:4);
-        share(rows) = V.kf * L.omega(:, k)'.^2 / V.fMax;
+        set(trail{i}, 'XData', L.p(1, span), 'YData', L.p(2, span), 'ZData', L.p(3, span));
+        errText{i}.String = sprintf('position error %.2f m', norm(p - L.pRef(:, k)));
+        colours = repmat(S.ctrl(i).color, 4, 1);
         atLimit = L.fCmd(:, k)' >= V.fMax - tol | L.fCmd(:, k)' <= tol;
-        colours(rows(atLimit), :) = repmat(S.limit, sum(atLimit), 1);
+        colours(atLimit, :) = repmat(S.limit, sum(atLimit), 1);
+        bars{i}.YData = V.kf * L.omega(:, k)'.^2 / V.fMax;
+        bars{i}.CData = colours;
+        alpha = 0.65 * g(k) / gMax;
+        set(sc{i}.streakLines, 'EdgeAlpha', max(alpha, 0), 'Visible', on_off(alpha > 0.03));
+        sc{i}.streaks.Matrix = makehgtform('translate', W.gustDir * mod(0.8 * t(k), 0.6));
     end
-    bars.YData = share;
-    bars.CData = colours;
-    g = quadwind.wind.gust(t(k), W.gust);
-    if g > 0.3
-        len = 0.22 * g;
-        set(arrow, 'UData', len * W.gustDir(1), 'VData', len * W.gustDir(2), 'WData', 0, ...
-            'Visible', 'on');
-        arrowText.String = sprintf('Gust %.1f m/s', g);
-    else
-        arrow.Visible = 'off';
-        arrowText.String = '';
-    end
-    stamp.String = sprintf('t = %4.1f s', t(k));
+    marker.XData = t(k);
+    timeText.String = sprintf('t = %4.1f s', t(k));
+    gustText.String = sprintf('gust %3.1f m/s', g(k));
     drawnow;
     frame = getframe(fig);
-    img = frame.cdata;
-    img = quadwind.report.resize_image(img, opts.height, opts.width);
+    img = quadwind.report.resize_image(frame.cdata, opts.height, opts.width);
     ind = rgb2ind(img, map, 'nodither');
     if f == 1
         imwrite(ind, map, file, 'gif', 'LoopCount', Inf, 'DelayTime', opts.delay);
@@ -157,4 +139,34 @@ for f = 1:numel(frames)
     end
 end
 nFrames = numel(frames);
+end
+
+function [timeText, gustText, marker] = timeline(fig, S, t, inGust)
+%TIMELINE  Time axis across the top with the gust window shaded and a moving marker.
+axT = axes(fig, 'Position', [0.16, 0.925, 0.62, 0.04]);
+hold(axT, 'on');
+axis(axT, 'off');
+xlim(axT, [0, t(end)]);
+ylim(axT, [0, 1]);
+tOn = t(find(inGust, 1, 'first'));
+tOff = t(find(inGust, 1, 'last'));
+if ~isempty(tOn)
+    patch(axT, [tOn, tOff, tOff, tOn], [0.1, 0.1, 0.9, 0.9], S.gust, 'EdgeColor', 'none');
+    text(axT, (tOn + tOff) / 2, 0.5, 'gust', 'Color', S.tick, 'FontSize', S.font - 1, ...
+        'HorizontalAlignment', 'center');
+end
+plot(axT, [0, t(end)], [0.5, 0.5], '-', 'Color', S.muted, 'LineWidth', 1.2);
+marker = plot(axT, 0, 0.5, 'o', 'MarkerSize', 8, 'MarkerFaceColor', S.text, ...
+    'MarkerEdgeColor', S.surface);
+timeText = text(axT, -0.02, 0.5, '', 'Units', 'normalized', 'Color', S.text, ...
+    'FontSize', S.font + 1, 'HorizontalAlignment', 'right', 'FontWeight', 'bold');
+gustText = text(axT, 1.02, 0.5, '', 'Units', 'normalized', 'Color', S.text, ...
+    'FontSize', S.font + 1, 'HorizontalAlignment', 'left');
+end
+
+function s = on_off(tf)
+s = 'off';
+if tf
+    s = 'on';
+end
 end
