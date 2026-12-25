@@ -1,0 +1,33 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  style:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install miss_hit==0.9.44
+      - run: mh_style .
+      - run: mh_lint .
+
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: matlab-actions/setup-matlab@v2
+        with:
+          release: R2026b
+          products: Optimization_Toolbox
+      - uses: matlab-actions/run-command@v2
+        with:
+          command: >-
+            addpath('src');
+            results = runtests('tests');
+            disp(table(results));
+            assertSuccess(results);
