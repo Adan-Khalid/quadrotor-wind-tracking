@@ -1,0 +1,37 @@
+{
+  "control_rate_hz": 100,
+  "integrator_substeps": 10,
+  "pid": {
+    "position_natural_frequency_rad_per_s": 2.0,
+    "position_damping": 0.9,
+    "position_integral_fraction": 0.25,
+    "attitude_natural_frequency_rad_per_s": 12.0,
+    "attitude_damping": 0.8,
+    "yaw_natural_frequency_rad_per_s": 4.0,
+    "yaw_damping": 0.9
+  },
+  "lqr": {
+    "bryson_max_state": {
+      "position_m": 0.2,
+      "velocity_m_per_s": 1.0,
+      "angle_rad": 0.3,
+      "rate_rad_per_s": 2.0,
+      "position_integral_m_s": 0.5
+    },
+    "bryson_max_input": {
+      "collective_thrust_N": 8.0,
+      "roll_pitch_torque_N_m": 0.8,
+      "yaw_torque_N_m": 0.1
+    }
+  },
+  "mpc": {
+    "horizon_steps": 20,
+    "terminal_cost": "LQR Riccati solution of the same model",
+    "solver": "quadprog (Optimization Toolbox), condensed QP, warm start from the shifted previous solution",
+    "constraints": "each motor thrust between 0 and its maximum"
+  },
+  "allocation": {
+    "saturation": "clip each motor to its range (all three controllers)",
+    "ablation": "prioritised desaturation for PID and LQR (roll and pitch first)"
+  }
+}
