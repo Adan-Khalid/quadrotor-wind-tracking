@@ -9,7 +9,7 @@ function sc = flight_scene(ax, ref, gustPts, gustDir, opts)
 %   move them) and streakLines (their handles, to fade them).
 %   Options (name-value): 'view' [azimuth, elevation] in degrees ([-35, 24]), 'pad' margin
 %   around the path in m (1.0), 'floorDrop' floor depth below the path in m (1.6),
-%   'streaks' number of wind streaks (12).
+%   'streaks' number of wind streaks (12), 'band' (true) whether to draw the gust band.
 arguments
     ax
     ref (3, :) double
@@ -19,6 +19,7 @@ arguments
     opts.pad (1, 1) double = 1.0
     opts.floorDrop (1, 1) double = 1.6
     opts.streaks (1, 1) double = 12
+    opts.band (1, 1) logical = true
 end
 S = quadwind.report.style();
 hold(ax, 'on');
@@ -37,7 +38,7 @@ for y = ceil(yl(1) / gridStep) * gridStep:gridStep:yl(2)
 end
 plot3(ax, ref(1, :), ref(2, :), floorZ + 0.002 + 0 * ref(1, :), '-', ...
     'Color', [0.80, 0.80, 0.78], 'LineWidth', 1.2);
-if ~isempty(gustPts)
+if ~isempty(gustPts) && opts.band
     plot3(ax, gustPts(1, :), gustPts(2, :), gustPts(3, :), '-', 'Color', S.gust, ...
         'LineWidth', 9);
 end

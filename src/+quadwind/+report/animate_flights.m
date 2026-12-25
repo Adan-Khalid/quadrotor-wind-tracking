@@ -80,9 +80,9 @@ for i = 1:n
     axis(axL, 'off');
     xlim(axL, [0, 1]);
     ylim(axL, [0, 1]);
-    text(axL, 0.5, 0.78, S.ctrl(i).label, 'Color', c, 'FontSize', S.font + 1, ...
+    text(axL, 0.5, 0.78, S.ctrl(i).label, 'Color', c, 'FontSize', S.font + 3, ...
         'FontWeight', 'bold', 'HorizontalAlignment', 'center');
-    errText{i} = text(axL, 0.5, 0.18, '', 'Color', S.tick, 'FontSize', S.font, ...
+    errText{i} = text(axL, 0.5, 0.12, '', 'Color', S.tick, 'FontSize', S.font + 1, ...
         'HorizontalAlignment', 'center');
     axB = axes(fig, 'Position', [left + 0.075, 0.06, 0.2, 0.17]);
     hold(axB, 'on');
@@ -159,9 +159,9 @@ plot(axT, [0, t(end)], [0.5, 0.5], '-', 'Color', S.muted, 'LineWidth', 1.2);
 marker = plot(axT, 0, 0.5, 'o', 'MarkerSize', 8, 'MarkerFaceColor', S.text, ...
     'MarkerEdgeColor', S.surface);
 timeText = text(axT, -0.02, 0.5, '', 'Units', 'normalized', 'Color', S.text, ...
-    'FontSize', S.font + 1, 'HorizontalAlignment', 'right', 'FontWeight', 'bold');
+    'FontSize', S.font + 2, 'HorizontalAlignment', 'right', 'FontWeight', 'bold');
 gustText = text(axT, 1.02, 0.5, '', 'Units', 'normalized', 'Color', S.text, ...
-    'FontSize', S.font + 1, 'HorizontalAlignment', 'left');
+    'FontSize', S.font + 2, 'HorizontalAlignment', 'left');
 end
 
 function s = on_off(tf)

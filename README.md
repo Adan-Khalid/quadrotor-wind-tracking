@@ -8,9 +8,9 @@
 [![Open in MATLAB Online](https://www.mathworks.com/images/responsive/global/open-in-matlab-online.svg)](https://matlab.mathworks.com/open/github/v1?repo=Adan-Khalid/quadrotor-wind-tracking)
 
 <p align="center">
-  <img src="assets/flight.gif" alt="Animation of three simulated quadrotors flying a figure of eight through a gust, with bars for the thrust of each motor that turn red at the motor limit" width="760">
+  <img src="assets/flight.gif" alt="Animation of three shaded 3D quadrotors, one per controller, flying the same figure of eight side by side while wind streaks show a gust blowing across the path; under each drone, bars for the thrust of its four motors turn red at the motor limit" width="760">
 </p>
-<p align="center"><em>The three controllers on the same fast figure of eight through the same gust (twice real time). Right: each motor's thrust as a share of its limit, red while the command is at a limit.</em></p>
+<p align="center"><em>The three controllers on the same fast figure of eight through the same gust, twice real time. Each drone is drawn from its simulated position and attitude, 2.5 times its real size. Under each one: its motors' thrust as a share of the limit, red while the command is at a limit.</em></p>
 
 ## In plain words
 
