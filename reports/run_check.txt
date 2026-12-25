@@ -1,0 +1,10 @@
+PASS  every step finished
+PASS  32 expected tables and figures exist
+PASS  README pictures exist
+PASS  animation is 3.2 MB (limit 8 MB)
+PASS  social preview is 1280 x 640 pixels (1280 x 640 wanted)
+PASS  30 of 30 tests passed
+PASS  calm air: no motor command reached a limit
+PASS  calm air: MPC and LQR RMSE differ by 8.2e-17 m (no bound active, so they must agree)
+NOTE  quadprog returned no solution on 0 control steps in all
+RUN CHECK: PASS (8 checks)

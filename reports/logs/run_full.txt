@@ -1,0 +1,1889 @@
+
+=== run_all('full') started 2026-12-25 22:50:14, MATLAB 2026b, 1 computation thread ===
+code and config hash a46be06af6728c04
+--- design: started
+          <strong>block</strong>                               <strong>quantity</strong>                          <strong>value</strong>         <strong>unit</strong>    
+    <strong>__________________</strong>    <strong>_________________________________________________</strong>    <strong>________</strong>    <strong>___________</strong>
+
+    {'vehicle'       }    {'mass without payload m_0'                     }      2.0643    {'kg'     }
+    {'vehicle'       }    {'centre of mass shift from rotor links'        }      1.8691    {'mm'     }
+    {'vehicle'       }    {'J_xx with rotor point masses'                 }    0.023845    {'kg m^2' }
+    {'vehicle'       }    {'J_yy with rotor point masses'                 }    0.023845    {'kg m^2' }
+    {'vehicle'       }    {'J_zz with rotor point masses'                 }    0.043894    {'kg m^2' }
+    {'vehicle'       }    {'arm length'                                   }     0.24607    {'m'      }
+    {'vehicle'       }    {'maximum thrust per rotor f_max'               }      8.5486    {'N'      }
+    {'vehicle'       }    {'yaw torque per newton of thrust'              }       0.016    {'N m / N'}
+    {'allocation'    }    {'rank of the allocation matrix'                }           4    {0×0 char }
+    {'allocation'    }    {'condition number of the allocation matrix'    }        62.5    {0×0 char }
+    {'trajectory'    }    {'lap length'                                   }      18.292    {'m'      }
+    {'trajectory'    }    {'length along x'                               }           6    {'m'      }
+    {'trajectory'    }    {'width along y'                                }           3    {'m'      }
+    {'trajectory'    }    {'peak speed'                                   }      2.6657    {'m/s'    }
+    {'trajectory'    }    {'peak horizontal acceleration'                 }      2.5167    {'m/s^2'  }
+    {'trajectory'    }    {'peak jerk'                                    }      3.0682    {'m/s^3'  }
+    {'trajectory'    }    {'peak snap'                                    }      3.7551    {'m/s^4'  }
+    {'trajectory'    }    {'peak tilt in calm air'                        }      14.389    {'deg'    }
+    {'payload 0.0 kg'}    {'thrust to weight'                             }      1.6885    {0×0 char }
+    {'payload 0.0 kg'}    {'hover thrust share of maximum'                }     0.59223    {0×0 char }
+    {'payload 0.0 kg'}    {'hover rotor speed'                            }      769.56    {'rad/s'  }
+    {'payload 0.0 kg'}    {'rotor drag coefficient at hover k_d'          }     0.24824    {'N s/m'  }
+    {'payload 0.0 kg'}    {'peak collective thrust share, calm air'       }     0.61224    {0×0 char }
+    {'payload 0.5 kg'}    {'thrust to weight'                             }      1.3593    {0×0 char }
+    {'payload 0.5 kg'}    {'hover thrust share of maximum'                }     0.73567    {0×0 char }
+    {'payload 0.5 kg'}    {'hover rotor speed'                            }      857.71    {'rad/s'  }
+    {'payload 0.5 kg'}    {'rotor drag coefficient at hover k_d'          }     0.27667    {'N s/m'  }
+    {'payload 0.5 kg'}    {'peak collective thrust share, calm air'       }      0.7604    {0×0 char }
+    {'payload 1.0 kg'}    {'thrust to weight'                             }      1.1375    {0×0 char }
+    {'payload 1.0 kg'}    {'hover thrust share of maximum'                }     0.87912    {0×0 char }
+    {'payload 1.0 kg'}    {'hover rotor speed'                            }      937.61    {'rad/s'  }
+    {'payload 1.0 kg'}    {'rotor drag coefficient at hover k_d'          }     0.30245    {'N s/m'  }
+    {'payload 1.0 kg'}    {'peak collective thrust share, calm air'       }     0.90855    {0×0 char }
+    {'choice'        }    {'headline payload (rule in DECISIONS D3)'      }         0.5    {'kg'     }
+    {'wind'          }    {'largest steady side force at full thrust'     }      23.161    {'N'      }
+    {'gust 0 m/s'    }    {'steady drag force in mean wind plus gust'     }     0.83002    {'N'      }
+    {'gust 0 m/s'    }    {'tilt to hold position against it'             }      1.8898    {'deg'    }
+    {'gust 0 m/s'    }    {'peak collective share on the lap in this wind'}     0.76511    {0×0 char }
+    {'gust 3 m/s'    }    {'steady drag force in mean wind plus gust'     }        1.66    {'N'      }
+    {'gust 3 m/s'    }    {'tilt to hold position against it'             }      3.7755    {'deg'    }
+    {'gust 3 m/s'    }    {'peak collective share on the lap in this wind'}     0.77188    {0×0 char }
+    {'gust 6 m/s'    }    {'steady drag force in mean wind plus gust'     }      2.4901    {'N'      }
+    {'gust 6 m/s'    }    {'tilt to hold position against it'             }       5.653    {'deg'    }
+    {'gust 6 m/s'    }    {'peak collective share on the lap in this wind'}     0.77936    {0×0 char }
+    {'gust 9 m/s'    }    {'steady drag force in mean wind plus gust'     }      3.3201    {'N'      }
+    {'gust 9 m/s'    }    {'tilt to hold position against it'             }      7.5185    {'deg'    }
+    {'gust 9 m/s'    }    {'peak collective share on the lap in this wind'}     0.78751    {0×0 char }
+    {'gust 12 m/s'   }    {'steady drag force in mean wind plus gust'     }      4.1501    {'N'      }
+    {'gust 12 m/s'   }    {'tilt to hold position against it'             }       9.368    {'deg'    }
+    {'gust 12 m/s'   }    {'peak collective share on the lap in this wind'}     0.79632    {0×0 char }
+    {'wind'          }    {'headline gust: drag force rise rate'          }      2.4901    {'N/s'    }
+    {'Dryden'        }    {'scale length L_u = L_v'                       }      67.366    {'m'      }
+    {'Dryden'        }    {'scale length L_w'                             }          10    {'m'      }
+    {'Dryden'        }    {'intensity sigma_u = sigma_v'                  }      1.4574    {'m/s'    }
+    {'Dryden'        }    {'intensity sigma_w'                            }     0.77167    {'m/s'    }
+    {'Dryden'        }    {'time constant L_u / V'                        }      22.455    {'s'      }
+    {'Dryden'        }    {'time constant L_w / V'                        }      3.3333    {'s'      }
+    {'PID'           }    {'position kp'                                  }         5.8    {'1/s^2'  }
+    {'PID'           }    {'position kd'                                  }         4.1    {'1/s'    }
+    {'PID'           }    {'position ki'                                  }           2    {'1/s^3'  }
+    {'PID'           }    {'attitude P (outer)'                           }         7.5    {'1/s'    }
+    {'PID'           }    {'roll rate P (inner)'                          }     0.45783    {'N m s'  }
+    {'PID'           }    {'pitch rate P (inner)'                         }     0.45783    {'N m s'  }
+    {'PID'           }    {'yaw kp'                                       }      0.7023    {'N m'    }
+    {'PID'           }    {'yaw kd'                                       }     0.31604    {'N m s'  }
+    {'PID'           }    {'loop separation w_a / w_p'                    }           6    {0×0 char }
+    {'PID'           }    {'motor phase lag at w_a'                       }      16.699    {'deg'    }
+    {'PID'           }    {'hold delay phase lag at w_a'                  }      3.4377    {'deg'    }
+    {'LQR check'     }    {'altitude gain on z (closed form)'             }          40    {'N/m'    }
+    {'LQR check'     }    {'altitude gain on v_z (closed form)'           }      16.406    {'N s/m'  }
+    {'LQR check'     }    {'altitude closed-loop natural frequency'       }      3.9495    {'rad/s'  }
+    {'LQR check'     }    {'altitude closed-loop damping'                 }     0.80993    {0×0 char }
+    {'LQR check'     }    {'yaw gain on psi (closed form)'                }     0.33333    {'N m'    }
+    {'LQR check'     }    {'yaw gain on r (closed form)'                  }     0.17822    {'N m s'  }
+    {'LQR check'     }    {'yaw closed-loop natural frequency'            }      2.7557    {'rad/s'  }
+    {'LQR check'     }    {'yaw closed-loop damping'                      }     0.73669    {0×0 char }
+    {'MPC'           }    {'horizon'                                      }         0.2    {'s'      }
+    {'MPC'           }    {'decision variables'                           }          80    {0×0 char }
+    {'MPC'           }    {'bounds'                                       }         160    {0×0 char }
+    {'MPC'           }    {'condensed Hessian, single precision'          }          25    {'KiB'    }
+    {'MPC'           }    {'multiply-adds for the unconstrained plan'     }        1200    {0×0 char }
+    {'simulation'    }    {'plant step'                                   }           1    {'ms'     }
+    {'simulation'    }    {'fastest plant mode times step'                }        0.08    {0×0 char }
+    {'simulation'    }    {'control steps per flight'                     }        2300    {0×0 char }
+    {'simulation'    }    {'flights in the gust sweep'                    }         450    {0×0 char }
+
+headline payload 0.5 kg
+--- design: done in 0.5 s
+--- tests: started
+Running TestControllers
+.....
+Done TestControllers
+__________
+
+Running TestReport
+...
+Done TestReport
+__________
+
+Running TestRiccati
+.....
+Done TestRiccati
+__________
+
+Running TestTrajectory
+.....
+Done TestTrajectory
+__________
+
+Running TestVehicle
+.....
+Done TestVehicle
+__________
+
+Running TestWind
+.......
+Done TestWind
+__________
+
+tests: 30 passed, 0 failed, 0 incomplete
+--- tests: done in 5.8 s
+--- calm: started
+calm  pid  rmse 0.0171 m  max 0.0230 m  sat 0.000  compute 11.0 us
+calm  lqr  rmse 0.0085 m  max 0.0115 m  sat 0.000  compute 7.0 us
+calm  mpc  rmse 0.0085 m  max 0.0115 m  sat 0.000  compute 11.0 us
+saved paths.png (70 KB)
+--- calm: done in 10.2 s
+--- gust: started
+gust  0.0 seed  201 pid  rmse 0.0322 worst 0.0398 sat 0.000
+gust  0.0 seed  201 lqr  rmse 0.0169 worst 0.0254 sat 0.000
+gust  0.0 seed  201 mpc  rmse 0.0169 worst 0.0254 sat 0.000
+gust  0.0 seed  202 pid  rmse 0.0361 worst 0.0536 sat 0.000
+gust  0.0 seed  202 lqr  rmse 0.0190 worst 0.0336 sat 0.000
+gust  0.0 seed  202 mpc  rmse 0.0190 worst 0.0336 sat 0.000
+gust  0.0 seed  203 pid  rmse 0.0277 worst 0.0440 sat 0.000
+gust  0.0 seed  203 lqr  rmse 0.0151 worst 0.0259 sat 0.000
+gust  0.0 seed  203 mpc  rmse 0.0151 worst 0.0259 sat 0.000
+gust  0.0 seed  204 pid  rmse 0.0321 worst 0.0554 sat 0.000
+gust  0.0 seed  204 lqr  rmse 0.0174 worst 0.0351 sat 0.000
+gust  0.0 seed  204 mpc  rmse 0.0174 worst 0.0351 sat 0.000
+gust  0.0 seed  205 pid  rmse 0.0338 worst 0.0420 sat 0.000
+gust  0.0 seed  205 lqr  rmse 0.0184 worst 0.0276 sat 0.000
+gust  0.0 seed  205 mpc  rmse 0.0184 worst 0.0276 sat 0.000
+gust  0.0 seed  206 pid  rmse 0.0331 worst 0.0477 sat 0.000
+gust  0.0 seed  206 lqr  rmse 0.0191 worst 0.0284 sat 0.000
+gust  0.0 seed  206 mpc  rmse 0.0191 worst 0.0284 sat 0.000
+gust  0.0 seed  207 pid  rmse 0.0447 worst 0.0556 sat 0.000
+gust  0.0 seed  207 lqr  rmse 0.0236 worst 0.0316 sat 0.000
+gust  0.0 seed  207 mpc  rmse 0.0236 worst 0.0316 sat 0.000
+gust  0.0 seed  208 pid  rmse 0.0356 worst 0.0431 sat 0.000
+gust  0.0 seed  208 lqr  rmse 0.0189 worst 0.0240 sat 0.000
+gust  0.0 seed  208 mpc  rmse 0.0189 worst 0.0240 sat 0.000
+gust  0.0 seed  209 pid  rmse 0.0314 worst 0.0694 sat 0.000
+gust  0.0 seed  209 lqr  rmse 0.0191 worst 0.0445 sat 0.000
+gust  0.0 seed  209 mpc  rmse 0.0191 worst 0.0445 sat 0.000
+gust  0.0 seed  210 pid  rmse 0.0346 worst 0.0440 sat 0.000
+gust  0.0 seed  210 lqr  rmse 0.0175 worst 0.0208 sat 0.000
+gust  0.0 seed  210 mpc  rmse 0.0175 worst 0.0208 sat 0.000
+gust  0.0 seed  211 pid  rmse 0.0338 worst 0.0400 sat 0.000
+gust  0.0 seed  211 lqr  rmse 0.0192 worst 0.0252 sat 0.000
+gust  0.0 seed  211 mpc  rmse 0.0192 worst 0.0252 sat 0.000
+gust  0.0 seed  212 pid  rmse 0.0320 worst 0.0352 sat 0.000
+gust  0.0 seed  212 lqr  rmse 0.0168 worst 0.0169 sat 0.000
+gust  0.0 seed  212 mpc  rmse 0.0168 worst 0.0169 sat 0.000
+gust  0.0 seed  213 pid  rmse 0.0310 worst 0.0525 sat 0.000
+gust  0.0 seed  213 lqr  rmse 0.0184 worst 0.0321 sat 0.000
+gust  0.0 seed  213 mpc  rmse 0.0184 worst 0.0321 sat 0.000
+gust  0.0 seed  214 pid  rmse 0.0313 worst 0.0491 sat 0.000
+gust  0.0 seed  214 lqr  rmse 0.0184 worst 0.0306 sat 0.000
+gust  0.0 seed  214 mpc  rmse 0.0184 worst 0.0306 sat 0.000
+gust  0.0 seed  215 pid  rmse 0.0265 worst 0.0390 sat 0.000
+gust  0.0 seed  215 lqr  rmse 0.0153 worst 0.0243 sat 0.000
+gust  0.0 seed  215 mpc  rmse 0.0153 worst 0.0243 sat 0.000
+gust  0.0 seed  216 pid  rmse 0.0284 worst 0.0384 sat 0.000
+gust  0.0 seed  216 lqr  rmse 0.0166 worst 0.0229 sat 0.000
+gust  0.0 seed  216 mpc  rmse 0.0166 worst 0.0229 sat 0.000
+gust  0.0 seed  217 pid  rmse 0.0305 worst 0.0496 sat 0.000
+gust  0.0 seed  217 lqr  rmse 0.0175 worst 0.0307 sat 0.000
+gust  0.0 seed  217 mpc  rmse 0.0175 worst 0.0307 sat 0.000
+gust  0.0 seed  218 pid  rmse 0.0251 worst 0.0383 sat 0.000
+gust  0.0 seed  218 lqr  rmse 0.0144 worst 0.0243 sat 0.000
+gust  0.0 seed  218 mpc  rmse 0.0144 worst 0.0243 sat 0.000
+gust  0.0 seed  219 pid  rmse 0.0395 worst 0.0543 sat 0.000
+gust  0.0 seed  219 lqr  rmse 0.0246 worst 0.0357 sat 0.000
+gust  0.0 seed  219 mpc  rmse 0.0246 worst 0.0357 sat 0.000
+gust  0.0 seed  220 pid  rmse 0.0416 worst 0.0527 sat 0.000
+gust  0.0 seed  220 lqr  rmse 0.0230 worst 0.0339 sat 0.000
+gust  0.0 seed  220 mpc  rmse 0.0230 worst 0.0339 sat 0.000
+gust  0.0 seed  221 pid  rmse 0.0355 worst 0.0748 sat 0.000
+gust  0.0 seed  221 lqr  rmse 0.0195 worst 0.0512 sat 0.000
+gust  0.0 seed  221 mpc  rmse 0.0195 worst 0.0512 sat 0.000
+gust  0.0 seed  222 pid  rmse 0.0309 worst 0.0514 sat 0.000
+gust  0.0 seed  222 lqr  rmse 0.0177 worst 0.0325 sat 0.000
+gust  0.0 seed  222 mpc  rmse 0.0177 worst 0.0325 sat 0.000
+gust  0.0 seed  223 pid  rmse 0.0207 worst 0.0283 sat 0.000
+gust  0.0 seed  223 lqr  rmse 0.0124 worst 0.0177 sat 0.000
+gust  0.0 seed  223 mpc  rmse 0.0124 worst 0.0177 sat 0.000
+gust  0.0 seed  224 pid  rmse 0.0419 worst 0.0474 sat 0.000
+gust  0.0 seed  224 lqr  rmse 0.0220 worst 0.0284 sat 0.000
+gust  0.0 seed  224 mpc  rmse 0.0220 worst 0.0284 sat 0.000
+gust  0.0 seed  225 pid  rmse 0.0336 worst 0.0509 sat 0.000
+gust  0.0 seed  225 lqr  rmse 0.0197 worst 0.0293 sat 0.000
+gust  0.0 seed  225 mpc  rmse 0.0197 worst 0.0293 sat 0.000
+gust  0.0 seed  226 pid  rmse 0.0268 worst 0.0571 sat 0.000
+gust  0.0 seed  226 lqr  rmse 0.0168 worst 0.0338 sat 0.000
+gust  0.0 seed  226 mpc  rmse 0.0168 worst 0.0338 sat 0.000
+gust  0.0 seed  227 pid  rmse 0.0353 worst 0.0704 sat 0.000
+gust  0.0 seed  227 lqr  rmse 0.0206 worst 0.0431 sat 0.000
+gust  0.0 seed  227 mpc  rmse 0.0206 worst 0.0431 sat 0.000
+gust  0.0 seed  228 pid  rmse 0.0509 worst 0.0651 sat 0.000
+gust  0.0 seed  228 lqr  rmse 0.0299 worst 0.0363 sat 0.000
+gust  0.0 seed  228 mpc  rmse 0.0299 worst 0.0363 sat 0.000
+gust  0.0 seed  229 pid  rmse 0.0339 worst 0.0495 sat 0.000
+gust  0.0 seed  229 lqr  rmse 0.0188 worst 0.0294 sat 0.000
+gust  0.0 seed  229 mpc  rmse 0.0188 worst 0.0294 sat 0.000
+gust  0.0 seed  230 pid  rmse 0.0355 worst 0.0480 sat 0.000
+gust  0.0 seed  230 lqr  rmse 0.0200 worst 0.0287 sat 0.000
+gust  0.0 seed  230 mpc  rmse 0.0200 worst 0.0287 sat 0.000
+gust  3.0 seed  201 pid  rmse 0.0451 worst 0.0901 sat 0.000
+gust  3.0 seed  201 lqr  rmse 0.0257 worst 0.0546 sat 0.000
+gust  3.0 seed  201 mpc  rmse 0.0257 worst 0.0546 sat 0.000
+gust  3.0 seed  202 pid  rmse 0.0505 worst 0.0975 sat 0.000
+gust  3.0 seed  202 lqr  rmse 0.0289 worst 0.0619 sat 0.000
+gust  3.0 seed  202 mpc  rmse 0.0289 worst 0.0619 sat 0.000
+gust  3.0 seed  203 pid  rmse 0.0385 worst 0.0827 sat 0.000
+gust  3.0 seed  203 lqr  rmse 0.0220 worst 0.0525 sat 0.000
+gust  3.0 seed  203 mpc  rmse 0.0220 worst 0.0525 sat 0.000
+gust  3.0 seed  204 pid  rmse 0.0454 worst 0.0952 sat 0.000
+gust  3.0 seed  204 lqr  rmse 0.0265 worst 0.0627 sat 0.000
+gust  3.0 seed  204 mpc  rmse 0.0265 worst 0.0627 sat 0.000
+gust  3.0 seed  205 pid  rmse 0.0404 worst 0.0598 sat 0.000
+gust  3.0 seed  205 lqr  rmse 0.0224 worst 0.0390 sat 0.000
+gust  3.0 seed  205 mpc  rmse 0.0224 worst 0.0390 sat 0.000
+gust  3.0 seed  206 pid  rmse 0.0477 worst 0.0854 sat 0.000
+gust  3.0 seed  206 lqr  rmse 0.0290 worst 0.0587 sat 0.000
+gust  3.0 seed  206 mpc  rmse 0.0290 worst 0.0587 sat 0.000
+gust  3.0 seed  207 pid  rmse 0.0553 worst 0.0918 sat 0.000
+gust  3.0 seed  207 lqr  rmse 0.0305 worst 0.0532 sat 0.000
+gust  3.0 seed  207 mpc  rmse 0.0305 worst 0.0532 sat 0.000
+gust  3.0 seed  208 pid  rmse 0.0452 worst 0.0751 sat 0.000
+gust  3.0 seed  208 lqr  rmse 0.0251 worst 0.0501 sat 0.000
+gust  3.0 seed  208 mpc  rmse 0.0251 worst 0.0501 sat 0.000
+gust  3.0 seed  209 pid  rmse 0.0387 worst 0.0917 sat 0.000
+gust  3.0 seed  209 lqr  rmse 0.0243 worst 0.0608 sat 0.000
+gust  3.0 seed  209 mpc  rmse 0.0243 worst 0.0608 sat 0.000
+gust  3.0 seed  210 pid  rmse 0.0493 worst 0.0882 sat 0.000
+gust  3.0 seed  210 lqr  rmse 0.0277 worst 0.0548 sat 0.000
+gust  3.0 seed  210 mpc  rmse 0.0277 worst 0.0548 sat 0.000
+gust  3.0 seed  211 pid  rmse 0.0471 worst 0.0831 sat 0.000
+gust  3.0 seed  211 lqr  rmse 0.0277 worst 0.0532 sat 0.000
+gust  3.0 seed  211 mpc  rmse 0.0277 worst 0.0532 sat 0.000
+gust  3.0 seed  212 pid  rmse 0.0473 worst 0.0919 sat 0.000
+gust  3.0 seed  212 lqr  rmse 0.0274 worst 0.0599 sat 0.000
+gust  3.0 seed  212 mpc  rmse 0.0274 worst 0.0599 sat 0.000
+gust  3.0 seed  213 pid  rmse 0.0470 worst 0.0985 sat 0.000
+gust  3.0 seed  213 lqr  rmse 0.0290 worst 0.0657 sat 0.000
+gust  3.0 seed  213 mpc  rmse 0.0290 worst 0.0657 sat 0.000
+gust  3.0 seed  214 pid  rmse 0.0400 worst 0.0797 sat 0.000
+gust  3.0 seed  214 lqr  rmse 0.0240 worst 0.0524 sat 0.000
+gust  3.0 seed  214 mpc  rmse 0.0240 worst 0.0524 sat 0.000
+gust  3.0 seed  215 pid  rmse 0.0373 worst 0.0785 sat 0.000
+gust  3.0 seed  215 lqr  rmse 0.0221 worst 0.0499 sat 0.000
+gust  3.0 seed  215 mpc  rmse 0.0221 worst 0.0499 sat 0.000
+gust  3.0 seed  216 pid  rmse 0.0427 worst 0.0817 sat 0.000
+gust  3.0 seed  216 lqr  rmse 0.0260 worst 0.0537 sat 0.000
+gust  3.0 seed  216 mpc  rmse 0.0260 worst 0.0537 sat 0.000
+gust  3.0 seed  217 pid  rmse 0.0416 worst 0.0906 sat 0.000
+gust  3.0 seed  217 lqr  rmse 0.0251 worst 0.0605 sat 0.000
+gust  3.0 seed  217 mpc  rmse 0.0251 worst 0.0605 sat 0.000
+gust  3.0 seed  218 pid  rmse 0.0390 worst 0.0863 sat 0.000
+gust  3.0 seed  218 lqr  rmse 0.0239 worst 0.0576 sat 0.000
+gust  3.0 seed  218 mpc  rmse 0.0239 worst 0.0576 sat 0.000
+gust  3.0 seed  219 pid  rmse 0.0508 worst 0.1020 sat 0.000
+gust  3.0 seed  219 lqr  rmse 0.0316 worst 0.0707 sat 0.000
+gust  3.0 seed  219 mpc  rmse 0.0316 worst 0.0707 sat 0.000
+gust  3.0 seed  220 pid  rmse 0.0538 worst 0.0978 sat 0.000
+gust  3.0 seed  220 lqr  rmse 0.0311 worst 0.0685 sat 0.000
+gust  3.0 seed  220 mpc  rmse 0.0311 worst 0.0685 sat 0.000
+gust  3.0 seed  221 pid  rmse 0.0501 worst 0.0998 sat 0.000
+gust  3.0 seed  221 lqr  rmse 0.0293 worst 0.0626 sat 0.000
+gust  3.0 seed  221 mpc  rmse 0.0293 worst 0.0626 sat 0.000
+gust  3.0 seed  222 pid  rmse 0.0479 worst 0.1018 sat 0.000
+gust  3.0 seed  222 lqr  rmse 0.0291 worst 0.0688 sat 0.000
+gust  3.0 seed  222 mpc  rmse 0.0291 worst 0.0688 sat 0.000
+gust  3.0 seed  223 pid  rmse 0.0326 worst 0.0765 sat 0.000
+gust  3.0 seed  223 lqr  rmse 0.0205 worst 0.0504 sat 0.000
+gust  3.0 seed  223 mpc  rmse 0.0205 worst 0.0504 sat 0.000
+gust  3.0 seed  224 pid  rmse 0.0506 worst 0.0858 sat 0.000
+gust  3.0 seed  224 lqr  rmse 0.0277 worst 0.0514 sat 0.000
+gust  3.0 seed  224 mpc  rmse 0.0277 worst 0.0514 sat 0.000
+gust  3.0 seed  225 pid  rmse 0.0497 worst 0.0986 sat 0.000
+gust  3.0 seed  225 lqr  rmse 0.0304 worst 0.0635 sat 0.000
+gust  3.0 seed  225 mpc  rmse 0.0304 worst 0.0635 sat 0.000
+gust  3.0 seed  226 pid  rmse 0.0376 worst 0.0701 sat 0.000
+gust  3.0 seed  226 lqr  rmse 0.0239 worst 0.0464 sat 0.000
+gust  3.0 seed  226 mpc  rmse 0.0239 worst 0.0464 sat 0.000
+gust  3.0 seed  227 pid  rmse 0.0506 worst 0.1069 sat 0.000
+gust  3.0 seed  227 lqr  rmse 0.0309 worst 0.0676 sat 0.000
+gust  3.0 seed  227 mpc  rmse 0.0309 worst 0.0676 sat 0.000
+gust  3.0 seed  228 pid  rmse 0.0555 worst 0.1011 sat 0.000
+gust  3.0 seed  228 lqr  rmse 0.0324 worst 0.0708 sat 0.000
+gust  3.0 seed  228 mpc  rmse 0.0324 worst 0.0708 sat 0.000
+gust  3.0 seed  229 pid  rmse 0.0462 worst 0.0883 sat 0.000
+gust  3.0 seed  229 lqr  rmse 0.0270 worst 0.0571 sat 0.000
+gust  3.0 seed  229 mpc  rmse 0.0270 worst 0.0571 sat 0.000
+gust  3.0 seed  230 pid  rmse 0.0508 worst 0.0994 sat 0.000
+gust  3.0 seed  230 lqr  rmse 0.0304 worst 0.0656 sat 0.000
+gust  3.0 seed  230 mpc  rmse 0.0304 worst 0.0656 sat 0.000
+gust  6.0 seed  201 pid  rmse 0.0680 worst 0.1525 sat 0.000
+gust  6.0 seed  201 lqr  rmse 0.0414 worst 0.1002 sat 0.000
+gust  6.0 seed  201 mpc  rmse 0.0414 worst 0.1002 sat 0.000
+gust  6.0 seed  202 pid  rmse 0.0736 worst 0.1585 sat 0.000
+gust  6.0 seed  202 lqr  rmse 0.0447 worst 0.1055 sat 0.000
+gust  6.0 seed  202 mpc  rmse 0.0447 worst 0.1055 sat 0.000
+gust  6.0 seed  203 pid  rmse 0.0617 worst 0.1461 sat 0.000
+gust  6.0 seed  203 lqr  rmse 0.0378 worst 0.0977 sat 0.000
+gust  6.0 seed  203 mpc  rmse 0.0378 worst 0.0977 sat 0.000
+gust  6.0 seed  204 pid  rmse 0.0684 worst 0.1585 sat 0.000
+gust  6.0 seed  204 lqr  rmse 0.0422 worst 0.1082 sat 0.000
+gust  6.0 seed  204 mpc  rmse 0.0422 worst 0.1082 sat 0.000
+gust  6.0 seed  205 pid  rmse 0.0608 worst 0.1206 sat 0.000
+gust  6.0 seed  205 lqr  rmse 0.0366 worst 0.0784 sat 0.000
+gust  6.0 seed  205 mpc  rmse 0.0366 worst 0.0784 sat 0.000
+gust  6.0 seed  206 pid  rmse 0.0711 worst 0.1482 sat 0.000
+gust  6.0 seed  206 lqr  rmse 0.0447 worst 0.1026 sat 0.000
+gust  6.0 seed  206 mpc  rmse 0.0447 worst 0.1026 sat 0.000
+gust  6.0 seed  207 pid  rmse 0.0755 worst 0.1510 sat 0.000
+gust  6.0 seed  207 lqr  rmse 0.0444 worst 0.0945 sat 0.000
+gust  6.0 seed  207 mpc  rmse 0.0444 worst 0.0945 sat 0.000
+gust  6.0 seed  208 pid  rmse 0.0666 worst 0.1340 sat 0.000
+gust  6.0 seed  208 lqr  rmse 0.0399 worst 0.0874 sat 0.000
+gust  6.0 seed  208 mpc  rmse 0.0399 worst 0.0874 sat 0.000
+gust  6.0 seed  209 pid  rmse 0.0604 worst 0.1382 sat 0.000
+gust  6.0 seed  209 lqr  rmse 0.0388 worst 0.0956 sat 0.000
+gust  6.0 seed  209 mpc  rmse 0.0388 worst 0.0956 sat 0.000
+gust  6.0 seed  210 pid  rmse 0.0723 worst 0.1505 sat 0.000
+gust  6.0 seed  210 lqr  rmse 0.0437 worst 0.0984 sat 0.000
+gust  6.0 seed  210 mpc  rmse 0.0437 worst 0.0984 sat 0.000
+gust  6.0 seed  211 pid  rmse 0.0699 worst 0.1424 sat 0.000
+gust  6.0 seed  211 lqr  rmse 0.0429 worst 0.0909 sat 0.000
+gust  6.0 seed  211 mpc  rmse 0.0429 worst 0.0909 sat 0.000
+gust  6.0 seed  212 pid  rmse 0.0711 worst 0.1555 sat 0.000
+gust  6.0 seed  212 lqr  rmse 0.0437 worst 0.1045 sat 0.000
+gust  6.0 seed  212 mpc  rmse 0.0437 worst 0.1045 sat 0.000
+gust  6.0 seed  213 pid  rmse 0.0712 worst 0.1621 sat 0.000
+gust  6.0 seed  213 lqr  rmse 0.0450 worst 0.1108 sat 0.000
+gust  6.0 seed  213 mpc  rmse 0.0450 worst 0.1108 sat 0.000
+gust  6.0 seed  214 pid  rmse 0.0620 worst 0.1383 sat 0.000
+gust  6.0 seed  214 lqr  rmse 0.0387 worst 0.0927 sat 0.000
+gust  6.0 seed  214 mpc  rmse 0.0387 worst 0.0927 sat 0.000
+gust  6.0 seed  215 pid  rmse 0.0611 worst 0.1428 sat 0.000
+gust  6.0 seed  215 lqr  rmse 0.0380 worst 0.0956 sat 0.000
+gust  6.0 seed  215 mpc  rmse 0.0380 worst 0.0956 sat 0.000
+gust  6.0 seed  216 pid  rmse 0.0667 worst 0.1451 sat 0.000
+gust  6.0 seed  216 lqr  rmse 0.0420 worst 0.0987 sat 0.000
+gust  6.0 seed  216 mpc  rmse 0.0420 worst 0.0987 sat 0.000
+gust  6.0 seed  217 pid  rmse 0.0645 worst 0.1519 sat 0.000
+gust  6.0 seed  217 lqr  rmse 0.0405 worst 0.1047 sat 0.000
+gust  6.0 seed  217 mpc  rmse 0.0405 worst 0.1047 sat 0.000
+gust  6.0 seed  218 pid  rmse 0.0638 worst 0.1499 sat 0.000
+gust  6.0 seed  218 lqr  rmse 0.0405 worst 0.1044 sat 0.000
+gust  6.0 seed  218 mpc  rmse 0.0405 worst 0.1044 sat 0.000
+gust  6.0 seed  219 pid  rmse 0.0722 worst 0.1543 sat 0.000
+gust  6.0 seed  219 lqr  rmse 0.0456 worst 0.1084 sat 0.000
+gust  6.0 seed  219 mpc  rmse 0.0456 worst 0.1084 sat 0.000
+gust  6.0 seed  220 pid  rmse 0.0748 worst 0.1481 sat 0.000
+gust  6.0 seed  220 lqr  rmse 0.0455 worst 0.1056 sat 0.000
+gust  6.0 seed  220 mpc  rmse 0.0455 worst 0.1056 sat 0.000
+gust  6.0 seed  221 pid  rmse 0.0730 worst 0.1631 sat 0.000
+gust  6.0 seed  221 lqr  rmse 0.0448 worst 0.1072 sat 0.000
+gust  6.0 seed  221 mpc  rmse 0.0448 worst 0.1072 sat 0.000
+gust  6.0 seed  222 pid  rmse 0.0725 worst 0.1551 sat 0.000
+gust  6.0 seed  222 lqr  rmse 0.0455 worst 0.1073 sat 0.000
+gust  6.0 seed  222 mpc  rmse 0.0455 worst 0.1073 sat 0.000
+gust  6.0 seed  223 pid  rmse 0.0581 worst 0.1412 sat 0.000
+gust  6.0 seed  223 lqr  rmse 0.0374 worst 0.0960 sat 0.000
+gust  6.0 seed  223 mpc  rmse 0.0374 worst 0.0960 sat 0.000
+gust  6.0 seed  224 pid  rmse 0.0702 worst 0.1468 sat 0.000
+gust  6.0 seed  224 lqr  rmse 0.0414 worst 0.0958 sat 0.000
+gust  6.0 seed  224 mpc  rmse 0.0414 worst 0.0958 sat 0.000
+gust  6.0 seed  225 pid  rmse 0.0739 worst 0.1588 sat 0.000
+gust  6.0 seed  225 lqr  rmse 0.0465 worst 0.1058 sat 0.000
+gust  6.0 seed  225 mpc  rmse 0.0465 worst 0.1058 sat 0.000
+gust  6.0 seed  226 pid  rmse 0.0610 worst 0.1301 sat 0.000
+gust  6.0 seed  226 lqr  rmse 0.0394 worst 0.0899 sat 0.000
+gust  6.0 seed  226 mpc  rmse 0.0394 worst 0.0899 sat 0.000
+gust  6.0 seed  227 pid  rmse 0.0741 worst 0.1620 sat 0.000
+gust  6.0 seed  227 lqr  rmse 0.0466 worst 0.1137 sat 0.000
+gust  6.0 seed  227 mpc  rmse 0.0466 worst 0.1137 sat 0.000
+gust  6.0 seed  228 pid  rmse 0.0719 worst 0.1523 sat 0.000
+gust  6.0 seed  228 lqr  rmse 0.0434 worst 0.1082 sat 0.000
+gust  6.0 seed  228 mpc  rmse 0.0434 worst 0.1082 sat 0.000
+gust  6.0 seed  229 pid  rmse 0.0686 worst 0.1494 sat 0.000
+gust  6.0 seed  229 lqr  rmse 0.0423 worst 0.1010 sat 0.000
+gust  6.0 seed  229 mpc  rmse 0.0423 worst 0.1010 sat 0.000
+gust  6.0 seed  230 pid  rmse 0.0740 worst 0.1608 sat 0.000
+gust  6.0 seed  230 lqr  rmse 0.0462 worst 0.1104 sat 0.000
+gust  6.0 seed  230 mpc  rmse 0.0462 worst 0.1104 sat 0.000
+gust  9.0 seed  201 pid  rmse 0.0934 worst 0.2136 sat 0.000
+gust  9.0 seed  201 lqr  rmse 0.0585 worst 0.1442 sat 0.000
+gust  9.0 seed  201 mpc  rmse 0.0585 worst 0.1442 sat 0.000
+gust  9.0 seed  202 pid  rmse 0.0991 worst 0.2189 sat 0.000
+gust  9.0 seed  202 lqr  rmse 0.0619 worst 0.1489 sat 0.000
+gust  9.0 seed  202 mpc  rmse 0.0619 worst 0.1489 sat 0.000
+gust  9.0 seed  203 pid  rmse 0.0875 worst 0.2079 sat 0.000
+gust  9.0 seed  203 lqr  rmse 0.0550 worst 0.1418 sat 0.000
+gust  9.0 seed  203 mpc  rmse 0.0550 worst 0.1418 sat 0.000
+gust  9.0 seed  204 pid  rmse 0.0939 worst 0.2200 sat 0.000
+gust  9.0 seed  204 lqr  rmse 0.0594 worst 0.1524 sat 0.000
+gust  9.0 seed  204 mpc  rmse 0.0594 worst 0.1524 sat 0.000
+gust  9.0 seed  205 pid  rmse 0.0854 worst 0.1811 sat 0.000
+gust  9.0 seed  205 lqr  rmse 0.0533 worst 0.1202 sat 0.000
+gust  9.0 seed  205 mpc  rmse 0.0533 worst 0.1202 sat 0.000
+gust  9.0 seed  206 pid  rmse 0.0967 worst 0.2091 sat 0.000
+gust  9.0 seed  206 lqr  rmse 0.0619 worst 0.1459 sat 0.000
+gust  9.0 seed  206 mpc  rmse 0.0619 worst 0.1459 sat 0.000
+gust  9.0 seed  207 pid  rmse 0.0991 worst 0.2103 sat 0.000
+gust  9.0 seed  207 lqr  rmse 0.0604 worst 0.1374 sat 0.000
+gust  9.0 seed  207 mpc  rmse 0.0604 worst 0.1374 sat 0.000
+gust  9.0 seed  208 pid  rmse 0.0914 worst 0.1943 sat 0.000
+gust  9.0 seed  208 lqr  rmse 0.0567 worst 0.1307 sat 0.000
+gust  9.0 seed  208 mpc  rmse 0.0567 worst 0.1307 sat 0.000
+gust  9.0 seed  209 pid  rmse 0.0861 worst 0.1956 sat 0.000
+gust  9.0 seed  209 lqr  rmse 0.0557 worst 0.1367 sat 0.000
+gust  9.0 seed  209 mpc  rmse 0.0557 worst 0.1367 sat 0.000
+gust  9.0 seed  210 pid  rmse 0.0976 worst 0.2110 sat 0.000
+gust  9.0 seed  210 lqr  rmse 0.0608 worst 0.1421 sat 0.000
+gust  9.0 seed  210 mpc  rmse 0.0608 worst 0.1421 sat 0.000
+gust  9.0 seed  211 pid  rmse 0.0953 worst 0.2025 sat 0.000
+gust  9.0 seed  211 lqr  rmse 0.0597 worst 0.1342 sat 0.000
+gust  9.0 seed  211 mpc  rmse 0.0597 worst 0.1342 sat 0.000
+gust  9.0 seed  212 pid  rmse 0.0971 worst 0.2172 sat 0.000
+gust  9.0 seed  212 lqr  rmse 0.0612 worst 0.1482 sat 0.000
+gust  9.0 seed  212 mpc  rmse 0.0612 worst 0.1482 sat 0.000
+gust  9.0 seed  213 pid  rmse 0.0972 worst 0.2238 sat 0.000
+gust  9.0 seed  213 lqr  rmse 0.0621 worst 0.1550 sat 0.000
+gust  9.0 seed  213 mpc  rmse 0.0621 worst 0.1550 sat 0.000
+gust  9.0 seed  214 pid  rmse 0.0875 worst 0.1979 sat 0.000
+gust  9.0 seed  214 lqr  rmse 0.0557 worst 0.1354 sat 0.000
+gust  9.0 seed  214 mpc  rmse 0.0557 worst 0.1354 sat 0.000
+gust  9.0 seed  215 pid  rmse 0.0876 worst 0.2057 sat 0.000
+gust  9.0 seed  215 lqr  rmse 0.0555 worst 0.1407 sat 0.000
+gust  9.0 seed  215 mpc  rmse 0.0555 worst 0.1407 sat 0.000
+gust  9.0 seed  216 pid  rmse 0.0928 worst 0.2072 sat 0.000
+gust  9.0 seed  216 lqr  rmse 0.0593 worst 0.1430 sat 0.000
+gust  9.0 seed  216 mpc  rmse 0.0593 worst 0.1430 sat 0.000
+gust  9.0 seed  217 pid  rmse 0.0903 worst 0.2129 sat 0.000
+gust  9.0 seed  217 lqr  rmse 0.0577 worst 0.1490 sat 0.000
+gust  9.0 seed  217 mpc  rmse 0.0577 worst 0.1490 sat 0.000
+gust  9.0 seed  218 pid  rmse 0.0905 worst 0.2129 sat 0.000
+gust  9.0 seed  218 lqr  rmse 0.0582 worst 0.1500 sat 0.000
+gust  9.0 seed  218 mpc  rmse 0.0582 worst 0.1500 sat 0.000
+gust  9.0 seed  219 pid  rmse 0.0970 worst 0.2071 sat 0.000
+gust  9.0 seed  219 lqr  rmse 0.0617 worst 0.1463 sat 0.000
+gust  9.0 seed  219 mpc  rmse 0.0617 worst 0.1463 sat 0.000
+gust  9.0 seed  220 pid  rmse 0.0988 worst 0.1994 sat 0.000
+gust  9.0 seed  220 lqr  rmse 0.0617 worst 0.1430 sat 0.000
+gust  9.0 seed  220 mpc  rmse 0.0617 worst 0.1430 sat 0.000
+gust  9.0 seed  221 pid  rmse 0.0982 worst 0.2247 sat 0.000
+gust  9.0 seed  221 lqr  rmse 0.0618 worst 0.1513 sat 0.000
+gust  9.0 seed  221 mpc  rmse 0.0618 worst 0.1513 sat 0.000
+gust  9.0 seed  222 pid  rmse 0.0989 worst 0.2086 sat 0.000
+gust  9.0 seed  222 lqr  rmse 0.0630 worst 0.1459 sat 0.000
+gust  9.0 seed  222 mpc  rmse 0.0630 worst 0.1459 sat 0.000
+gust  9.0 seed  223 pid  rmse 0.0856 worst 0.2048 sat 0.000
+gust  9.0 seed  223 lqr  rmse 0.0554 worst 0.1418 sat 0.000
+gust  9.0 seed  223 mpc  rmse 0.0554 worst 0.1418 sat 0.000
+gust  9.0 seed  224 pid  rmse 0.0936 worst 0.2068 sat 0.000
+gust  9.0 seed  224 lqr  rmse 0.0575 worst 0.1389 sat 0.000
+gust  9.0 seed  224 mpc  rmse 0.0575 worst 0.1389 sat 0.000
+gust  9.0 seed  225 pid  rmse 0.1000 worst 0.2198 sat 0.000
+gust  9.0 seed  225 lqr  rmse 0.0638 worst 0.1494 sat 0.000
+gust  9.0 seed  225 mpc  rmse 0.0638 worst 0.1494 sat 0.000
+gust  9.0 seed  226 pid  rmse 0.0871 worst 0.1916 sat 0.000
+gust  9.0 seed  226 lqr  rmse 0.0565 worst 0.1344 sat 0.000
+gust  9.0 seed  226 mpc  rmse 0.0565 worst 0.1344 sat 0.000
+gust  9.0 seed  227 pid  rmse 0.0997 worst 0.2243 sat 0.000
+gust  9.0 seed  227 lqr  rmse 0.0637 worst 0.1584 sat 0.000
+gust  9.0 seed  227 mpc  rmse 0.0637 worst 0.1584 sat 0.000
+gust  9.0 seed  228 pid  rmse 0.0938 worst 0.2041 sat 0.000
+gust  9.0 seed  228 lqr  rmse 0.0582 worst 0.1459 sat 0.000
+gust  9.0 seed  228 mpc  rmse 0.0582 worst 0.1459 sat 0.000
+gust  9.0 seed  229 pid  rmse 0.0939 worst 0.2102 sat 0.000
+gust  9.0 seed  229 lqr  rmse 0.0592 worst 0.1446 sat 0.000
+gust  9.0 seed  229 mpc  rmse 0.0592 worst 0.1446 sat 0.000
+gust  9.0 seed  230 pid  rmse 0.0993 worst 0.2209 sat 0.000
+gust  9.0 seed  230 lqr  rmse 0.0632 worst 0.1539 sat 0.000
+gust  9.0 seed  230 mpc  rmse 0.0632 worst 0.1539 sat 0.000
+gust 12.0 seed  201 pid  rmse 0.1193 worst 0.2724 sat 0.000
+gust 12.0 seed  201 lqr  rmse 0.0758 worst 0.1865 sat 0.000
+gust 12.0 seed  201 mpc  rmse 0.0758 worst 0.1865 sat 0.000
+gust 12.0 seed  202 pid  rmse 0.1251 worst 0.2772 sat 0.000
+gust 12.0 seed  202 lqr  rmse 0.0793 worst 0.1908 sat 0.000
+gust 12.0 seed  202 mpc  rmse 0.0793 worst 0.1908 sat 0.000
+gust 12.0 seed  203 pid  rmse 0.1139 worst 0.2674 sat 0.000
+gust 12.0 seed  203 lqr  rmse 0.0725 worst 0.1842 sat 0.000
+gust 12.0 seed  203 mpc  rmse 0.0725 worst 0.1842 sat 0.000
+gust 12.0 seed  204 pid  rmse 0.1199 worst 0.2791 sat 0.000
+gust 12.0 seed  204 lqr  rmse 0.0768 worst 0.1949 sat 0.000
+gust 12.0 seed  204 mpc  rmse 0.0768 worst 0.1949 sat 0.000
+gust 12.0 seed  205 pid  rmse 0.1109 worst 0.2395 sat 0.000
+gust 12.0 seed  205 lqr  rmse 0.0704 worst 0.1616 sat 0.000
+gust 12.0 seed  205 mpc  rmse 0.0704 worst 0.1616 sat 0.000
+gust 12.0 seed  206 pid  rmse 0.1229 worst 0.2676 sat 0.000
+gust 12.0 seed  206 lqr  rmse 0.0794 worst 0.1878 sat 0.000
+gust 12.0 seed  206 mpc  rmse 0.0794 worst 0.1878 sat 0.000
+gust 12.0 seed  207 pid  rmse 0.1237 worst 0.2677 sat 0.000
+gust 12.0 seed  207 lqr  rmse 0.0770 worst 0.1788 sat 0.000
+gust 12.0 seed  207 mpc  rmse 0.0770 worst 0.1788 sat 0.000
+gust 12.0 seed  208 pid  rmse 0.1171 worst 0.2526 sat 0.000
+gust 12.0 seed  208 lqr  rmse 0.0740 worst 0.1725 sat 0.000
+gust 12.0 seed  208 mpc  rmse 0.0740 worst 0.1725 sat 0.000
+gust 12.0 seed  209 pid  rmse 0.1126 worst 0.2570 sat 0.000
+gust 12.0 seed  209 lqr  rmse 0.0731 worst 0.1808 sat 0.000
+gust 12.0 seed  209 mpc  rmse 0.0731 worst 0.1808 sat 0.000
+gust 12.0 seed  210 pid  rmse 0.1232 worst 0.2692 sat 0.000
+gust 12.0 seed  210 lqr  rmse 0.0781 worst 0.1841 sat 0.000
+gust 12.0 seed  210 mpc  rmse 0.0781 worst 0.1841 sat 0.000
+gust 12.0 seed  211 pid  rmse 0.1211 worst 0.2608 sat 0.000
+gust 12.0 seed  211 lqr  rmse 0.0768 worst 0.1764 sat 0.000
+gust 12.0 seed  211 mpc  rmse 0.0768 worst 0.1764 sat 0.000
+gust 12.0 seed  212 pid  rmse 0.1233 worst 0.2764 sat 0.000
+gust 12.0 seed  212 lqr  rmse 0.0789 worst 0.1905 sat 0.000
+gust 12.0 seed  212 mpc  rmse 0.0789 worst 0.1905 sat 0.000
+gust 12.0 seed  213 pid  rmse 0.1235 worst 0.2832 sat 0.000
+gust 12.0 seed  213 lqr  rmse 0.0795 worst 0.1977 sat 0.000
+gust 12.0 seed  213 mpc  rmse 0.0795 worst 0.1977 sat 0.000
+gust 12.0 seed  214 pid  rmse 0.1137 worst 0.2562 sat 0.000
+gust 12.0 seed  214 lqr  rmse 0.0731 worst 0.1776 sat 0.000
+gust 12.0 seed  214 mpc  rmse 0.0731 worst 0.1776 sat 0.000
+gust 12.0 seed  215 pid  rmse 0.1145 worst 0.2662 sat 0.000
+gust 12.0 seed  215 lqr  rmse 0.0733 worst 0.1842 sat 0.000
+gust 12.0 seed  215 mpc  rmse 0.0733 worst 0.1842 sat 0.000
+gust 12.0 seed  216 pid  rmse 0.1193 worst 0.2671 sat 0.000
+gust 12.0 seed  216 lqr  rmse 0.0768 worst 0.1857 sat 0.000
+gust 12.0 seed  216 mpc  rmse 0.0768 worst 0.1857 sat 0.000
+gust 12.0 seed  217 pid  rmse 0.1167 worst 0.2723 sat 0.000
+gust 12.0 seed  217 lqr  rmse 0.0752 worst 0.1921 sat 0.000
+gust 12.0 seed  217 mpc  rmse 0.0752 worst 0.1921 sat 0.000
+gust 12.0 seed  218 pid  rmse 0.1175 worst 0.2740 sat 0.000
+gust 12.0 seed  218 lqr  rmse 0.0760 worst 0.1941 sat 0.000
+gust 12.0 seed  218 mpc  rmse 0.0760 worst 0.1941 sat 0.000
+gust 12.0 seed  219 pid  rmse 0.1227 worst 0.2595 sat 0.000
+gust 12.0 seed  219 lqr  rmse 0.0785 worst 0.1839 sat 0.000
+gust 12.0 seed  219 mpc  rmse 0.0785 worst 0.1839 sat 0.000
+gust 12.0 seed  220 pid  rmse 0.1236 worst 0.2570 sat 0.000
+gust 12.0 seed  220 lqr  rmse 0.0784 worst 0.1800 sat 0.000
+gust 12.0 seed  220 mpc  rmse 0.0784 worst 0.1800 sat 0.000
+gust 12.0 seed  221 pid  rmse 0.1239 worst 0.2839 sat 0.000
+gust 12.0 seed  221 lqr  rmse 0.0790 worst 0.1939 sat 0.000
+gust 12.0 seed  221 mpc  rmse 0.0790 worst 0.1939 sat 0.000
+gust 12.0 seed  222 pid  rmse 0.1255 worst 0.2615 sat 0.000
+gust 12.0 seed  222 lqr  rmse 0.0807 worst 0.1842 sat 0.000
+gust 12.0 seed  222 mpc  rmse 0.0807 worst 0.1842 sat 0.000
+gust 12.0 seed  223 pid  rmse 0.1133 worst 0.2665 sat 0.000
+gust 12.0 seed  223 lqr  rmse 0.0736 worst 0.1863 sat 0.000
+gust 12.0 seed  223 mpc  rmse 0.0736 worst 0.1863 sat 0.000
+gust 12.0 seed  224 pid  rmse 0.1181 worst 0.2647 sat 0.000
+gust 12.0 seed  224 lqr  rmse 0.0741 worst 0.1804 sat 0.000
+gust 12.0 seed  224 mpc  rmse 0.0741 worst 0.1804 sat 0.000
+gust 12.0 seed  225 pid  rmse 0.1266 worst 0.2792 sat 0.000
+gust 12.0 seed  225 lqr  rmse 0.0813 worst 0.1925 sat 0.000
+gust 12.0 seed  225 mpc  rmse 0.0813 worst 0.1925 sat 0.000
+gust 12.0 seed  226 pid  rmse 0.1138 worst 0.2517 sat 0.000
+gust 12.0 seed  226 lqr  rmse 0.0740 worst 0.1778 sat 0.000
+gust 12.0 seed  226 mpc  rmse 0.0740 worst 0.1778 sat 0.000
+gust 12.0 seed  227 pid  rmse 0.1258 worst 0.2841 sat 0.000
+gust 12.0 seed  227 lqr  rmse 0.0810 worst 0.2015 sat 0.000
+gust 12.0 seed  227 mpc  rmse 0.0810 worst 0.2015 sat 0.000
+gust 12.0 seed  228 pid  rmse 0.1177 worst 0.2556 sat 0.000
+gust 12.0 seed  228 lqr  rmse 0.0742 worst 0.1833 sat 0.000
+gust 12.0 seed  228 mpc  rmse 0.0742 worst 0.1833 sat 0.000
+gust 12.0 seed  229 pid  rmse 0.1197 worst 0.2689 sat 0.000
+gust 12.0 seed  229 lqr  rmse 0.0765 worst 0.1868 sat 0.000
+gust 12.0 seed  229 mpc  rmse 0.0765 worst 0.1868 sat 0.000
+gust 12.0 seed  230 pid  rmse 0.1250 worst 0.2787 sat 0.000
+gust 12.0 seed  230 lqr  rmse 0.0804 worst 0.1958 sat 0.000
+gust 12.0 seed  230 mpc  rmse 0.0804 worst 0.1958 sat 0.000
+saved example_flight.png (92 KB)
+--- gust: done in 652.0 s
+--- stress: started
+stress share 0.85 -> period 7.081 s (achieved 0.8500, peak tilt 27.4 deg)
+stress share 0.90 -> period 6.385 s (achieved 0.9000, peak tilt 32.5 deg)
+stress share 0.95 -> period 5.893 s (achieved 0.9500, peak tilt 36.7 deg)
+stress share 1.00 -> period 5.515 s (achieved 1.0000, peak tilt 40.4 deg)
+stress 0.85 gust  9.0 seed  201 pid  rmse 0.0995 worst 0.2134 sat 0.000
+stress 0.85 gust  9.0 seed  201 lqr  rmse 0.0581 worst 0.1385 sat 0.000
+stress 0.85 gust  9.0 seed  201 mpc  rmse 0.0581 worst 0.1385 sat 0.000
+stress 0.85 gust  9.0 seed  202 pid  rmse 0.1049 worst 0.2270 sat 0.000
+stress 0.85 gust  9.0 seed  202 lqr  rmse 0.0607 worst 0.1478 sat 0.000
+stress 0.85 gust  9.0 seed  202 mpc  rmse 0.0607 worst 0.1478 sat 0.000
+stress 0.85 gust  9.0 seed  203 pid  rmse 0.0925 worst 0.2072 sat 0.000
+stress 0.85 gust  9.0 seed  203 lqr  rmse 0.0544 worst 0.1355 sat 0.000
+stress 0.85 gust  9.0 seed  203 mpc  rmse 0.0544 worst 0.1355 sat 0.000
+stress 0.85 gust  9.0 seed  204 pid  rmse 0.0976 worst 0.2258 sat 0.000
+stress 0.85 gust  9.0 seed  204 lqr  rmse 0.0577 worst 0.1481 sat 0.000
+stress 0.85 gust  9.0 seed  204 mpc  rmse 0.0577 worst 0.1481 sat 0.000
+stress 0.85 gust  9.0 seed  205 pid  rmse 0.0912 worst 0.1965 sat 0.000
+stress 0.85 gust  9.0 seed  205 lqr  rmse 0.0521 worst 0.1261 sat 0.000
+stress 0.85 gust  9.0 seed  205 mpc  rmse 0.0521 worst 0.1261 sat 0.000
+stress 0.85 gust  9.0 seed  206 pid  rmse 0.1013 worst 0.2193 sat 0.000
+stress 0.85 gust  9.0 seed  206 lqr  rmse 0.0606 worst 0.1412 sat 0.000
+stress 0.85 gust  9.0 seed  206 mpc  rmse 0.0606 worst 0.1412 sat 0.000
+stress 0.85 gust  9.0 seed  207 pid  rmse 0.1041 worst 0.2164 sat 0.000
+stress 0.85 gust  9.0 seed  207 lqr  rmse 0.0591 worst 0.1390 sat 0.000
+stress 0.85 gust  9.0 seed  207 mpc  rmse 0.0591 worst 0.1390 sat 0.000
+stress 0.85 gust  9.0 seed  208 pid  rmse 0.0993 worst 0.1974 sat 0.000
+stress 0.85 gust  9.0 seed  208 lqr  rmse 0.0570 worst 0.1323 sat 0.000
+stress 0.85 gust  9.0 seed  208 mpc  rmse 0.0570 worst 0.1323 sat 0.000
+stress 0.85 gust  9.0 seed  209 pid  rmse 0.0838 worst 0.1850 sat 0.000
+stress 0.85 gust  9.0 seed  209 lqr  rmse 0.0524 worst 0.1254 sat 0.000
+stress 0.85 gust  9.0 seed  209 mpc  rmse 0.0524 worst 0.1254 sat 0.000
+stress 0.85 gust  9.0 seed  210 pid  rmse 0.1032 worst 0.2159 sat 0.000
+stress 0.85 gust  9.0 seed  210 lqr  rmse 0.0594 worst 0.1444 sat 0.000
+stress 0.85 gust  9.0 seed  210 mpc  rmse 0.0594 worst 0.1444 sat 0.000
+stress 0.85 gust  9.0 seed  211 pid  rmse 0.0995 worst 0.2158 sat 0.000
+stress 0.85 gust  9.0 seed  211 lqr  rmse 0.0587 worst 0.1391 sat 0.000
+stress 0.85 gust  9.0 seed  211 mpc  rmse 0.0587 worst 0.1391 sat 0.000
+stress 0.85 gust  9.0 seed  212 pid  rmse 0.1011 worst 0.2278 sat 0.000
+stress 0.85 gust  9.0 seed  212 lqr  rmse 0.0594 worst 0.1435 sat 0.000
+stress 0.85 gust  9.0 seed  212 mpc  rmse 0.0594 worst 0.1435 sat 0.000
+stress 0.85 gust  9.0 seed  213 pid  rmse 0.0985 worst 0.2219 sat 0.000
+stress 0.85 gust  9.0 seed  213 lqr  rmse 0.0599 worst 0.1489 sat 0.000
+stress 0.85 gust  9.0 seed  213 mpc  rmse 0.0599 worst 0.1489 sat 0.000
+stress 0.85 gust  9.0 seed  214 pid  rmse 0.0889 worst 0.2033 sat 0.000
+stress 0.85 gust  9.0 seed  214 lqr  rmse 0.0537 worst 0.1377 sat 0.000
+stress 0.85 gust  9.0 seed  214 mpc  rmse 0.0537 worst 0.1377 sat 0.000
+stress 0.85 gust  9.0 seed  215 pid  rmse 0.0919 worst 0.2072 sat 0.000
+stress 0.85 gust  9.0 seed  215 lqr  rmse 0.0548 worst 0.1383 sat 0.000
+stress 0.85 gust  9.0 seed  215 mpc  rmse 0.0548 worst 0.1383 sat 0.000
+stress 0.85 gust  9.0 seed  216 pid  rmse 0.0951 worst 0.2015 sat 0.000
+stress 0.85 gust  9.0 seed  216 lqr  rmse 0.0576 worst 0.1318 sat 0.000
+stress 0.85 gust  9.0 seed  216 mpc  rmse 0.0576 worst 0.1318 sat 0.000
+stress 0.85 gust  9.0 seed  217 pid  rmse 0.0916 worst 0.2150 sat 0.000
+stress 0.85 gust  9.0 seed  217 lqr  rmse 0.0554 worst 0.1429 sat 0.000
+stress 0.85 gust  9.0 seed  217 mpc  rmse 0.0554 worst 0.1429 sat 0.000
+stress 0.85 gust  9.0 seed  218 pid  rmse 0.0901 worst 0.2130 sat 0.000
+stress 0.85 gust  9.0 seed  218 lqr  rmse 0.0557 worst 0.1422 sat 0.000
+stress 0.85 gust  9.0 seed  218 mpc  rmse 0.0557 worst 0.1422 sat 0.000
+stress 0.85 gust  9.0 seed  219 pid  rmse 0.0989 worst 0.1845 sat 0.000
+stress 0.85 gust  9.0 seed  219 lqr  rmse 0.0605 worst 0.1277 sat 0.000
+stress 0.85 gust  9.0 seed  219 mpc  rmse 0.0605 worst 0.1277 sat 0.000
+stress 0.85 gust  9.0 seed  220 pid  rmse 0.1062 worst 0.2090 sat 0.000
+stress 0.85 gust  9.0 seed  220 lqr  rmse 0.0616 worst 0.1285 sat 0.000
+stress 0.85 gust  9.0 seed  220 mpc  rmse 0.0616 worst 0.1285 sat 0.000
+stress 0.85 gust  9.0 seed  221 pid  rmse 0.1004 worst 0.2262 sat 0.000
+stress 0.85 gust  9.0 seed  221 lqr  rmse 0.0592 worst 0.1500 sat 0.000
+stress 0.85 gust  9.0 seed  221 mpc  rmse 0.0592 worst 0.1500 sat 0.000
+stress 0.85 gust  9.0 seed  222 pid  rmse 0.1020 worst 0.1936 sat 0.000
+stress 0.85 gust  9.0 seed  222 lqr  rmse 0.0613 worst 0.1282 sat 0.000
+stress 0.85 gust  9.0 seed  222 mpc  rmse 0.0613 worst 0.1282 sat 0.000
+stress 0.85 gust  9.0 seed  223 pid  rmse 0.0869 worst 0.2037 sat 0.000
+stress 0.85 gust  9.0 seed  223 lqr  rmse 0.0545 worst 0.1383 sat 0.000
+stress 0.85 gust  9.0 seed  223 mpc  rmse 0.0545 worst 0.1383 sat 0.000
+stress 0.85 gust  9.0 seed  224 pid  rmse 0.1037 worst 0.2239 sat 0.000
+stress 0.85 gust  9.0 seed  224 lqr  rmse 0.0580 worst 0.1390 sat 0.000
+stress 0.85 gust  9.0 seed  224 mpc  rmse 0.0580 worst 0.1390 sat 0.000
+stress 0.85 gust  9.0 seed  225 pid  rmse 0.0980 worst 0.2196 sat 0.000
+stress 0.85 gust  9.0 seed  225 lqr  rmse 0.0605 worst 0.1517 sat 0.000
+stress 0.85 gust  9.0 seed  225 mpc  rmse 0.0605 worst 0.1517 sat 0.000
+stress 0.85 gust  9.0 seed  226 pid  rmse 0.0861 worst 0.1910 sat 0.000
+stress 0.85 gust  9.0 seed  226 lqr  rmse 0.0540 worst 0.1268 sat 0.000
+stress 0.85 gust  9.0 seed  226 mpc  rmse 0.0540 worst 0.1268 sat 0.000
+stress 0.85 gust  9.0 seed  227 pid  rmse 0.0998 worst 0.2292 sat 0.000
+stress 0.85 gust  9.0 seed  227 lqr  rmse 0.0606 worst 0.1464 sat 0.000
+stress 0.85 gust  9.0 seed  227 mpc  rmse 0.0606 worst 0.1464 sat 0.000
+stress 0.85 gust  9.0 seed  228 pid  rmse 0.1007 worst 0.1776 sat 0.000
+stress 0.85 gust  9.0 seed  228 lqr  rmse 0.0575 worst 0.1203 sat 0.000
+stress 0.85 gust  9.0 seed  228 mpc  rmse 0.0575 worst 0.1203 sat 0.000
+stress 0.85 gust  9.0 seed  229 pid  rmse 0.1000 worst 0.2102 sat 0.000
+stress 0.85 gust  9.0 seed  229 lqr  rmse 0.0587 worst 0.1378 sat 0.000
+stress 0.85 gust  9.0 seed  229 mpc  rmse 0.0587 worst 0.1378 sat 0.000
+stress 0.85 gust  9.0 seed  230 pid  rmse 0.1033 worst 0.2319 sat 0.000
+stress 0.85 gust  9.0 seed  230 lqr  rmse 0.0612 worst 0.1499 sat 0.000
+stress 0.85 gust  9.0 seed  230 mpc  rmse 0.0612 worst 0.1499 sat 0.000
+stress 0.90 gust  9.0 seed  201 pid  rmse 0.1018 worst 0.2399 sat 0.000
+stress 0.90 gust  9.0 seed  201 lqr  rmse 0.0587 worst 0.1577 sat 0.000
+stress 0.90 gust  9.0 seed  201 mpc  rmse 0.0587 worst 0.1577 sat 0.000
+stress 0.90 gust  9.0 seed  202 pid  rmse 0.1094 worst 0.2379 sat 0.000
+stress 0.90 gust  9.0 seed  202 lqr  rmse 0.0632 worst 0.1604 sat 0.000
+stress 0.90 gust  9.0 seed  202 mpc  rmse 0.0632 worst 0.1604 sat 0.000
+stress 0.90 gust  9.0 seed  203 pid  rmse 0.0955 worst 0.2337 sat 0.000
+stress 0.90 gust  9.0 seed  203 lqr  rmse 0.0562 worst 0.1568 sat 0.000
+stress 0.90 gust  9.0 seed  203 mpc  rmse 0.0562 worst 0.1568 sat 0.000
+stress 0.90 gust  9.0 seed  204 pid  rmse 0.1012 worst 0.2483 sat 0.000
+stress 0.90 gust  9.0 seed  204 lqr  rmse 0.0603 worst 0.1661 sat 0.000
+stress 0.90 gust  9.0 seed  204 mpc  rmse 0.0603 worst 0.1661 sat 0.000
+stress 0.90 gust  9.0 seed  205 pid  rmse 0.0946 worst 0.2199 sat 0.000
+stress 0.90 gust  9.0 seed  205 lqr  rmse 0.0548 worst 0.1445 sat 0.000
+stress 0.90 gust  9.0 seed  205 mpc  rmse 0.0548 worst 0.1445 sat 0.000
+stress 0.90 gust  9.0 seed  206 pid  rmse 0.1044 worst 0.2499 sat 0.000
+stress 0.90 gust  9.0 seed  206 lqr  rmse 0.0639 worst 0.1672 sat 0.000
+stress 0.90 gust  9.0 seed  206 mpc  rmse 0.0639 worst 0.1672 sat 0.000
+stress 0.90 gust  9.0 seed  207 pid  rmse 0.1084 worst 0.2411 sat 0.000
+stress 0.90 gust  9.0 seed  207 lqr  rmse 0.0606 worst 0.1596 sat 0.000
+stress 0.90 gust  9.0 seed  207 mpc  rmse 0.0606 worst 0.1596 sat 0.000
+stress 0.90 gust  9.0 seed  208 pid  rmse 0.1058 worst 0.2390 sat 0.000
+stress 0.90 gust  9.0 seed  208 lqr  rmse 0.0608 worst 0.1507 sat 0.000
+stress 0.90 gust  9.0 seed  208 mpc  rmse 0.0608 worst 0.1507 sat 0.000
+stress 0.90 gust  9.0 seed  209 pid  rmse 0.0887 worst 0.2083 sat 0.000
+stress 0.90 gust  9.0 seed  209 lqr  rmse 0.0548 worst 0.1445 sat 0.000
+stress 0.90 gust  9.0 seed  209 mpc  rmse 0.0548 worst 0.1445 sat 0.000
+stress 0.90 gust  9.0 seed  210 pid  rmse 0.1038 worst 0.2527 sat 0.000
+stress 0.90 gust  9.0 seed  210 lqr  rmse 0.0607 worst 0.1649 sat 0.000
+stress 0.90 gust  9.0 seed  210 mpc  rmse 0.0607 worst 0.1649 sat 0.000
+stress 0.90 gust  9.0 seed  211 pid  rmse 0.1034 worst 0.2446 sat 0.000
+stress 0.90 gust  9.0 seed  211 lqr  rmse 0.0599 worst 0.1562 sat 0.000
+stress 0.90 gust  9.0 seed  211 mpc  rmse 0.0599 worst 0.1562 sat 0.000
+stress 0.90 gust  9.0 seed  212 pid  rmse 0.1018 worst 0.2343 sat 0.000
+stress 0.90 gust  9.0 seed  212 lqr  rmse 0.0603 worst 0.1578 sat 0.000
+stress 0.90 gust  9.0 seed  212 mpc  rmse 0.0603 worst 0.1578 sat 0.000
+stress 0.90 gust  9.0 seed  213 pid  rmse 0.1010 worst 0.2450 sat 0.000
+stress 0.90 gust  9.0 seed  213 lqr  rmse 0.0609 worst 0.1655 sat 0.000
+stress 0.90 gust  9.0 seed  213 mpc  rmse 0.0609 worst 0.1655 sat 0.000
+stress 0.90 gust  9.0 seed  214 pid  rmse 0.0945 worst 0.2238 sat 0.000
+stress 0.90 gust  9.0 seed  214 lqr  rmse 0.0567 worst 0.1564 sat 0.000
+stress 0.90 gust  9.0 seed  214 mpc  rmse 0.0567 worst 0.1564 sat 0.000
+stress 0.90 gust  9.0 seed  215 pid  rmse 0.0931 worst 0.2128 sat 0.000
+stress 0.90 gust  9.0 seed  215 lqr  rmse 0.0557 worst 0.1524 sat 0.000
+stress 0.90 gust  9.0 seed  215 mpc  rmse 0.0557 worst 0.1524 sat 0.000
+stress 0.90 gust  9.0 seed  216 pid  rmse 0.0965 worst 0.2335 sat 0.000
+stress 0.90 gust  9.0 seed  216 lqr  rmse 0.0596 worst 0.1604 sat 0.000
+stress 0.90 gust  9.0 seed  216 mpc  rmse 0.0596 worst 0.1604 sat 0.000
+stress 0.90 gust  9.0 seed  217 pid  rmse 0.0939 worst 0.2262 sat 0.000
+stress 0.90 gust  9.0 seed  217 lqr  rmse 0.0572 worst 0.1498 sat 0.000
+stress 0.90 gust  9.0 seed  217 mpc  rmse 0.0572 worst 0.1498 sat 0.000
+stress 0.90 gust  9.0 seed  218 pid  rmse 0.0916 worst 0.2155 sat 0.000
+stress 0.90 gust  9.0 seed  218 lqr  rmse 0.0566 worst 0.1534 sat 0.000
+stress 0.90 gust  9.0 seed  218 mpc  rmse 0.0566 worst 0.1534 sat 0.000
+stress 0.90 gust  9.0 seed  219 pid  rmse 0.1016 worst 0.2055 sat 0.000
+stress 0.90 gust  9.0 seed  219 lqr  rmse 0.0602 worst 0.1377 sat 0.000
+stress 0.90 gust  9.0 seed  219 mpc  rmse 0.0602 worst 0.1377 sat 0.000
+stress 0.90 gust  9.0 seed  220 pid  rmse 0.1079 worst 0.2490 sat 0.000
+stress 0.90 gust  9.0 seed  220 lqr  rmse 0.0628 worst 0.1618 sat 0.000
+stress 0.90 gust  9.0 seed  220 mpc  rmse 0.0628 worst 0.1618 sat 0.000
+stress 0.90 gust  9.0 seed  221 pid  rmse 0.1030 worst 0.2468 sat 0.000
+stress 0.90 gust  9.0 seed  221 lqr  rmse 0.0610 worst 0.1619 sat 0.000
+stress 0.90 gust  9.0 seed  221 mpc  rmse 0.0610 worst 0.1619 sat 0.000
+stress 0.90 gust  9.0 seed  222 pid  rmse 0.1062 worst 0.2317 sat 0.000
+stress 0.90 gust  9.0 seed  222 lqr  rmse 0.0648 worst 0.1586 sat 0.000
+stress 0.90 gust  9.0 seed  222 mpc  rmse 0.0648 worst 0.1586 sat 0.000
+stress 0.90 gust  9.0 seed  223 pid  rmse 0.0890 worst 0.2009 sat 0.000
+stress 0.90 gust  9.0 seed  223 lqr  rmse 0.0551 worst 0.1352 sat 0.000
+stress 0.90 gust  9.0 seed  223 mpc  rmse 0.0551 worst 0.1352 sat 0.000
+stress 0.90 gust  9.0 seed  224 pid  rmse 0.1062 worst 0.2542 sat 0.000
+stress 0.90 gust  9.0 seed  224 lqr  rmse 0.0595 worst 0.1677 sat 0.000
+stress 0.90 gust  9.0 seed  224 mpc  rmse 0.0595 worst 0.1677 sat 0.000
+stress 0.90 gust  9.0 seed  225 pid  rmse 0.1000 worst 0.2177 sat 0.000
+stress 0.90 gust  9.0 seed  225 lqr  rmse 0.0605 worst 0.1462 sat 0.000
+stress 0.90 gust  9.0 seed  225 mpc  rmse 0.0605 worst 0.1462 sat 0.000
+stress 0.90 gust  9.0 seed  226 pid  rmse 0.0896 worst 0.2229 sat 0.000
+stress 0.90 gust  9.0 seed  226 lqr  rmse 0.0564 worst 0.1488 sat 0.000
+stress 0.90 gust  9.0 seed  226 mpc  rmse 0.0564 worst 0.1488 sat 0.000
+stress 0.90 gust  9.0 seed  227 pid  rmse 0.1019 worst 0.2384 sat 0.000
+stress 0.90 gust  9.0 seed  227 lqr  rmse 0.0620 worst 0.1706 sat 0.000
+stress 0.90 gust  9.0 seed  227 mpc  rmse 0.0620 worst 0.1706 sat 0.000
+stress 0.90 gust  9.0 seed  228 pid  rmse 0.1038 worst 0.2046 sat 0.000
+stress 0.90 gust  9.0 seed  228 lqr  rmse 0.0583 worst 0.1418 sat 0.000
+stress 0.90 gust  9.0 seed  228 mpc  rmse 0.0583 worst 0.1418 sat 0.000
+stress 0.90 gust  9.0 seed  229 pid  rmse 0.0998 worst 0.2440 sat 0.000
+stress 0.90 gust  9.0 seed  229 lqr  rmse 0.0594 worst 0.1580 sat 0.000
+stress 0.90 gust  9.0 seed  229 mpc  rmse 0.0594 worst 0.1580 sat 0.000
+stress 0.90 gust  9.0 seed  230 pid  rmse 0.1051 worst 0.2606 sat 0.000
+stress 0.90 gust  9.0 seed  230 lqr  rmse 0.0629 worst 0.1797 sat 0.000
+stress 0.90 gust  9.0 seed  230 mpc  rmse 0.0629 worst 0.1797 sat 0.000
+stress 0.95 gust  9.0 seed  201 pid  rmse 0.0994 worst 0.2140 sat 0.000
+stress 0.95 gust  9.0 seed  201 lqr  rmse 0.0552 worst 0.1395 sat 0.000
+stress 0.95 gust  9.0 seed  201 mpc  rmse 0.0552 worst 0.1395 sat 0.000
+stress 0.95 gust  9.0 seed  202 pid  rmse 0.1081 worst 0.2344 sat 0.000
+stress 0.95 gust  9.0 seed  202 lqr  rmse 0.0596 worst 0.1443 sat 0.000
+stress 0.95 gust  9.0 seed  202 mpc  rmse 0.0596 worst 0.1443 sat 0.000
+stress 0.95 gust  9.0 seed  203 pid  rmse 0.0907 worst 0.2034 sat 0.000
+stress 0.95 gust  9.0 seed  203 lqr  rmse 0.0510 worst 0.1342 sat 0.000
+stress 0.95 gust  9.0 seed  203 mpc  rmse 0.0510 worst 0.1342 sat 0.000
+stress 0.95 gust  9.0 seed  204 pid  rmse 0.1001 worst 0.2141 sat 0.000
+stress 0.95 gust  9.0 seed  204 lqr  rmse 0.0574 worst 0.1476 sat 0.000
+stress 0.95 gust  9.0 seed  204 mpc  rmse 0.0574 worst 0.1476 sat 0.000
+stress 0.95 gust  9.0 seed  205 pid  rmse 0.0973 worst 0.1958 sat 0.000
+stress 0.95 gust  9.0 seed  205 lqr  rmse 0.0533 worst 0.1266 sat 0.000
+stress 0.95 gust  9.0 seed  205 mpc  rmse 0.0533 worst 0.1266 sat 0.000
+stress 0.95 gust  9.0 seed  206 pid  rmse 0.1022 worst 0.2203 sat 0.000
+stress 0.95 gust  9.0 seed  206 lqr  rmse 0.0601 worst 0.1464 sat 0.000
+stress 0.95 gust  9.0 seed  206 mpc  rmse 0.0601 worst 0.1464 sat 0.000
+stress 0.95 gust  9.0 seed  207 pid  rmse 0.1101 worst 0.2169 sat 0.000
+stress 0.95 gust  9.0 seed  207 lqr  rmse 0.0580 worst 0.1392 sat 0.000
+stress 0.95 gust  9.0 seed  207 mpc  rmse 0.0580 worst 0.1392 sat 0.000
+stress 0.95 gust  9.0 seed  208 pid  rmse 0.1031 worst 0.2056 sat 0.000
+stress 0.95 gust  9.0 seed  208 lqr  rmse 0.0561 worst 0.1313 sat 0.000
+stress 0.95 gust  9.0 seed  208 mpc  rmse 0.0561 worst 0.1313 sat 0.000
+stress 0.95 gust  9.0 seed  209 pid  rmse 0.0907 worst 0.1780 sat 0.000
+stress 0.95 gust  9.0 seed  209 lqr  rmse 0.0545 worst 0.1266 sat 0.000
+stress 0.95 gust  9.0 seed  209 mpc  rmse 0.0545 worst 0.1266 sat 0.000
+stress 0.95 gust  9.0 seed  210 pid  rmse 0.1048 worst 0.2223 sat 0.000
+stress 0.95 gust  9.0 seed  210 lqr  rmse 0.0586 worst 0.1430 sat 0.000
+stress 0.95 gust  9.0 seed  210 mpc  rmse 0.0586 worst 0.1430 sat 0.000
+stress 0.95 gust  9.0 seed  211 pid  rmse 0.0999 worst 0.2112 sat 0.000
+stress 0.95 gust  9.0 seed  211 lqr  rmse 0.0565 worst 0.1338 sat 0.000
+stress 0.95 gust  9.0 seed  211 mpc  rmse 0.0565 worst 0.1338 sat 0.000
+stress 0.95 gust  9.0 seed  212 pid  rmse 0.1028 worst 0.2147 sat 0.000
+stress 0.95 gust  9.0 seed  212 lqr  rmse 0.0583 worst 0.1382 sat 0.000
+stress 0.95 gust  9.0 seed  212 mpc  rmse 0.0583 worst 0.1382 sat 0.000
+stress 0.95 gust  9.0 seed  213 pid  rmse 0.1035 worst 0.2068 sat 0.000
+stress 0.95 gust  9.0 seed  213 lqr  rmse 0.0607 worst 0.1484 sat 0.000
+stress 0.95 gust  9.0 seed  213 mpc  rmse 0.0607 worst 0.1484 sat 0.000
+stress 0.95 gust  9.0 seed  214 pid  rmse 0.0925 worst 0.1972 sat 0.000
+stress 0.95 gust  9.0 seed  214 lqr  rmse 0.0545 worst 0.1373 sat 0.000
+stress 0.95 gust  9.0 seed  214 mpc  rmse 0.0545 worst 0.1373 sat 0.000
+stress 0.95 gust  9.0 seed  215 pid  rmse 0.0955 worst 0.2115 sat 0.000
+stress 0.95 gust  9.0 seed  215 lqr  rmse 0.0552 worst 0.1329 sat 0.000
+stress 0.95 gust  9.0 seed  215 mpc  rmse 0.0552 worst 0.1329 sat 0.000
+stress 0.95 gust  9.0 seed  216 pid  rmse 0.0957 worst 0.2080 sat 0.000
+stress 0.95 gust  9.0 seed  216 lqr  rmse 0.0564 worst 0.1405 sat 0.000
+stress 0.95 gust  9.0 seed  216 mpc  rmse 0.0564 worst 0.1405 sat 0.000
+stress 0.95 gust  9.0 seed  217 pid  rmse 0.0919 worst 0.1952 sat 0.000
+stress 0.95 gust  9.0 seed  217 lqr  rmse 0.0534 worst 0.1344 sat 0.000
+stress 0.95 gust  9.0 seed  217 mpc  rmse 0.0534 worst 0.1344 sat 0.000
+stress 0.95 gust  9.0 seed  218 pid  rmse 0.0941 worst 0.2040 sat 0.000
+stress 0.95 gust  9.0 seed  218 lqr  rmse 0.0568 worst 0.1392 sat 0.000
+stress 0.95 gust  9.0 seed  218 mpc  rmse 0.0568 worst 0.1392 sat 0.000
+stress 0.95 gust  9.0 seed  219 pid  rmse 0.1015 worst 0.1924 sat 0.000
+stress 0.95 gust  9.0 seed  219 lqr  rmse 0.0587 worst 0.1296 sat 0.000
+stress 0.95 gust  9.0 seed  219 mpc  rmse 0.0587 worst 0.1296 sat 0.000
+stress 0.95 gust  9.0 seed  220 pid  rmse 0.1092 worst 0.2162 sat 0.000
+stress 0.95 gust  9.0 seed  220 lqr  rmse 0.0610 worst 0.1408 sat 0.000
+stress 0.95 gust  9.0 seed  220 mpc  rmse 0.0610 worst 0.1408 sat 0.000
+stress 0.95 gust  9.0 seed  221 pid  rmse 0.1062 worst 0.2264 sat 0.000
+stress 0.95 gust  9.0 seed  221 lqr  rmse 0.0598 worst 0.1440 sat 0.000
+stress 0.95 gust  9.0 seed  221 mpc  rmse 0.0598 worst 0.1440 sat 0.000
+stress 0.95 gust  9.0 seed  222 pid  rmse 0.1044 worst 0.2074 sat 0.000
+stress 0.95 gust  9.0 seed  222 lqr  rmse 0.0618 worst 0.1377 sat 0.000
+stress 0.95 gust  9.0 seed  222 mpc  rmse 0.0618 worst 0.1377 sat 0.000
+stress 0.95 gust  9.0 seed  223 pid  rmse 0.0856 worst 0.1900 sat 0.000
+stress 0.95 gust  9.0 seed  223 lqr  rmse 0.0523 worst 0.1235 sat 0.000
+stress 0.95 gust  9.0 seed  223 mpc  rmse 0.0523 worst 0.1235 sat 0.000
+stress 0.95 gust  9.0 seed  224 pid  rmse 0.1059 worst 0.2255 sat 0.000
+stress 0.95 gust  9.0 seed  224 lqr  rmse 0.0570 worst 0.1457 sat 0.000
+stress 0.95 gust  9.0 seed  224 mpc  rmse 0.0570 worst 0.1457 sat 0.000
+stress 0.95 gust  9.0 seed  225 pid  rmse 0.1024 worst 0.2252 sat 0.000
+stress 0.95 gust  9.0 seed  225 lqr  rmse 0.0604 worst 0.1349 sat 0.000
+stress 0.95 gust  9.0 seed  225 mpc  rmse 0.0604 worst 0.1349 sat 0.000
+stress 0.95 gust  9.0 seed  226 pid  rmse 0.0907 worst 0.1858 sat 0.000
+stress 0.95 gust  9.0 seed  226 lqr  rmse 0.0556 worst 0.1286 sat 0.000
+stress 0.95 gust  9.0 seed  226 mpc  rmse 0.0556 worst 0.1286 sat 0.000
+stress 0.95 gust  9.0 seed  227 pid  rmse 0.1043 worst 0.2166 sat 0.000
+stress 0.95 gust  9.0 seed  227 lqr  rmse 0.0616 worst 0.1501 sat 0.000
+stress 0.95 gust  9.0 seed  227 mpc  rmse 0.0616 worst 0.1501 sat 0.000
+stress 0.95 gust  9.0 seed  228 pid  rmse 0.1011 worst 0.1884 sat 0.000
+stress 0.95 gust  9.0 seed  228 lqr  rmse 0.0553 worst 0.1414 sat 0.000
+stress 0.95 gust  9.0 seed  228 mpc  rmse 0.0553 worst 0.1414 sat 0.000
+stress 0.95 gust  9.0 seed  229 pid  rmse 0.1002 worst 0.2150 sat 0.000
+stress 0.95 gust  9.0 seed  229 lqr  rmse 0.0567 worst 0.1428 sat 0.000
+stress 0.95 gust  9.0 seed  229 mpc  rmse 0.0567 worst 0.1428 sat 0.000
+stress 0.95 gust  9.0 seed  230 pid  rmse 0.1043 worst 0.2286 sat 0.000
+stress 0.95 gust  9.0 seed  230 lqr  rmse 0.0612 worst 0.1567 sat 0.000
+stress 0.95 gust  9.0 seed  230 mpc  rmse 0.0612 worst 0.1567 sat 0.000
+stress 1.00 gust  9.0 seed  201 pid  rmse 0.1252 worst 0.3361 sat 0.236
+stress 1.00 gust  9.0 seed  201 lqr  rmse 0.0758 worst 0.2608 sat 0.276
+stress 1.00 gust  9.0 seed  201 mpc  rmse 0.0567 worst 0.1354 sat 0.263
+stress 1.00 gust  9.0 seed  202 pid  rmse 0.1436 worst 0.4130 sat 0.240
+stress 1.00 gust  9.0 seed  202 lqr  rmse 0.0849 worst 0.2921 sat 0.277
+stress 1.00 gust  9.0 seed  202 mpc  rmse 0.0645 worst 0.1473 sat 0.266
+stress 1.00 gust  9.0 seed  203 pid  rmse 0.1168 worst 0.3450 sat 0.218
+stress 1.00 gust  9.0 seed  203 lqr  rmse 0.0711 worst 0.2410 sat 0.274
+stress 1.00 gust  9.0 seed  203 mpc  rmse 0.0558 worst 0.1306 sat 0.255
+stress 1.00 gust  9.0 seed  204 pid  rmse 0.1270 worst 0.3254 sat 0.235
+stress 1.00 gust  9.0 seed  204 lqr  rmse 0.0754 worst 0.2316 sat 0.273
+stress 1.00 gust  9.0 seed  204 mpc  rmse 0.0588 worst 0.1414 sat 0.260
+stress 1.00 gust  9.0 seed  205 pid  rmse 0.1152 worst 0.3033 sat 0.234
+stress 1.00 gust  9.0 seed  205 lqr  rmse 0.0683 worst 0.2249 sat 0.276
+stress 1.00 gust  9.0 seed  205 mpc  rmse 0.0526 worst 0.1196 sat 0.257
+stress 1.00 gust  9.0 seed  206 pid  rmse 0.1220 worst 0.2935 sat 0.217
+stress 1.00 gust  9.0 seed  206 lqr  rmse 0.0731 worst 0.1754 sat 0.267
+stress 1.00 gust  9.0 seed  206 mpc  rmse 0.0600 worst 0.1411 sat 0.252
+stress 1.00 gust  9.0 seed  207 pid  rmse 0.1475 worst 0.4554 sat 0.264
+stress 1.00 gust  9.0 seed  207 lqr  rmse 0.0790 worst 0.2726 sat 0.287
+stress 1.00 gust  9.0 seed  207 mpc  rmse 0.0614 worst 0.1383 sat 0.268
+stress 1.00 gust  9.0 seed  208 pid  rmse 0.1295 worst 0.3331 sat 0.248
+stress 1.00 gust  9.0 seed  208 lqr  rmse 0.0749 worst 0.2282 sat 0.299
+stress 1.00 gust  9.0 seed  208 mpc  rmse 0.0595 worst 0.1266 sat 0.280
+stress 1.00 gust  9.0 seed  209 pid  rmse 0.0963 worst 0.2375 sat 0.165
+stress 1.00 gust  9.0 seed  209 lqr  rmse 0.0621 worst 0.1703 sat 0.220
+stress 1.00 gust  9.0 seed  209 mpc  rmse 0.0547 worst 0.1220 sat 0.200
+stress 1.00 gust  9.0 seed  210 pid  rmse 0.1418 worst 0.3801 sat 0.258
+stress 1.00 gust  9.0 seed  210 lqr  rmse 0.0806 worst 0.2572 sat 0.281
+stress 1.00 gust  9.0 seed  210 mpc  rmse 0.0615 worst 0.1387 sat 0.269
+stress 1.00 gust  9.0 seed  211 pid  rmse 0.1227 worst 0.3606 sat 0.213
+stress 1.00 gust  9.0 seed  211 lqr  rmse 0.0765 worst 0.2634 sat 0.260
+stress 1.00 gust  9.0 seed  211 mpc  rmse 0.0607 worst 0.1404 sat 0.244
+stress 1.00 gust  9.0 seed  212 pid  rmse 0.1409 worst 0.3654 sat 0.251
+stress 1.00 gust  9.0 seed  212 lqr  rmse 0.0805 worst 0.2592 sat 0.275
+stress 1.00 gust  9.0 seed  212 mpc  rmse 0.0608 worst 0.1391 sat 0.260
+stress 1.00 gust  9.0 seed  213 pid  rmse 0.1225 worst 0.3569 sat 0.193
+stress 1.00 gust  9.0 seed  213 lqr  rmse 0.0815 worst 0.2906 sat 0.232
+stress 1.00 gust  9.0 seed  213 mpc  rmse 0.0638 worst 0.1485 sat 0.220
+stress 1.00 gust  9.0 seed  214 pid  rmse 0.1054 worst 0.2964 sat 0.194
+stress 1.00 gust  9.0 seed  214 lqr  rmse 0.0655 worst 0.2089 sat 0.237
+stress 1.00 gust  9.0 seed  214 mpc  rmse 0.0544 worst 0.1391 sat 0.221
+stress 1.00 gust  9.0 seed  215 pid  rmse 0.1105 worst 0.2943 sat 0.182
+stress 1.00 gust  9.0 seed  215 lqr  rmse 0.0725 worst 0.2444 sat 0.249
+stress 1.00 gust  9.0 seed  215 mpc  rmse 0.0573 worst 0.1424 sat 0.235
+stress 1.00 gust  9.0 seed  216 pid  rmse 0.1105 worst 0.2843 sat 0.191
+stress 1.00 gust  9.0 seed  216 lqr  rmse 0.0706 worst 0.2105 sat 0.246
+stress 1.00 gust  9.0 seed  216 mpc  rmse 0.0581 worst 0.1309 sat 0.234
+stress 1.00 gust  9.0 seed  217 pid  rmse 0.1088 worst 0.3127 sat 0.178
+stress 1.00 gust  9.0 seed  217 lqr  rmse 0.0711 worst 0.2403 sat 0.236
+stress 1.00 gust  9.0 seed  217 mpc  rmse 0.0575 worst 0.1403 sat 0.223
+stress 1.00 gust  9.0 seed  218 pid  rmse 0.1049 worst 0.2814 sat 0.173
+stress 1.00 gust  9.0 seed  218 lqr  rmse 0.0666 worst 0.2037 sat 0.220
+stress 1.00 gust  9.0 seed  218 mpc  rmse 0.0567 worst 0.1438 sat 0.202
+stress 1.00 gust  9.0 seed  219 pid  rmse 0.1188 worst 0.3116 sat 0.180
+stress 1.00 gust  9.0 seed  219 lqr  rmse 0.0722 worst 0.2177 sat 0.238
+stress 1.00 gust  9.0 seed  219 mpc  rmse 0.0595 worst 0.1137 sat 0.224
+stress 1.00 gust  9.0 seed  220 pid  rmse 0.1325 worst 0.3495 sat 0.238
+stress 1.00 gust  9.0 seed  220 lqr  rmse 0.0783 worst 0.2345 sat 0.290
+stress 1.00 gust  9.0 seed  220 mpc  rmse 0.0623 worst 0.1277 sat 0.274
+stress 1.00 gust  9.0 seed  221 pid  rmse 0.1325 worst 0.3709 sat 0.234
+stress 1.00 gust  9.0 seed  221 lqr  rmse 0.0775 worst 0.2547 sat 0.271
+stress 1.00 gust  9.0 seed  221 mpc  rmse 0.0605 worst 0.1453 sat 0.258
+stress 1.00 gust  9.0 seed  222 pid  rmse 0.1168 worst 0.2632 sat 0.197
+stress 1.00 gust  9.0 seed  222 lqr  rmse 0.0720 worst 0.1761 sat 0.258
+stress 1.00 gust  9.0 seed  222 mpc  rmse 0.0600 worst 0.1247 sat 0.239
+stress 1.00 gust  9.0 seed  223 pid  rmse 0.0935 worst 0.2319 sat 0.157
+stress 1.00 gust  9.0 seed  223 lqr  rmse 0.0588 worst 0.1372 sat 0.205
+stress 1.00 gust  9.0 seed  223 mpc  rmse 0.0528 worst 0.1363 sat 0.184
+stress 1.00 gust  9.0 seed  224 pid  rmse 0.1750 worst 0.4492 sat 0.350
+stress 1.00 gust  9.0 seed  224 lqr  rmse 0.0776 worst 0.2788 sat 0.303
+stress 1.00 gust  9.0 seed  224 mpc  rmse 0.0583 worst 0.1357 sat 0.286
+stress 1.00 gust  9.0 seed  225 pid  rmse 0.1189 worst 0.3484 sat 0.168
+stress 1.00 gust  9.0 seed  225 lqr  rmse 0.0723 worst 0.2235 sat 0.211
+stress 1.00 gust  9.0 seed  225 mpc  rmse 0.0609 worst 0.1495 sat 0.195
+stress 1.00 gust  9.0 seed  226 pid  rmse 0.0937 worst 0.2273 sat 0.155
+stress 1.00 gust  9.0 seed  226 lqr  rmse 0.0598 worst 0.1577 sat 0.209
+stress 1.00 gust  9.0 seed  226 mpc  rmse 0.0524 worst 0.1192 sat 0.191
+stress 1.00 gust  9.0 seed  227 pid  rmse 0.1242 worst 0.3901 sat 0.197
+stress 1.00 gust  9.0 seed  227 lqr  rmse 0.0807 worst 0.2914 sat 0.234
+stress 1.00 gust  9.0 seed  227 mpc  rmse 0.0633 worst 0.1513 sat 0.220
+stress 1.00 gust  9.0 seed  228 pid  rmse 0.1162 worst 0.2832 sat 0.242
+stress 1.00 gust  9.0 seed  228 lqr  rmse 0.0714 worst 0.2354 sat 0.287
+stress 1.00 gust  9.0 seed  228 mpc  rmse 0.0530 worst 0.0934 sat 0.270
+stress 1.00 gust  9.0 seed  229 pid  rmse 0.1251 worst 0.3125 sat 0.244
+stress 1.00 gust  9.0 seed  229 lqr  rmse 0.0737 worst 0.2336 sat 0.287
+stress 1.00 gust  9.0 seed  229 mpc  rmse 0.0574 worst 0.1291 sat 0.272
+stress 1.00 gust  9.0 seed  230 pid  rmse 0.1292 worst 0.3595 sat 0.230
+stress 1.00 gust  9.0 seed  230 lqr  rmse 0.0797 worst 0.2627 sat 0.267
+stress 1.00 gust  9.0 seed  230 mpc  rmse 0.0619 worst 0.1512 sat 0.255
+stress 1.00 gust  0.0 seed  201 pid  rmse 0.0591 worst 0.1100 sat 0.159
+stress 1.00 gust  0.0 seed  201 lqr  rmse 0.0317 worst 0.0702 sat 0.241
+stress 1.00 gust  0.0 seed  201 mpc  rmse 0.0287 worst 0.0455 sat 0.224
+stress 1.00 gust  0.0 seed  202 pid  rmse 0.0692 worst 0.1307 sat 0.175
+stress 1.00 gust  0.0 seed  202 lqr  rmse 0.0383 worst 0.0758 sat 0.246
+stress 1.00 gust  0.0 seed  202 mpc  rmse 0.0333 worst 0.0549 sat 0.231
+stress 1.00 gust  0.0 seed  203 pid  rmse 0.0500 worst 0.0685 sat 0.144
+stress 1.00 gust  0.0 seed  203 lqr  rmse 0.0306 worst 0.0472 sat 0.228
+stress 1.00 gust  0.0 seed  203 mpc  rmse 0.0270 worst 0.0335 sat 0.212
+stress 1.00 gust  0.0 seed  204 pid  rmse 0.0592 worst 0.0777 sat 0.167
+stress 1.00 gust  0.0 seed  204 lqr  rmse 0.0346 worst 0.0485 sat 0.232
+stress 1.00 gust  0.0 seed  204 mpc  rmse 0.0292 worst 0.0464 sat 0.217
+stress 1.00 gust  0.0 seed  205 pid  rmse 0.0657 worst 0.1091 sat 0.171
+stress 1.00 gust  0.0 seed  205 lqr  rmse 0.0357 worst 0.0690 sat 0.235
+stress 1.00 gust  0.0 seed  205 mpc  rmse 0.0321 worst 0.0548 sat 0.217
+stress 1.00 gust  0.0 seed  206 pid  rmse 0.0557 worst 0.0970 sat 0.151
+stress 1.00 gust  0.0 seed  206 lqr  rmse 0.0353 worst 0.0793 sat 0.225
+stress 1.00 gust  0.0 seed  206 mpc  rmse 0.0298 worst 0.0440 sat 0.214
+stress 1.00 gust  0.0 seed  207 pid  rmse 0.0752 worst 0.1390 sat 0.178
+stress 1.00 gust  0.0 seed  207 lqr  rmse 0.0379 worst 0.0738 sat 0.255
+stress 1.00 gust  0.0 seed  207 mpc  rmse 0.0337 worst 0.0561 sat 0.235
+stress 1.00 gust  0.0 seed  208 pid  rmse 0.0679 worst 0.0877 sat 0.187
+stress 1.00 gust  0.0 seed  208 lqr  rmse 0.0366 worst 0.0543 sat 0.261
+stress 1.00 gust  0.0 seed  208 mpc  rmse 0.0323 worst 0.0375 sat 0.240
+stress 1.00 gust  0.0 seed  209 pid  rmse 0.0516 worst 0.0892 sat 0.108
+stress 1.00 gust  0.0 seed  209 lqr  rmse 0.0340 worst 0.0556 sat 0.160
+stress 1.00 gust  0.0 seed  209 mpc  rmse 0.0310 worst 0.0544 sat 0.144
+stress 1.00 gust  0.0 seed  210 pid  rmse 0.0704 worst 0.1391 sat 0.176
+stress 1.00 gust  0.0 seed  210 lqr  rmse 0.0403 worst 0.0965 sat 0.247
+stress 1.00 gust  0.0 seed  210 mpc  rmse 0.0334 worst 0.0549 sat 0.233
+stress 1.00 gust  0.0 seed  211 pid  rmse 0.0545 worst 0.0863 sat 0.151
+stress 1.00 gust  0.0 seed  211 lqr  rmse 0.0337 worst 0.0623 sat 0.217
+stress 1.00 gust  0.0 seed  211 mpc  rmse 0.0301 worst 0.0399 sat 0.202
+stress 1.00 gust  0.0 seed  212 pid  rmse 0.0613 worst 0.1199 sat 0.175
+stress 1.00 gust  0.0 seed  212 lqr  rmse 0.0352 worst 0.0883 sat 0.238
+stress 1.00 gust  0.0 seed  212 mpc  rmse 0.0296 worst 0.0485 sat 0.220
+stress 1.00 gust  0.0 seed  213 pid  rmse 0.0537 worst 0.0836 sat 0.124
+stress 1.00 gust  0.0 seed  213 lqr  rmse 0.0354 worst 0.0688 sat 0.188
+stress 1.00 gust  0.0 seed  213 mpc  rmse 0.0323 worst 0.0527 sat 0.175
+stress 1.00 gust  0.0 seed  214 pid  rmse 0.0478 worst 0.0765 sat 0.134
+stress 1.00 gust  0.0 seed  214 lqr  rmse 0.0302 worst 0.0519 sat 0.182
+stress 1.00 gust  0.0 seed  214 mpc  rmse 0.0282 worst 0.0412 sat 0.170
+stress 1.00 gust  0.0 seed  215 pid  rmse 0.0526 worst 0.0737 sat 0.128
+stress 1.00 gust  0.0 seed  215 lqr  rmse 0.0320 worst 0.0453 sat 0.208
+stress 1.00 gust  0.0 seed  215 mpc  rmse 0.0299 worst 0.0463 sat 0.194
+stress 1.00 gust  0.0 seed  216 pid  rmse 0.0459 worst 0.0740 sat 0.128
+stress 1.00 gust  0.0 seed  216 lqr  rmse 0.0296 worst 0.0518 sat 0.199
+stress 1.00 gust  0.0 seed  216 mpc  rmse 0.0273 worst 0.0452 sat 0.188
+stress 1.00 gust  0.0 seed  217 pid  rmse 0.0461 worst 0.0774 sat 0.116
+stress 1.00 gust  0.0 seed  217 lqr  rmse 0.0296 worst 0.0490 sat 0.188
+stress 1.00 gust  0.0 seed  217 mpc  rmse 0.0280 worst 0.0493 sat 0.175
+stress 1.00 gust  0.0 seed  218 pid  rmse 0.0413 worst 0.0580 sat 0.110
+stress 1.00 gust  0.0 seed  218 lqr  rmse 0.0268 worst 0.0406 sat 0.163
+stress 1.00 gust  0.0 seed  218 mpc  rmse 0.0256 worst 0.0395 sat 0.148
+stress 1.00 gust  0.0 seed  219 pid  rmse 0.0619 worst 0.0842 sat 0.123
+stress 1.00 gust  0.0 seed  219 lqr  rmse 0.0378 worst 0.0578 sat 0.205
+stress 1.00 gust  0.0 seed  219 mpc  rmse 0.0349 worst 0.0557 sat 0.191
+stress 1.00 gust  0.0 seed  220 pid  rmse 0.0716 worst 0.1011 sat 0.167
+stress 1.00 gust  0.0 seed  220 lqr  rmse 0.0404 worst 0.0641 sat 0.253
+stress 1.00 gust  0.0 seed  220 mpc  rmse 0.0354 worst 0.0526 sat 0.235
+stress 1.00 gust  0.0 seed  221 pid  rmse 0.0604 worst 0.1182 sat 0.155
+stress 1.00 gust  0.0 seed  221 lqr  rmse 0.0336 worst 0.0794 sat 0.233
+stress 1.00 gust  0.0 seed  221 mpc  rmse 0.0303 worst 0.0575 sat 0.217
+stress 1.00 gust  0.0 seed  222 pid  rmse 0.0551 worst 0.0805 sat 0.140
+stress 1.00 gust  0.0 seed  222 lqr  rmse 0.0337 worst 0.0591 sat 0.211
+stress 1.00 gust  0.0 seed  222 mpc  rmse 0.0298 worst 0.0452 sat 0.199
+stress 1.00 gust  0.0 seed  223 pid  rmse 0.0365 worst 0.0520 sat 0.102
+stress 1.00 gust  0.0 seed  223 lqr  rmse 0.0261 worst 0.0380 sat 0.145
+stress 1.00 gust  0.0 seed  223 mpc  rmse 0.0241 worst 0.0385 sat 0.129
+stress 1.00 gust  0.0 seed  224 pid  rmse 0.0751 worst 0.1141 sat 0.202
+stress 1.00 gust  0.0 seed  224 lqr  rmse 0.0393 worst 0.0689 sat 0.271
+stress 1.00 gust  0.0 seed  224 mpc  rmse 0.0329 worst 0.0443 sat 0.251
+stress 1.00 gust  0.0 seed  225 pid  rmse 0.0464 worst 0.0921 sat 0.103
+stress 1.00 gust  0.0 seed  225 lqr  rmse 0.0288 worst 0.0588 sat 0.164
+stress 1.00 gust  0.0 seed  225 mpc  rmse 0.0270 worst 0.0435 sat 0.151
+stress 1.00 gust  0.0 seed  226 pid  rmse 0.0455 worst 0.0799 sat 0.102
+stress 1.00 gust  0.0 seed  226 lqr  rmse 0.0306 worst 0.0506 sat 0.154
+stress 1.00 gust  0.0 seed  226 mpc  rmse 0.0285 worst 0.0495 sat 0.141
+stress 1.00 gust  0.0 seed  227 pid  rmse 0.0514 worst 0.1265 sat 0.129
+stress 1.00 gust  0.0 seed  227 lqr  rmse 0.0330 worst 0.0847 sat 0.190
+stress 1.00 gust  0.0 seed  227 mpc  rmse 0.0295 worst 0.0602 sat 0.177
+stress 1.00 gust  0.0 seed  228 pid  rmse 0.0729 worst 0.1030 sat 0.175
+stress 1.00 gust  0.0 seed  228 lqr  rmse 0.0396 worst 0.0639 sat 0.253
+stress 1.00 gust  0.0 seed  228 mpc  rmse 0.0349 worst 0.0585 sat 0.234
+stress 1.00 gust  0.0 seed  229 pid  rmse 0.0593 worst 0.1028 sat 0.172
+stress 1.00 gust  0.0 seed  229 lqr  rmse 0.0329 worst 0.0727 sat 0.247
+stress 1.00 gust  0.0 seed  229 mpc  rmse 0.0294 worst 0.0462 sat 0.230
+stress 1.00 gust  0.0 seed  230 pid  rmse 0.0587 worst 0.0946 sat 0.166
+stress 1.00 gust  0.0 seed  230 lqr  rmse 0.0356 worst 0.0714 sat 0.231
+stress 1.00 gust  0.0 seed  230 mpc  rmse 0.0313 worst 0.0469 sat 0.217
+saved example_flight.png (127 KB)
+--- stress: done in 713.8 s
+--- payload: started
+payload 0.0 seed  201 pid  rmse 0.0968 worst 0.2202 sat 0.000 peak 0.649
+payload 0.0 seed  201 lqr  rmse 0.0618 worst 0.1510 sat 0.000 peak 0.644
+payload 0.0 seed  201 mpc  rmse 0.0618 worst 0.1510 sat 0.000 peak 0.644
+payload 0.0 seed  202 pid  rmse 0.1027 worst 0.2256 sat 0.000 peak 0.653
+payload 0.0 seed  202 lqr  rmse 0.0655 worst 0.1559 sat 0.000 peak 0.647
+payload 0.0 seed  202 mpc  rmse 0.0655 worst 0.1559 sat 0.000 peak 0.647
+payload 0.0 seed  203 pid  rmse 0.0907 worst 0.2143 sat 0.000 peak 0.648
+payload 0.0 seed  203 lqr  rmse 0.0582 worst 0.1485 sat 0.000 peak 0.641
+payload 0.0 seed  203 mpc  rmse 0.0582 worst 0.1485 sat 0.000 peak 0.641
+payload 0.0 seed  204 pid  rmse 0.0973 worst 0.2267 sat 0.000 peak 0.650
+payload 0.0 seed  204 lqr  rmse 0.0628 worst 0.1598 sat 0.000 peak 0.644
+payload 0.0 seed  204 mpc  rmse 0.0628 worst 0.1598 sat 0.000 peak 0.644
+payload 0.0 seed  205 pid  rmse 0.0883 worst 0.1863 sat 0.000 peak 0.648
+payload 0.0 seed  205 lqr  rmse 0.0562 worst 0.1255 sat 0.000 peak 0.642
+payload 0.0 seed  205 mpc  rmse 0.0562 worst 0.1255 sat 0.000 peak 0.642
+payload 0.0 seed  206 pid  rmse 0.1002 worst 0.2148 sat 0.000 peak 0.651
+payload 0.0 seed  206 lqr  rmse 0.0655 worst 0.1527 sat 0.000 peak 0.644
+payload 0.0 seed  206 mpc  rmse 0.0655 worst 0.1527 sat 0.000 peak 0.644
+payload 0.0 seed  207 pid  rmse 0.1023 worst 0.2165 sat 0.000 peak 0.655
+payload 0.0 seed  207 lqr  rmse 0.0637 worst 0.1434 sat 0.000 peak 0.648
+payload 0.0 seed  207 mpc  rmse 0.0637 worst 0.1434 sat 0.000 peak 0.648
+payload 0.0 seed  208 pid  rmse 0.0948 worst 0.1997 sat 0.000 peak 0.649
+payload 0.0 seed  208 lqr  rmse 0.0600 worst 0.1363 sat 0.000 peak 0.644
+payload 0.0 seed  208 mpc  rmse 0.0600 worst 0.1363 sat 0.000 peak 0.644
+payload 0.0 seed  209 pid  rmse 0.0891 worst 0.2019 sat 0.000 peak 0.645
+payload 0.0 seed  209 lqr  rmse 0.0588 worst 0.1438 sat 0.000 peak 0.640
+payload 0.0 seed  209 mpc  rmse 0.0588 worst 0.1438 sat 0.000 peak 0.640
+payload 0.0 seed  210 pid  rmse 0.1010 worst 0.2170 sat 0.000 peak 0.648
+payload 0.0 seed  210 lqr  rmse 0.0643 worst 0.1485 sat 0.000 peak 0.642
+payload 0.0 seed  210 mpc  rmse 0.0643 worst 0.1485 sat 0.000 peak 0.642
+payload 0.0 seed  211 pid  rmse 0.0986 worst 0.2085 sat 0.000 peak 0.651
+payload 0.0 seed  211 lqr  rmse 0.0630 worst 0.1403 sat 0.000 peak 0.646
+payload 0.0 seed  211 mpc  rmse 0.0630 worst 0.1403 sat 0.000 peak 0.646
+payload 0.0 seed  212 pid  rmse 0.1006 worst 0.2239 sat 0.000 peak 0.646
+payload 0.0 seed  212 lqr  rmse 0.0648 worst 0.1554 sat 0.000 peak 0.641
+payload 0.0 seed  212 mpc  rmse 0.0648 worst 0.1554 sat 0.000 peak 0.641
+payload 0.0 seed  213 pid  rmse 0.1008 worst 0.2309 sat 0.000 peak 0.650
+payload 0.0 seed  213 lqr  rmse 0.0657 worst 0.1628 sat 0.000 peak 0.644
+payload 0.0 seed  213 mpc  rmse 0.0657 worst 0.1628 sat 0.000 peak 0.644
+payload 0.0 seed  214 pid  rmse 0.0906 worst 0.2037 sat 0.000 peak 0.648
+payload 0.0 seed  214 lqr  rmse 0.0589 worst 0.1417 sat 0.000 peak 0.643
+payload 0.0 seed  214 mpc  rmse 0.0589 worst 0.1417 sat 0.000 peak 0.643
+payload 0.0 seed  215 pid  rmse 0.0910 worst 0.2124 sat 0.000 peak 0.648
+payload 0.0 seed  215 lqr  rmse 0.0589 worst 0.1478 sat 0.000 peak 0.642
+payload 0.0 seed  215 mpc  rmse 0.0589 worst 0.1478 sat 0.000 peak 0.642
+payload 0.0 seed  216 pid  rmse 0.0962 worst 0.2137 sat 0.000 peak 0.643
+payload 0.0 seed  216 lqr  rmse 0.0627 worst 0.1500 sat 0.000 peak 0.638
+payload 0.0 seed  216 mpc  rmse 0.0627 worst 0.1500 sat 0.000 peak 0.638
+payload 0.0 seed  217 pid  rmse 0.0934 worst 0.2195 sat 0.000 peak 0.649
+payload 0.0 seed  217 lqr  rmse 0.0610 worst 0.1565 sat 0.000 peak 0.643
+payload 0.0 seed  217 mpc  rmse 0.0610 worst 0.1565 sat 0.000 peak 0.643
+payload 0.0 seed  218 pid  rmse 0.0938 worst 0.2199 sat 0.000 peak 0.646
+payload 0.0 seed  218 lqr  rmse 0.0616 worst 0.1580 sat 0.000 peak 0.641
+payload 0.0 seed  218 mpc  rmse 0.0616 worst 0.1580 sat 0.000 peak 0.641
+payload 0.0 seed  219 pid  rmse 0.1006 worst 0.2148 sat 0.000 peak 0.650
+payload 0.0 seed  219 lqr  rmse 0.0653 worst 0.1548 sat 0.000 peak 0.645
+payload 0.0 seed  219 mpc  rmse 0.0653 worst 0.1548 sat 0.000 peak 0.645
+payload 0.0 seed  220 pid  rmse 0.1021 worst 0.2054 sat 0.000 peak 0.651
+payload 0.0 seed  220 lqr  rmse 0.0651 worst 0.1509 sat 0.000 peak 0.644
+payload 0.0 seed  220 mpc  rmse 0.0651 worst 0.1509 sat 0.000 peak 0.644
+payload 0.0 seed  221 pid  rmse 0.1016 worst 0.2319 sat 0.000 peak 0.649
+payload 0.0 seed  221 lqr  rmse 0.0653 worst 0.1587 sat 0.000 peak 0.642
+payload 0.0 seed  221 mpc  rmse 0.0653 worst 0.1587 sat 0.000 peak 0.642
+payload 0.0 seed  222 pid  rmse 0.1027 worst 0.2165 sat 0.000 peak 0.647
+payload 0.0 seed  222 lqr  rmse 0.0668 worst 0.1546 sat 0.000 peak 0.640
+payload 0.0 seed  222 mpc  rmse 0.0668 worst 0.1546 sat 0.000 peak 0.640
+payload 0.0 seed  223 pid  rmse 0.0890 worst 0.2117 sat 0.000 peak 0.642
+payload 0.0 seed  223 lqr  rmse 0.0588 worst 0.1494 sat 0.000 peak 0.638
+payload 0.0 seed  223 mpc  rmse 0.0588 worst 0.1494 sat 0.000 peak 0.638
+payload 0.0 seed  224 pid  rmse 0.0966 worst 0.2127 sat 0.000 peak 0.649
+payload 0.0 seed  224 lqr  rmse 0.0606 worst 0.1451 sat 0.000 peak 0.642
+payload 0.0 seed  224 mpc  rmse 0.0606 worst 0.1451 sat 0.000 peak 0.642
+payload 0.0 seed  225 pid  rmse 0.1037 worst 0.2270 sat 0.000 peak 0.650
+payload 0.0 seed  225 lqr  rmse 0.0675 worst 0.1571 sat 0.000 peak 0.646
+payload 0.0 seed  225 mpc  rmse 0.0675 worst 0.1571 sat 0.000 peak 0.646
+payload 0.0 seed  226 pid  rmse 0.0903 worst 0.1975 sat 0.000 peak 0.640
+payload 0.0 seed  226 lqr  rmse 0.0598 worst 0.1412 sat 0.000 peak 0.638
+payload 0.0 seed  226 mpc  rmse 0.0598 worst 0.1412 sat 0.000 peak 0.638
+payload 0.0 seed  227 pid  rmse 0.1032 worst 0.2314 sat 0.000 peak 0.649
+payload 0.0 seed  227 lqr  rmse 0.0673 worst 0.1664 sat 0.000 peak 0.643
+payload 0.0 seed  227 mpc  rmse 0.0673 worst 0.1664 sat 0.000 peak 0.643
+payload 0.0 seed  228 pid  rmse 0.0970 worst 0.2113 sat 0.000 peak 0.646
+payload 0.0 seed  228 lqr  rmse 0.0614 worst 0.1542 sat 0.000 peak 0.641
+payload 0.0 seed  228 mpc  rmse 0.0614 worst 0.1542 sat 0.000 peak 0.641
+payload 0.0 seed  229 pid  rmse 0.0972 worst 0.2165 sat 0.000 peak 0.645
+payload 0.0 seed  229 lqr  rmse 0.0626 worst 0.1515 sat 0.000 peak 0.642
+payload 0.0 seed  229 mpc  rmse 0.0626 worst 0.1515 sat 0.000 peak 0.642
+payload 0.0 seed  230 pid  rmse 0.1026 worst 0.2270 sat 0.000 peak 0.647
+payload 0.0 seed  230 lqr  rmse 0.0667 worst 0.1611 sat 0.000 peak 0.641
+payload 0.0 seed  230 mpc  rmse 0.0667 worst 0.1611 sat 0.000 peak 0.641
+payload 0.5 seed  201 pid  rmse 0.0934 worst 0.2136 sat 0.000 peak 0.803
+payload 0.5 seed  201 lqr  rmse 0.0585 worst 0.1442 sat 0.000 peak 0.797
+payload 0.5 seed  201 mpc  rmse 0.0585 worst 0.1442 sat 0.000 peak 0.797
+payload 0.5 seed  202 pid  rmse 0.0991 worst 0.2189 sat 0.000 peak 0.808
+payload 0.5 seed  202 lqr  rmse 0.0619 worst 0.1489 sat 0.000 peak 0.801
+payload 0.5 seed  202 mpc  rmse 0.0619 worst 0.1489 sat 0.000 peak 0.801
+payload 0.5 seed  203 pid  rmse 0.0875 worst 0.2079 sat 0.000 peak 0.801
+payload 0.5 seed  203 lqr  rmse 0.0550 worst 0.1418 sat 0.000 peak 0.793
+payload 0.5 seed  203 mpc  rmse 0.0550 worst 0.1418 sat 0.000 peak 0.793
+payload 0.5 seed  204 pid  rmse 0.0939 worst 0.2200 sat 0.000 peak 0.802
+payload 0.5 seed  204 lqr  rmse 0.0594 worst 0.1524 sat 0.000 peak 0.796
+payload 0.5 seed  204 mpc  rmse 0.0594 worst 0.1524 sat 0.000 peak 0.796
+payload 0.5 seed  205 pid  rmse 0.0854 worst 0.1811 sat 0.000 peak 0.802
+payload 0.5 seed  205 lqr  rmse 0.0533 worst 0.1202 sat 0.000 peak 0.795
+payload 0.5 seed  205 mpc  rmse 0.0533 worst 0.1202 sat 0.000 peak 0.795
+payload 0.5 seed  206 pid  rmse 0.0967 worst 0.2091 sat 0.000 peak 0.803
+payload 0.5 seed  206 lqr  rmse 0.0619 worst 0.1459 sat 0.000 peak 0.796
+payload 0.5 seed  206 mpc  rmse 0.0619 worst 0.1459 sat 0.000 peak 0.796
+payload 0.5 seed  207 pid  rmse 0.0991 worst 0.2103 sat 0.000 peak 0.811
+payload 0.5 seed  207 lqr  rmse 0.0604 worst 0.1374 sat 0.000 peak 0.802
+payload 0.5 seed  207 mpc  rmse 0.0604 worst 0.1374 sat 0.000 peak 0.802
+payload 0.5 seed  208 pid  rmse 0.0914 worst 0.1943 sat 0.000 peak 0.804
+payload 0.5 seed  208 lqr  rmse 0.0567 worst 0.1307 sat 0.000 peak 0.797
+payload 0.5 seed  208 mpc  rmse 0.0567 worst 0.1307 sat 0.000 peak 0.797
+payload 0.5 seed  209 pid  rmse 0.0861 worst 0.1956 sat 0.000 peak 0.798
+payload 0.5 seed  209 lqr  rmse 0.0557 worst 0.1367 sat 0.000 peak 0.792
+payload 0.5 seed  209 mpc  rmse 0.0557 worst 0.1367 sat 0.000 peak 0.792
+payload 0.5 seed  210 pid  rmse 0.0976 worst 0.2110 sat 0.000 peak 0.803
+payload 0.5 seed  210 lqr  rmse 0.0608 worst 0.1421 sat 0.000 peak 0.795
+payload 0.5 seed  210 mpc  rmse 0.0608 worst 0.1421 sat 0.000 peak 0.795
+payload 0.5 seed  211 pid  rmse 0.0953 worst 0.2025 sat 0.000 peak 0.805
+payload 0.5 seed  211 lqr  rmse 0.0597 worst 0.1342 sat 0.000 peak 0.799
+payload 0.5 seed  211 mpc  rmse 0.0597 worst 0.1342 sat 0.000 peak 0.799
+payload 0.5 seed  212 pid  rmse 0.0971 worst 0.2172 sat 0.000 peak 0.800
+payload 0.5 seed  212 lqr  rmse 0.0612 worst 0.1482 sat 0.000 peak 0.793
+payload 0.5 seed  212 mpc  rmse 0.0612 worst 0.1482 sat 0.000 peak 0.793
+payload 0.5 seed  213 pid  rmse 0.0972 worst 0.2238 sat 0.000 peak 0.804
+payload 0.5 seed  213 lqr  rmse 0.0621 worst 0.1550 sat 0.000 peak 0.797
+payload 0.5 seed  213 mpc  rmse 0.0621 worst 0.1550 sat 0.000 peak 0.797
+payload 0.5 seed  214 pid  rmse 0.0875 worst 0.1979 sat 0.000 peak 0.802
+payload 0.5 seed  214 lqr  rmse 0.0557 worst 0.1354 sat 0.000 peak 0.795
+payload 0.5 seed  214 mpc  rmse 0.0557 worst 0.1354 sat 0.000 peak 0.795
+payload 0.5 seed  215 pid  rmse 0.0876 worst 0.2057 sat 0.000 peak 0.801
+payload 0.5 seed  215 lqr  rmse 0.0555 worst 0.1407 sat 0.000 peak 0.794
+payload 0.5 seed  215 mpc  rmse 0.0555 worst 0.1407 sat 0.000 peak 0.794
+payload 0.5 seed  216 pid  rmse 0.0928 worst 0.2072 sat 0.000 peak 0.797
+payload 0.5 seed  216 lqr  rmse 0.0593 worst 0.1430 sat 0.000 peak 0.790
+payload 0.5 seed  216 mpc  rmse 0.0593 worst 0.1430 sat 0.000 peak 0.790
+payload 0.5 seed  217 pid  rmse 0.0903 worst 0.2129 sat 0.000 peak 0.802
+payload 0.5 seed  217 lqr  rmse 0.0577 worst 0.1490 sat 0.000 peak 0.796
+payload 0.5 seed  217 mpc  rmse 0.0577 worst 0.1490 sat 0.000 peak 0.796
+payload 0.5 seed  218 pid  rmse 0.0905 worst 0.2129 sat 0.000 peak 0.799
+payload 0.5 seed  218 lqr  rmse 0.0582 worst 0.1500 sat 0.000 peak 0.794
+payload 0.5 seed  218 mpc  rmse 0.0582 worst 0.1500 sat 0.000 peak 0.794
+payload 0.5 seed  219 pid  rmse 0.0970 worst 0.2071 sat 0.000 peak 0.805
+payload 0.5 seed  219 lqr  rmse 0.0617 worst 0.1463 sat 0.000 peak 0.798
+payload 0.5 seed  219 mpc  rmse 0.0617 worst 0.1463 sat 0.000 peak 0.798
+payload 0.5 seed  220 pid  rmse 0.0988 worst 0.1994 sat 0.000 peak 0.806
+payload 0.5 seed  220 lqr  rmse 0.0617 worst 0.1430 sat 0.000 peak 0.798
+payload 0.5 seed  220 mpc  rmse 0.0617 worst 0.1430 sat 0.000 peak 0.798
+payload 0.5 seed  221 pid  rmse 0.0982 worst 0.2247 sat 0.000 peak 0.803
+payload 0.5 seed  221 lqr  rmse 0.0618 worst 0.1513 sat 0.000 peak 0.795
+payload 0.5 seed  221 mpc  rmse 0.0618 worst 0.1513 sat 0.000 peak 0.795
+payload 0.5 seed  222 pid  rmse 0.0989 worst 0.2086 sat 0.000 peak 0.800
+payload 0.5 seed  222 lqr  rmse 0.0630 worst 0.1459 sat 0.000 peak 0.793
+payload 0.5 seed  222 mpc  rmse 0.0630 worst 0.1459 sat 0.000 peak 0.793
+payload 0.5 seed  223 pid  rmse 0.0856 worst 0.2048 sat 0.000 peak 0.795
+payload 0.5 seed  223 lqr  rmse 0.0554 worst 0.1418 sat 0.000 peak 0.790
+payload 0.5 seed  223 mpc  rmse 0.0554 worst 0.1418 sat 0.000 peak 0.790
+payload 0.5 seed  224 pid  rmse 0.0936 worst 0.2068 sat 0.000 peak 0.804
+payload 0.5 seed  224 lqr  rmse 0.0575 worst 0.1389 sat 0.000 peak 0.795
+payload 0.5 seed  224 mpc  rmse 0.0575 worst 0.1389 sat 0.000 peak 0.795
+payload 0.5 seed  225 pid  rmse 0.1000 worst 0.2198 sat 0.000 peak 0.804
+payload 0.5 seed  225 lqr  rmse 0.0638 worst 0.1494 sat 0.000 peak 0.799
+payload 0.5 seed  225 mpc  rmse 0.0638 worst 0.1494 sat 0.000 peak 0.799
+payload 0.5 seed  226 pid  rmse 0.0871 worst 0.1916 sat 0.000 peak 0.793
+payload 0.5 seed  226 lqr  rmse 0.0565 worst 0.1344 sat 0.000 peak 0.790
+payload 0.5 seed  226 mpc  rmse 0.0565 worst 0.1344 sat 0.000 peak 0.790
+payload 0.5 seed  227 pid  rmse 0.0997 worst 0.2243 sat 0.000 peak 0.803
+payload 0.5 seed  227 lqr  rmse 0.0637 worst 0.1584 sat 0.000 peak 0.795
+payload 0.5 seed  227 mpc  rmse 0.0637 worst 0.1584 sat 0.000 peak 0.795
+payload 0.5 seed  228 pid  rmse 0.0938 worst 0.2041 sat 0.000 peak 0.800
+payload 0.5 seed  228 lqr  rmse 0.0582 worst 0.1459 sat 0.000 peak 0.794
+payload 0.5 seed  228 mpc  rmse 0.0582 worst 0.1459 sat 0.000 peak 0.794
+payload 0.5 seed  229 pid  rmse 0.0939 worst 0.2102 sat 0.000 peak 0.799
+payload 0.5 seed  229 lqr  rmse 0.0592 worst 0.1446 sat 0.000 peak 0.793
+payload 0.5 seed  229 mpc  rmse 0.0592 worst 0.1446 sat 0.000 peak 0.793
+payload 0.5 seed  230 pid  rmse 0.0993 worst 0.2209 sat 0.000 peak 0.800
+payload 0.5 seed  230 lqr  rmse 0.0632 worst 0.1539 sat 0.000 peak 0.793
+payload 0.5 seed  230 mpc  rmse 0.0632 worst 0.1539 sat 0.000 peak 0.793
+payload 1.0 seed  201 pid  rmse 0.0915 worst 0.2098 sat 0.000 peak 0.957
+payload 1.0 seed  201 lqr  rmse 0.0562 worst 0.1395 sat 0.000 peak 0.950
+payload 1.0 seed  201 mpc  rmse 0.0562 worst 0.1395 sat 0.000 peak 0.950
+payload 1.0 seed  202 pid  rmse 0.0970 worst 0.2151 sat 0.000 peak 0.963
+payload 1.0 seed  202 lqr  rmse 0.0594 worst 0.1442 sat 0.000 peak 0.955
+payload 1.0 seed  202 mpc  rmse 0.0594 worst 0.1442 sat 0.000 peak 0.955
+payload 1.0 seed  203 pid  rmse 0.0857 worst 0.2043 sat 0.000 peak 0.955
+payload 1.0 seed  203 lqr  rmse 0.0529 worst 0.1372 sat 0.000 peak 0.945
+payload 1.0 seed  203 mpc  rmse 0.0529 worst 0.1372 sat 0.000 peak 0.945
+payload 1.0 seed  204 pid  rmse 0.0920 worst 0.2162 sat 0.000 peak 0.955
+payload 1.0 seed  204 lqr  rmse 0.0571 worst 0.1474 sat 0.000 peak 0.947
+payload 1.0 seed  204 mpc  rmse 0.0571 worst 0.1474 sat 0.000 peak 0.947
+payload 1.0 seed  205 pid  rmse 0.0838 worst 0.1782 sat 0.000 peak 0.955
+payload 1.0 seed  205 lqr  rmse 0.0513 worst 0.1167 sat 0.000 peak 0.947
+payload 1.0 seed  205 mpc  rmse 0.0513 worst 0.1167 sat 0.000 peak 0.947
+payload 1.0 seed  206 pid  rmse 0.0947 worst 0.2059 sat 0.000 peak 0.956
+payload 1.0 seed  206 lqr  rmse 0.0595 worst 0.1412 sat 0.000 peak 0.948
+payload 1.0 seed  206 mpc  rmse 0.0595 worst 0.1412 sat 0.000 peak 0.948
+payload 1.0 seed  207 pid  rmse 0.0972 worst 0.2067 sat 0.000 peak 0.966
+payload 1.0 seed  207 lqr  rmse 0.0582 worst 0.1334 sat 0.000 peak 0.956
+payload 1.0 seed  207 mpc  rmse 0.0582 worst 0.1334 sat 0.000 peak 0.956
+payload 1.0 seed  208 pid  rmse 0.0895 worst 0.1913 sat 0.000 peak 0.958
+payload 1.0 seed  208 lqr  rmse 0.0545 worst 0.1269 sat 0.000 peak 0.950
+payload 1.0 seed  208 mpc  rmse 0.0545 worst 0.1269 sat 0.000 peak 0.950
+payload 1.0 seed  209 pid  rmse 0.0843 worst 0.1921 sat 0.000 peak 0.950
+payload 1.0 seed  209 lqr  rmse 0.0535 worst 0.1319 sat 0.000 peak 0.943
+payload 1.0 seed  209 mpc  rmse 0.0535 worst 0.1319 sat 0.000 peak 0.943
+payload 1.0 seed  210 pid  rmse 0.0956 worst 0.2076 sat 0.000 peak 0.956
+payload 1.0 seed  210 lqr  rmse 0.0585 worst 0.1377 sat 0.000 peak 0.948
+payload 1.0 seed  210 mpc  rmse 0.0585 worst 0.1377 sat 0.000 peak 0.948
+payload 1.0 seed  211 pid  rmse 0.0933 worst 0.1992 sat 0.000 peak 0.960
+payload 1.0 seed  211 lqr  rmse 0.0574 worst 0.1300 sat 0.000 peak 0.953
+payload 1.0 seed  211 mpc  rmse 0.0574 worst 0.1300 sat 0.000 peak 0.953
+payload 1.0 seed  212 pid  rmse 0.0950 worst 0.2134 sat 0.000 peak 0.953
+payload 1.0 seed  212 lqr  rmse 0.0588 worst 0.1434 sat 0.000 peak 0.945
+payload 1.0 seed  212 mpc  rmse 0.0588 worst 0.1434 sat 0.000 peak 0.945
+payload 1.0 seed  213 pid  rmse 0.0951 worst 0.2198 sat 0.000 peak 0.958
+payload 1.0 seed  213 lqr  rmse 0.0597 worst 0.1498 sat 0.000 peak 0.949
+payload 1.0 seed  213 mpc  rmse 0.0597 worst 0.1498 sat 0.000 peak 0.949
+payload 1.0 seed  214 pid  rmse 0.0858 worst 0.1947 sat 0.000 peak 0.955
+payload 1.0 seed  214 lqr  rmse 0.0535 worst 0.1311 sat 0.000 peak 0.946
+payload 1.0 seed  214 mpc  rmse 0.0535 worst 0.1311 sat 0.000 peak 0.946
+payload 1.0 seed  215 pid  rmse 0.0856 worst 0.2018 sat 0.000 peak 0.954
+payload 1.0 seed  215 lqr  rmse 0.0533 worst 0.1358 sat 0.000 peak 0.947
+payload 1.0 seed  215 mpc  rmse 0.0533 worst 0.1358 sat 0.000 peak 0.947
+payload 1.0 seed  216 pid  rmse 0.0910 worst 0.2034 sat 0.000 peak 0.950
+payload 1.0 seed  216 lqr  rmse 0.0570 worst 0.1382 sat 0.000 peak 0.942
+payload 1.0 seed  216 mpc  rmse 0.0570 worst 0.1382 sat 0.000 peak 0.942
+payload 1.0 seed  217 pid  rmse 0.0885 worst 0.2092 sat 0.000 peak 0.956
+payload 1.0 seed  217 lqr  rmse 0.0555 worst 0.1439 sat 0.000 peak 0.948
+payload 1.0 seed  217 mpc  rmse 0.0555 worst 0.1439 sat 0.000 peak 0.948
+payload 1.0 seed  218 pid  rmse 0.0886 worst 0.2089 sat 0.000 peak 0.952
+payload 1.0 seed  218 lqr  rmse 0.0559 worst 0.1447 sat 0.000 peak 0.946
+payload 1.0 seed  218 mpc  rmse 0.0559 worst 0.1447 sat 0.000 peak 0.946
+payload 1.0 seed  219 pid  rmse 0.0949 worst 0.2024 sat 0.000 peak 0.958
+payload 1.0 seed  219 lqr  rmse 0.0593 worst 0.1404 sat 0.000 peak 0.951
+payload 1.0 seed  219 mpc  rmse 0.0593 worst 0.1404 sat 0.000 peak 0.951
+payload 1.0 seed  220 pid  rmse 0.0969 worst 0.1964 sat 0.000 peak 0.960
+payload 1.0 seed  220 lqr  rmse 0.0594 worst 0.1376 sat 0.000 peak 0.951
+payload 1.0 seed  220 mpc  rmse 0.0594 worst 0.1376 sat 0.000 peak 0.951
+payload 1.0 seed  221 pid  rmse 0.0963 worst 0.2205 sat 0.000 peak 0.957
+payload 1.0 seed  221 lqr  rmse 0.0594 worst 0.1463 sat 0.000 peak 0.948
+payload 1.0 seed  221 mpc  rmse 0.0594 worst 0.1463 sat 0.000 peak 0.948
+payload 1.0 seed  222 pid  rmse 0.0967 worst 0.2038 sat 0.000 peak 0.952
+payload 1.0 seed  222 lqr  rmse 0.0605 worst 0.1400 sat 0.000 peak 0.945
+payload 1.0 seed  222 mpc  rmse 0.0605 worst 0.1400 sat 0.000 peak 0.945
+payload 1.0 seed  223 pid  rmse 0.0836 worst 0.2009 sat 0.000 peak 0.947
+payload 1.0 seed  223 lqr  rmse 0.0532 worst 0.1366 sat 0.000 peak 0.942
+payload 1.0 seed  223 mpc  rmse 0.0532 worst 0.1366 sat 0.000 peak 0.942
+payload 1.0 seed  224 pid  rmse 0.0919 worst 0.2035 sat 0.000 peak 0.958
+payload 1.0 seed  224 lqr  rmse 0.0554 worst 0.1348 sat 0.000 peak 0.949
+payload 1.0 seed  224 mpc  rmse 0.0554 worst 0.1348 sat 0.000 peak 0.949
+payload 1.0 seed  225 pid  rmse 0.0979 worst 0.2156 sat 0.000 peak 0.958
+payload 1.0 seed  225 lqr  rmse 0.0612 worst 0.1442 sat 0.000 peak 0.951
+payload 1.0 seed  225 mpc  rmse 0.0612 worst 0.1442 sat 0.000 peak 0.951
+payload 1.0 seed  226 pid  rmse 0.0853 worst 0.1882 sat 0.000 peak 0.945
+payload 1.0 seed  226 lqr  rmse 0.0543 worst 0.1298 sat 0.000 peak 0.942
+payload 1.0 seed  226 mpc  rmse 0.0543 worst 0.1298 sat 0.000 peak 0.942
+payload 1.0 seed  227 pid  rmse 0.0977 worst 0.2202 sat 0.000 peak 0.956
+payload 1.0 seed  227 lqr  rmse 0.0612 worst 0.1529 sat 0.000 peak 0.947
+payload 1.0 seed  227 mpc  rmse 0.0612 worst 0.1529 sat 0.000 peak 0.947
+payload 1.0 seed  228 pid  rmse 0.0920 worst 0.1999 sat 0.000 peak 0.953
+payload 1.0 seed  228 lqr  rmse 0.0560 worst 0.1402 sat 0.000 peak 0.946
+payload 1.0 seed  228 mpc  rmse 0.0560 worst 0.1402 sat 0.000 peak 0.946
+payload 1.0 seed  229 pid  rmse 0.0919 worst 0.2065 sat 0.000 peak 0.952
+payload 1.0 seed  229 lqr  rmse 0.0569 worst 0.1399 sat 0.000 peak 0.944
+payload 1.0 seed  229 mpc  rmse 0.0569 worst 0.1399 sat 0.000 peak 0.944
+payload 1.0 seed  230 pid  rmse 0.0974 worst 0.2174 sat 0.000 peak 0.952
+payload 1.0 seed  230 lqr  rmse 0.0608 worst 0.1489 sat 0.000 peak 0.944
+payload 1.0 seed  230 mpc  rmse 0.0608 worst 0.1489 sat 0.000 peak 0.944
+--- payload: done in 409.5 s
+--- desat: started
+desat seed  201 pid  clip  rmse 0.1252 worst 0.3361 sat 0.236
+desat seed  201 pid  desat rmse 0.1027 worst 0.2471 sat 0.189
+desat seed  201 lqr  clip  rmse 0.0758 worst 0.2608 sat 0.276
+desat seed  201 lqr  desat rmse 0.0543 worst 0.1324 sat 0.247
+desat seed  202 pid  clip  rmse 0.1436 worst 0.4130 sat 0.240
+desat seed  202 pid  desat rmse 0.1150 worst 0.2553 sat 0.194
+desat seed  202 lqr  clip  rmse 0.0849 worst 0.2921 sat 0.277
+desat seed  202 lqr  desat rmse 0.0618 worst 0.1456 sat 0.249
+desat seed  203 pid  clip  rmse 0.1168 worst 0.3450 sat 0.218
+desat seed  203 pid  desat rmse 0.0968 worst 0.2304 sat 0.176
+desat seed  203 lqr  clip  rmse 0.0711 worst 0.2410 sat 0.274
+desat seed  203 lqr  desat rmse 0.0542 worst 0.1297 sat 0.239
+desat seed  204 pid  clip  rmse 0.1270 worst 0.3254 sat 0.235
+desat seed  204 pid  desat rmse 0.1058 worst 0.2542 sat 0.191
+desat seed  204 lqr  clip  rmse 0.0754 worst 0.2316 sat 0.273
+desat seed  204 lqr  desat rmse 0.0565 worst 0.1367 sat 0.246
+desat seed  205 pid  clip  rmse 0.1152 worst 0.3033 sat 0.234
+desat seed  205 pid  desat rmse 0.0976 worst 0.2208 sat 0.198
+desat seed  205 lqr  clip  rmse 0.0683 worst 0.2249 sat 0.276
+desat seed  205 lqr  desat rmse 0.0510 worst 0.1190 sat 0.242
+desat seed  206 pid  clip  rmse 0.1220 worst 0.2935 sat 0.217
+desat seed  206 pid  desat rmse 0.1047 worst 0.2390 sat 0.180
+desat seed  206 lqr  clip  rmse 0.0731 worst 0.1754 sat 0.267
+desat seed  206 lqr  desat rmse 0.0580 worst 0.1384 sat 0.238
+desat seed  207 pid  clip  rmse 0.1475 worst 0.4554 sat 0.264
+desat seed  207 pid  desat rmse 0.1141 worst 0.2500 sat 0.192
+desat seed  207 lqr  clip  rmse 0.0790 worst 0.2726 sat 0.287
+desat seed  207 lqr  desat rmse 0.0588 worst 0.1384 sat 0.253
+desat seed  208 pid  clip  rmse 0.1295 worst 0.3331 sat 0.248
+desat seed  208 pid  desat rmse 0.1086 worst 0.2314 sat 0.200
+desat seed  208 lqr  clip  rmse 0.0749 worst 0.2282 sat 0.299
+desat seed  208 lqr  desat rmse 0.0573 worst 0.1240 sat 0.264
+desat seed  209 pid  clip  rmse 0.0963 worst 0.2375 sat 0.165
+desat seed  209 pid  desat rmse 0.0893 worst 0.1987 sat 0.145
+desat seed  209 lqr  clip  rmse 0.0621 worst 0.1703 sat 0.220
+desat seed  209 lqr  desat rmse 0.0538 worst 0.1212 sat 0.188
+desat seed  210 pid  clip  rmse 0.1418 worst 0.3801 sat 0.258
+desat seed  210 pid  desat rmse 0.1114 worst 0.2610 sat 0.195
+desat seed  210 lqr  clip  rmse 0.0806 worst 0.2572 sat 0.281
+desat seed  210 lqr  desat rmse 0.0591 worst 0.1364 sat 0.254
+desat seed  211 pid  clip  rmse 0.1227 worst 0.3606 sat 0.213
+desat seed  211 pid  desat rmse 0.1027 worst 0.2448 sat 0.177
+desat seed  211 lqr  clip  rmse 0.0765 worst 0.2634 sat 0.260
+desat seed  211 lqr  desat rmse 0.0589 worst 0.1406 sat 0.229
+desat seed  212 pid  clip  rmse 0.1409 worst 0.3654 sat 0.251
+desat seed  212 pid  desat rmse 0.1075 worst 0.2495 sat 0.192
+desat seed  212 lqr  clip  rmse 0.0805 worst 0.2592 sat 0.275
+desat seed  212 lqr  desat rmse 0.0582 worst 0.1356 sat 0.245
+desat seed  213 pid  clip  rmse 0.1225 worst 0.3569 sat 0.193
+desat seed  213 pid  desat rmse 0.1056 worst 0.2487 sat 0.162
+desat seed  213 lqr  clip  rmse 0.0815 worst 0.2906 sat 0.232
+desat seed  213 lqr  desat rmse 0.0618 worst 0.1436 sat 0.207
+desat seed  214 pid  clip  rmse 0.1054 worst 0.2964 sat 0.194
+desat seed  214 pid  desat rmse 0.0934 worst 0.2215 sat 0.169
+desat seed  214 lqr  clip  rmse 0.0655 worst 0.2089 sat 0.237
+desat seed  214 lqr  desat rmse 0.0530 worst 0.1390 sat 0.208
+desat seed  215 pid  clip  rmse 0.1105 worst 0.2943 sat 0.182
+desat seed  215 pid  desat rmse 0.0972 worst 0.2360 sat 0.158
+desat seed  215 lqr  clip  rmse 0.0725 worst 0.2444 sat 0.249
+desat seed  215 lqr  desat rmse 0.0555 worst 0.1392 sat 0.222
+desat seed  216 pid  clip  rmse 0.1105 worst 0.2843 sat 0.191
+desat seed  216 pid  desat rmse 0.0978 worst 0.2318 sat 0.166
+desat seed  216 lqr  clip  rmse 0.0706 worst 0.2105 sat 0.246
+desat seed  216 lqr  desat rmse 0.0564 worst 0.1289 sat 0.221
+desat seed  217 pid  clip  rmse 0.1088 worst 0.3127 sat 0.178
+desat seed  217 pid  desat rmse 0.0964 worst 0.2255 sat 0.151
+desat seed  217 lqr  clip  rmse 0.0711 worst 0.2403 sat 0.236
+desat seed  217 lqr  desat rmse 0.0556 worst 0.1386 sat 0.212
+desat seed  218 pid  clip  rmse 0.1049 worst 0.2814 sat 0.173
+desat seed  218 pid  desat rmse 0.0943 worst 0.2324 sat 0.151
+desat seed  218 lqr  clip  rmse 0.0666 worst 0.2037 sat 0.220
+desat seed  218 lqr  desat rmse 0.0552 worst 0.1423 sat 0.190
+desat seed  219 pid  clip  rmse 0.1188 worst 0.3116 sat 0.180
+desat seed  219 pid  desat rmse 0.1012 worst 0.2173 sat 0.148
+desat seed  219 lqr  clip  rmse 0.0722 worst 0.2177 sat 0.238
+desat seed  219 lqr  desat rmse 0.0577 worst 0.1135 sat 0.208
+desat seed  220 pid  clip  rmse 0.1325 worst 0.3495 sat 0.238
+desat seed  220 pid  desat rmse 0.1135 worst 0.2475 sat 0.191
+desat seed  220 lqr  clip  rmse 0.0783 worst 0.2345 sat 0.290
+desat seed  220 lqr  desat rmse 0.0601 worst 0.1267 sat 0.258
+desat seed  221 pid  clip  rmse 0.1325 worst 0.3709 sat 0.234
+desat seed  221 pid  desat rmse 0.1089 worst 0.2621 sat 0.186
+desat seed  221 lqr  clip  rmse 0.0775 worst 0.2547 sat 0.271
+desat seed  221 lqr  desat rmse 0.0583 worst 0.1424 sat 0.242
+desat seed  222 pid  clip  rmse 0.1168 worst 0.2632 sat 0.197
+desat seed  222 pid  desat rmse 0.1052 worst 0.2187 sat 0.172
+desat seed  222 lqr  clip  rmse 0.0720 worst 0.1761 sat 0.258
+desat seed  222 lqr  desat rmse 0.0581 worst 0.1229 sat 0.222
+desat seed  223 pid  clip  rmse 0.0935 worst 0.2319 sat 0.157
+desat seed  223 pid  desat rmse 0.0866 worst 0.2229 sat 0.140
+desat seed  223 lqr  clip  rmse 0.0588 worst 0.1372 sat 0.205
+desat seed  223 lqr  desat rmse 0.0519 worst 0.1353 sat 0.173
+desat seed  224 pid  clip  rmse 0.1750 worst 0.4492 sat 0.350
+desat seed  224 pid  desat rmse 0.1106 worst 0.2667 sat 0.212
+desat seed  224 lqr  clip  rmse 0.0776 worst 0.2788 sat 0.303
+desat seed  224 lqr  desat rmse 0.0564 worst 0.1327 sat 0.270
+desat seed  225 pid  clip  rmse 0.1189 worst 0.3484 sat 0.168
+desat seed  225 pid  desat rmse 0.1023 worst 0.2381 sat 0.138
+desat seed  225 lqr  clip  rmse 0.0723 worst 0.2235 sat 0.211
+desat seed  225 lqr  desat rmse 0.0591 worst 0.1482 sat 0.182
+desat seed  226 pid  clip  rmse 0.0937 worst 0.2273 sat 0.155
+desat seed  226 pid  desat rmse 0.0878 worst 0.2012 sat 0.138
+desat seed  226 lqr  clip  rmse 0.0598 worst 0.1577 sat 0.209
+desat seed  226 lqr  desat rmse 0.0515 worst 0.1176 sat 0.179
+desat seed  227 pid  clip  rmse 0.1242 worst 0.3901 sat 0.197
+desat seed  227 pid  desat rmse 0.1061 worst 0.2680 sat 0.165
+desat seed  227 lqr  clip  rmse 0.0807 worst 0.2914 sat 0.234
+desat seed  227 lqr  desat rmse 0.0609 worst 0.1498 sat 0.206
+desat seed  228 pid  clip  rmse 0.1162 worst 0.2832 sat 0.242
+desat seed  228 pid  desat rmse 0.0997 worst 0.1955 sat 0.199
+desat seed  228 lqr  clip  rmse 0.0714 worst 0.2354 sat 0.287
+desat seed  228 lqr  desat rmse 0.0512 worst 0.0917 sat 0.256
+desat seed  229 pid  clip  rmse 0.1251 worst 0.3125 sat 0.244
+desat seed  229 pid  desat rmse 0.1038 worst 0.2487 sat 0.197
+desat seed  229 lqr  clip  rmse 0.0737 worst 0.2336 sat 0.287
+desat seed  229 lqr  desat rmse 0.0553 worst 0.1233 sat 0.255
+desat seed  230 pid  clip  rmse 0.1292 worst 0.3595 sat 0.230
+desat seed  230 pid  desat rmse 0.1081 worst 0.2562 sat 0.188
+desat seed  230 lqr  clip  rmse 0.0797 worst 0.2627 sat 0.267
+desat seed  230 lqr  desat rmse 0.0596 worst 0.1480 sat 0.238
+--- desat: done in 170.4 s
+--- model_error: started
+mass x0.80 seed  201 pid  rmse 0.2806 worst 0.6025 sat 0.236
+mass x0.80 seed  201 lqr  rmse 0.0899 worst 0.3436 sat 0.319
+mass x0.80 seed  201 mpc  rmse 0.0616 worst 0.1333 sat 0.307
+mass x0.80 seed  202 pid  rmse 0.2886 worst 0.6202 sat 0.234
+mass x0.80 seed  202 lqr  rmse 0.0989 worst 0.3754 sat 0.323
+mass x0.80 seed  202 mpc  rmse 0.0688 worst 0.1497 sat 0.312
+mass x0.80 seed  203 pid  rmse 0.2736 worst 0.5770 sat 0.217
+mass x0.80 seed  203 lqr  rmse 0.0846 worst 0.3153 sat 0.316
+mass x0.80 seed  203 mpc  rmse 0.0607 worst 0.1375 sat 0.302
+mass x0.80 seed  204 pid  rmse 0.2808 worst 0.6570 sat 0.235
+mass x0.80 seed  204 lqr  rmse 0.0898 worst 0.3156 sat 0.318
+mass x0.80 seed  204 mpc  rmse 0.0639 worst 0.1251 sat 0.308
+mass x0.80 seed  205 pid  rmse 0.2698 worst 0.5283 sat 0.239
+mass x0.80 seed  205 lqr  rmse 0.0814 worst 0.3008 sat 0.320
+mass x0.80 seed  205 mpc  rmse 0.0577 worst 0.1339 sat 0.307
+mass x0.80 seed  206 pid  rmse 0.2806 worst 0.6250 sat 0.227
+mass x0.80 seed  206 lqr  rmse 0.0859 worst 0.2517 sat 0.310
+mass x0.80 seed  206 mpc  rmse 0.0655 worst 0.1261 sat 0.301
+mass x0.80 seed  207 pid  rmse 0.2843 worst 0.5936 sat 0.248
+mass x0.80 seed  207 lqr  rmse 0.0937 worst 0.3543 sat 0.329
+mass x0.80 seed  207 mpc  rmse 0.0663 worst 0.1390 sat 0.318
+mass x0.80 seed  208 pid  rmse 0.2826 worst 0.6013 sat 0.247
+mass x0.80 seed  208 lqr  rmse 0.0886 worst 0.2989 sat 0.340
+mass x0.80 seed  208 mpc  rmse 0.0643 worst 0.1272 sat 0.323
+mass x0.80 seed  209 pid  rmse 0.2690 worst 0.5114 sat 0.189
+mass x0.80 seed  209 lqr  rmse 0.0745 worst 0.2404 sat 0.288
+mass x0.80 seed  209 mpc  rmse 0.0596 worst 0.1158 sat 0.269
+mass x0.80 seed  210 pid  rmse 0.2893 worst 0.6157 sat 0.248
+mass x0.80 seed  210 lqr  rmse 0.0940 worst 0.3285 sat 0.322
+mass x0.80 seed  210 mpc  rmse 0.0664 worst 0.1418 sat 0.315
+mass x0.80 seed  211 pid  rmse 0.2736 worst 0.5385 sat 0.205
+mass x0.80 seed  211 lqr  rmse 0.0891 worst 0.3413 sat 0.308
+mass x0.80 seed  211 mpc  rmse 0.0649 worst 0.1574 sat 0.297
+mass x0.80 seed  212 pid  rmse 0.2888 worst 0.6343 sat 0.232
+mass x0.80 seed  212 lqr  rmse 0.0953 worst 0.3477 sat 0.312
+mass x0.80 seed  212 mpc  rmse 0.0659 worst 0.1377 sat 0.310
+mass x0.80 seed  213 pid  rmse 0.2744 worst 0.5979 sat 0.185
+mass x0.80 seed  213 lqr  rmse 0.0954 worst 0.3833 sat 0.270
+mass x0.80 seed  213 mpc  rmse 0.0671 worst 0.1694 sat 0.267
+mass x0.80 seed  214 pid  rmse 0.2679 worst 0.5417 sat 0.198
+mass x0.80 seed  214 lqr  rmse 0.0777 worst 0.2807 sat 0.291
+mass x0.80 seed  214 mpc  rmse 0.0585 worst 0.1315 sat 0.279
+mass x0.80 seed  215 pid  rmse 0.2676 worst 0.5784 sat 0.187
+mass x0.80 seed  215 lqr  rmse 0.0857 worst 0.3262 sat 0.300
+mass x0.80 seed  215 mpc  rmse 0.0614 worst 0.1407 sat 0.287
+mass x0.80 seed  216 pid  rmse 0.2743 worst 0.5618 sat 0.199
+mass x0.80 seed  216 lqr  rmse 0.0835 worst 0.2840 sat 0.300
+mass x0.80 seed  216 mpc  rmse 0.0628 worst 0.1308 sat 0.287
+mass x0.80 seed  217 pid  rmse 0.2683 worst 0.5765 sat 0.176
+mass x0.80 seed  217 lqr  rmse 0.0847 worst 0.3269 sat 0.294
+mass x0.80 seed  217 mpc  rmse 0.0616 worst 0.1504 sat 0.281
+mass x0.80 seed  218 pid  rmse 0.2669 worst 0.5830 sat 0.174
+mass x0.80 seed  218 lqr  rmse 0.0791 worst 0.2834 sat 0.278
+mass x0.80 seed  218 mpc  rmse 0.0609 worst 0.1422 sat 0.265
+mass x0.80 seed  219 pid  rmse 0.2661 worst 0.5225 sat 0.179
+mass x0.80 seed  219 lqr  rmse 0.0840 worst 0.2841 sat 0.293
+mass x0.80 seed  219 mpc  rmse 0.0647 worst 0.1304 sat 0.275
+mass x0.80 seed  220 pid  rmse 0.2769 worst 0.5763 sat 0.239
+mass x0.80 seed  220 lqr  rmse 0.0914 worst 0.3068 sat 0.330
+mass x0.80 seed  220 mpc  rmse 0.0674 worst 0.1354 sat 0.318
+mass x0.80 seed  221 pid  rmse 0.2769 worst 0.6301 sat 0.225
+mass x0.80 seed  221 lqr  rmse 0.0912 worst 0.3378 sat 0.312
+mass x0.80 seed  221 mpc  rmse 0.0651 worst 0.1486 sat 0.302
+mass x0.80 seed  222 pid  rmse 0.2727 worst 0.5534 sat 0.197
+mass x0.80 seed  222 lqr  rmse 0.0846 worst 0.2439 sat 0.300
+mass x0.80 seed  222 mpc  rmse 0.0653 worst 0.1225 sat 0.289
+mass x0.80 seed  223 pid  rmse 0.2650 worst 0.5594 sat 0.161
+mass x0.80 seed  223 lqr  rmse 0.0706 worst 0.2048 sat 0.269
+mass x0.80 seed  223 mpc  rmse 0.0570 worst 0.1156 sat 0.251
+mass x0.80 seed  224 pid  rmse 0.2800 worst 0.5855 sat 0.273
+mass x0.80 seed  224 lqr  rmse 0.0918 worst 0.3573 sat 0.335
+mass x0.80 seed  224 mpc  rmse 0.0636 worst 0.1543 sat 0.327
+mass x0.80 seed  225 pid  rmse 0.2729 worst 0.5833 sat 0.173
+mass x0.80 seed  225 lqr  rmse 0.0854 worst 0.3076 sat 0.273
+mass x0.80 seed  225 mpc  rmse 0.0652 worst 0.1551 sat 0.261
+mass x0.80 seed  226 pid  rmse 0.2570 worst 0.5073 sat 0.160
+mass x0.80 seed  226 lqr  rmse 0.0721 worst 0.2292 sat 0.270
+mass x0.80 seed  226 mpc  rmse 0.0575 worst 0.1313 sat 0.254
+mass x0.80 seed  227 pid  rmse 0.2773 worst 0.6040 sat 0.191
+mass x0.80 seed  227 lqr  rmse 0.0941 worst 0.3742 sat 0.289
+mass x0.80 seed  227 mpc  rmse 0.0675 worst 0.1656 sat 0.280
+mass x0.80 seed  228 pid  rmse 0.2701 worst 0.5263 sat 0.234
+mass x0.80 seed  228 lqr  rmse 0.0874 worst 0.3119 sat 0.330
+mass x0.80 seed  228 mpc  rmse 0.0603 worst 0.1082 sat 0.321
+mass x0.80 seed  229 pid  rmse 0.2848 worst 0.6222 sat 0.243
+mass x0.80 seed  229 lqr  rmse 0.0877 worst 0.3138 sat 0.323
+mass x0.80 seed  229 mpc  rmse 0.0624 worst 0.1363 sat 0.316
+mass x0.80 seed  230 pid  rmse 0.2781 worst 0.6297 sat 0.218
+mass x0.80 seed  230 lqr  rmse 0.0928 worst 0.3410 sat 0.313
+mass x0.80 seed  230 mpc  rmse 0.0662 worst 0.1437 sat 0.302
+mass x1.00 seed  201 pid  rmse 0.1252 worst 0.3361 sat 0.236
+mass x1.00 seed  201 lqr  rmse 0.0758 worst 0.2608 sat 0.276
+mass x1.00 seed  201 mpc  rmse 0.0567 worst 0.1354 sat 0.263
+mass x1.00 seed  202 pid  rmse 0.1436 worst 0.4130 sat 0.240
+mass x1.00 seed  202 lqr  rmse 0.0849 worst 0.2921 sat 0.277
+mass x1.00 seed  202 mpc  rmse 0.0645 worst 0.1473 sat 0.266
+mass x1.00 seed  203 pid  rmse 0.1168 worst 0.3450 sat 0.218
+mass x1.00 seed  203 lqr  rmse 0.0711 worst 0.2410 sat 0.274
+mass x1.00 seed  203 mpc  rmse 0.0558 worst 0.1306 sat 0.255
+mass x1.00 seed  204 pid  rmse 0.1270 worst 0.3254 sat 0.235
+mass x1.00 seed  204 lqr  rmse 0.0754 worst 0.2316 sat 0.273
+mass x1.00 seed  204 mpc  rmse 0.0588 worst 0.1414 sat 0.260
+mass x1.00 seed  205 pid  rmse 0.1152 worst 0.3033 sat 0.234
+mass x1.00 seed  205 lqr  rmse 0.0683 worst 0.2249 sat 0.276
+mass x1.00 seed  205 mpc  rmse 0.0526 worst 0.1196 sat 0.257
+mass x1.00 seed  206 pid  rmse 0.1220 worst 0.2935 sat 0.217
+mass x1.00 seed  206 lqr  rmse 0.0731 worst 0.1754 sat 0.267
+mass x1.00 seed  206 mpc  rmse 0.0600 worst 0.1411 sat 0.252
+mass x1.00 seed  207 pid  rmse 0.1475 worst 0.4554 sat 0.264
+mass x1.00 seed  207 lqr  rmse 0.0790 worst 0.2726 sat 0.287
+mass x1.00 seed  207 mpc  rmse 0.0614 worst 0.1383 sat 0.268
+mass x1.00 seed  208 pid  rmse 0.1295 worst 0.3331 sat 0.248
+mass x1.00 seed  208 lqr  rmse 0.0749 worst 0.2282 sat 0.299
+mass x1.00 seed  208 mpc  rmse 0.0595 worst 0.1266 sat 0.280
+mass x1.00 seed  209 pid  rmse 0.0963 worst 0.2375 sat 0.165
+mass x1.00 seed  209 lqr  rmse 0.0621 worst 0.1703 sat 0.220
+mass x1.00 seed  209 mpc  rmse 0.0547 worst 0.1220 sat 0.200
+mass x1.00 seed  210 pid  rmse 0.1418 worst 0.3801 sat 0.258
+mass x1.00 seed  210 lqr  rmse 0.0806 worst 0.2572 sat 0.281
+mass x1.00 seed  210 mpc  rmse 0.0615 worst 0.1387 sat 0.269
+mass x1.00 seed  211 pid  rmse 0.1227 worst 0.3606 sat 0.213
+mass x1.00 seed  211 lqr  rmse 0.0765 worst 0.2634 sat 0.260
+mass x1.00 seed  211 mpc  rmse 0.0607 worst 0.1404 sat 0.244
+mass x1.00 seed  212 pid  rmse 0.1409 worst 0.3654 sat 0.251
+mass x1.00 seed  212 lqr  rmse 0.0805 worst 0.2592 sat 0.275
+mass x1.00 seed  212 mpc  rmse 0.0608 worst 0.1391 sat 0.260
+mass x1.00 seed  213 pid  rmse 0.1225 worst 0.3569 sat 0.193
+mass x1.00 seed  213 lqr  rmse 0.0815 worst 0.2906 sat 0.232
+mass x1.00 seed  213 mpc  rmse 0.0638 worst 0.1485 sat 0.220
+mass x1.00 seed  214 pid  rmse 0.1054 worst 0.2964 sat 0.194
+mass x1.00 seed  214 lqr  rmse 0.0655 worst 0.2089 sat 0.237
+mass x1.00 seed  214 mpc  rmse 0.0544 worst 0.1391 sat 0.221
+mass x1.00 seed  215 pid  rmse 0.1105 worst 0.2943 sat 0.182
+mass x1.00 seed  215 lqr  rmse 0.0725 worst 0.2444 sat 0.249
+mass x1.00 seed  215 mpc  rmse 0.0573 worst 0.1424 sat 0.235
+mass x1.00 seed  216 pid  rmse 0.1105 worst 0.2843 sat 0.191
+mass x1.00 seed  216 lqr  rmse 0.0706 worst 0.2105 sat 0.246
+mass x1.00 seed  216 mpc  rmse 0.0581 worst 0.1309 sat 0.234
+mass x1.00 seed  217 pid  rmse 0.1088 worst 0.3127 sat 0.178
+mass x1.00 seed  217 lqr  rmse 0.0711 worst 0.2403 sat 0.236
+mass x1.00 seed  217 mpc  rmse 0.0575 worst 0.1403 sat 0.223
+mass x1.00 seed  218 pid  rmse 0.1049 worst 0.2814 sat 0.173
+mass x1.00 seed  218 lqr  rmse 0.0666 worst 0.2037 sat 0.220
+mass x1.00 seed  218 mpc  rmse 0.0567 worst 0.1438 sat 0.202
+mass x1.00 seed  219 pid  rmse 0.1188 worst 0.3116 sat 0.180
+mass x1.00 seed  219 lqr  rmse 0.0722 worst 0.2177 sat 0.238
+mass x1.00 seed  219 mpc  rmse 0.0595 worst 0.1137 sat 0.224
+mass x1.00 seed  220 pid  rmse 0.1325 worst 0.3495 sat 0.238
+mass x1.00 seed  220 lqr  rmse 0.0783 worst 0.2345 sat 0.290
+mass x1.00 seed  220 mpc  rmse 0.0623 worst 0.1277 sat 0.274
+mass x1.00 seed  221 pid  rmse 0.1325 worst 0.3709 sat 0.234
+mass x1.00 seed  221 lqr  rmse 0.0775 worst 0.2547 sat 0.271
+mass x1.00 seed  221 mpc  rmse 0.0605 worst 0.1453 sat 0.258
+mass x1.00 seed  222 pid  rmse 0.1168 worst 0.2632 sat 0.197
+mass x1.00 seed  222 lqr  rmse 0.0720 worst 0.1761 sat 0.258
+mass x1.00 seed  222 mpc  rmse 0.0600 worst 0.1247 sat 0.239
+mass x1.00 seed  223 pid  rmse 0.0935 worst 0.2319 sat 0.157
+mass x1.00 seed  223 lqr  rmse 0.0588 worst 0.1372 sat 0.205
+mass x1.00 seed  223 mpc  rmse 0.0528 worst 0.1363 sat 0.184
+mass x1.00 seed  224 pid  rmse 0.1750 worst 0.4492 sat 0.350
+mass x1.00 seed  224 lqr  rmse 0.0776 worst 0.2788 sat 0.303
+mass x1.00 seed  224 mpc  rmse 0.0583 worst 0.1357 sat 0.286
+mass x1.00 seed  225 pid  rmse 0.1189 worst 0.3484 sat 0.168
+mass x1.00 seed  225 lqr  rmse 0.0723 worst 0.2235 sat 0.211
+mass x1.00 seed  225 mpc  rmse 0.0609 worst 0.1495 sat 0.195
+mass x1.00 seed  226 pid  rmse 0.0937 worst 0.2273 sat 0.155
+mass x1.00 seed  226 lqr  rmse 0.0598 worst 0.1577 sat 0.209
+mass x1.00 seed  226 mpc  rmse 0.0524 worst 0.1192 sat 0.191
+mass x1.00 seed  227 pid  rmse 0.1242 worst 0.3901 sat 0.197
+mass x1.00 seed  227 lqr  rmse 0.0807 worst 0.2914 sat 0.234
+mass x1.00 seed  227 mpc  rmse 0.0633 worst 0.1513 sat 0.220
+mass x1.00 seed  228 pid  rmse 0.1162 worst 0.2832 sat 0.242
+mass x1.00 seed  228 lqr  rmse 0.0714 worst 0.2354 sat 0.287
+mass x1.00 seed  228 mpc  rmse 0.0530 worst 0.0934 sat 0.270
+mass x1.00 seed  229 pid  rmse 0.1251 worst 0.3125 sat 0.244
+mass x1.00 seed  229 lqr  rmse 0.0737 worst 0.2336 sat 0.287
+mass x1.00 seed  229 mpc  rmse 0.0574 worst 0.1291 sat 0.272
+mass x1.00 seed  230 pid  rmse 0.1292 worst 0.3595 sat 0.230
+mass x1.00 seed  230 lqr  rmse 0.0797 worst 0.2627 sat 0.267
+mass x1.00 seed  230 mpc  rmse 0.0619 worst 0.1512 sat 0.255
+mass x1.20 seed  201 pid  rmse 0.1696 worst 0.3748 sat 0.171
+mass x1.20 seed  201 lqr  rmse 0.0748 worst 0.2128 sat 0.245
+mass x1.20 seed  201 mpc  rmse 0.0672 worst 0.1633 sat 0.175
+mass x1.20 seed  202 pid  rmse 0.1808 worst 0.4097 sat 0.182
+mass x1.20 seed  202 lqr  rmse 0.0836 worst 0.2430 sat 0.254
+mass x1.20 seed  202 mpc  rmse 0.0736 worst 0.1729 sat 0.176
+mass x1.20 seed  203 pid  rmse 0.1671 worst 0.3798 sat 0.157
+mass x1.20 seed  203 lqr  rmse 0.0708 worst 0.1977 sat 0.237
+mass x1.20 seed  203 mpc  rmse 0.0660 worst 0.1559 sat 0.160
+mass x1.20 seed  204 pid  rmse 0.1712 worst 0.3548 sat 0.169
+mass x1.20 seed  204 lqr  rmse 0.0743 worst 0.1844 sat 0.248
+mass x1.20 seed  204 mpc  rmse 0.0690 worst 0.1702 sat 0.179
+mass x1.20 seed  205 pid  rmse 0.1698 worst 0.3601 sat 0.156
+mass x1.20 seed  205 lqr  rmse 0.0689 worst 0.1824 sat 0.252
+mass x1.20 seed  205 mpc  rmse 0.0645 worst 0.1475 sat 0.169
+mass x1.20 seed  206 pid  rmse 0.1695 worst 0.3397 sat 0.152
+mass x1.20 seed  206 lqr  rmse 0.0728 worst 0.1537 sat 0.237
+mass x1.20 seed  206 mpc  rmse 0.0693 worst 0.1674 sat 0.154
+mass x1.20 seed  207 pid  rmse 0.1881 worst 0.4366 sat 0.213
+mass x1.20 seed  207 lqr  rmse 0.0782 worst 0.2267 sat 0.260
+mass x1.20 seed  207 mpc  rmse 0.0710 worst 0.1631 sat 0.177
+mass x1.20 seed  208 pid  rmse 0.1732 worst 0.3580 sat 0.175
+mass x1.20 seed  208 lqr  rmse 0.0745 worst 0.1842 sat 0.269
+mass x1.20 seed  208 mpc  rmse 0.0700 worst 0.1547 sat 0.184
+mass x1.20 seed  209 pid  rmse 0.1580 worst 0.3061 sat 0.099
+mass x1.20 seed  209 lqr  rmse 0.0643 worst 0.1375 sat 0.180
+mass x1.20 seed  209 mpc  rmse 0.0660 worst 0.1479 sat 0.102
+mass x1.20 seed  210 pid  rmse 0.1752 worst 0.3952 sat 0.186
+mass x1.20 seed  210 lqr  rmse 0.0797 worst 0.2126 sat 0.252
+mass x1.20 seed  210 mpc  rmse 0.0713 worst 0.1683 sat 0.177
+mass x1.20 seed  211 pid  rmse 0.1723 worst 0.4090 sat 0.159
+mass x1.20 seed  211 lqr  rmse 0.0761 worst 0.2193 sat 0.226
+mass x1.20 seed  211 mpc  rmse 0.0696 worst 0.1641 sat 0.146
+mass x1.20 seed  212 pid  rmse 0.1725 worst 0.3733 sat 0.182
+mass x1.20 seed  212 lqr  rmse 0.0787 worst 0.2083 sat 0.249
+mass x1.20 seed  212 mpc  rmse 0.0700 worst 0.1667 sat 0.178
+mass x1.20 seed  213 pid  rmse 0.1735 worst 0.3947 sat 0.141
+mass x1.20 seed  213 lqr  rmse 0.0802 worst 0.2365 sat 0.210
+mass x1.20 seed  213 mpc  rmse 0.0727 worst 0.1723 sat 0.133
+mass x1.20 seed  214 pid  rmse 0.1641 worst 0.3481 sat 0.139
+mass x1.20 seed  214 lqr  rmse 0.0670 worst 0.1732 sat 0.211
+mass x1.20 seed  214 mpc  rmse 0.0658 worst 0.1631 sat 0.134
+mass x1.20 seed  215 pid  rmse 0.1687 worst 0.3478 sat 0.129
+mass x1.20 seed  215 lqr  rmse 0.0725 worst 0.1971 sat 0.217
+mass x1.20 seed  215 mpc  rmse 0.0685 worst 0.1707 sat 0.139
+mass x1.20 seed  216 pid  rmse 0.1646 worst 0.3516 sat 0.142
+mass x1.20 seed  216 lqr  rmse 0.0711 worst 0.1715 sat 0.212
+mass x1.20 seed  216 mpc  rmse 0.0687 worst 0.1594 sat 0.135
+mass x1.20 seed  217 pid  rmse 0.1664 worst 0.3594 sat 0.128
+mass x1.20 seed  217 lqr  rmse 0.0708 worst 0.1912 sat 0.209
+mass x1.20 seed  217 mpc  rmse 0.0679 worst 0.1662 sat 0.131
+mass x1.20 seed  218 pid  rmse 0.1652 worst 0.3402 sat 0.116
+mass x1.20 seed  218 lqr  rmse 0.0676 worst 0.1628 sat 0.194
+mass x1.20 seed  218 mpc  rmse 0.0672 worst 0.1687 sat 0.116
+mass x1.20 seed  219 pid  rmse 0.1742 worst 0.3661 sat 0.136
+mass x1.20 seed  219 lqr  rmse 0.0728 worst 0.1786 sat 0.211
+mass x1.20 seed  219 mpc  rmse 0.0686 worst 0.1383 sat 0.136
+mass x1.20 seed  220 pid  rmse 0.1801 worst 0.3798 sat 0.170
+mass x1.20 seed  220 lqr  rmse 0.0775 worst 0.1911 sat 0.258
+mass x1.20 seed  220 mpc  rmse 0.0717 worst 0.1555 sat 0.186
+mass x1.20 seed  221 pid  rmse 0.1780 worst 0.3980 sat 0.164
+mass x1.20 seed  221 lqr  rmse 0.0766 worst 0.2053 sat 0.241
+mass x1.20 seed  221 mpc  rmse 0.0707 worst 0.1733 sat 0.166
+mass x1.20 seed  222 pid  rmse 0.1714 worst 0.3310 sat 0.138
+mass x1.20 seed  222 lqr  rmse 0.0723 worst 0.1417 sat 0.229
+mass x1.20 seed  222 mpc  rmse 0.0697 worst 0.1529 sat 0.157
+mass x1.20 seed  223 pid  rmse 0.1590 worst 0.3008 sat 0.091
+mass x1.20 seed  223 lqr  rmse 0.0619 worst 0.1502 sat 0.190
+mass x1.20 seed  223 mpc  rmse 0.0646 worst 0.1622 sat 0.109
+mass x1.20 seed  224 pid  rmse 0.1841 worst 0.4330 sat 0.211
+mass x1.20 seed  224 lqr  rmse 0.0765 worst 0.2332 sat 0.278
+mass x1.20 seed  224 mpc  rmse 0.0675 worst 0.1607 sat 0.197
+mass x1.20 seed  225 pid  rmse 0.1715 worst 0.3868 sat 0.120
+mass x1.20 seed  225 lqr  rmse 0.0725 worst 0.1800 sat 0.191
+mass x1.20 seed  225 mpc  rmse 0.0703 worst 0.1714 sat 0.108
+mass x1.20 seed  226 pid  rmse 0.1646 worst 0.3298 sat 0.086
+mass x1.20 seed  226 lqr  rmse 0.0623 worst 0.1313 sat 0.193
+mass x1.20 seed  226 mpc  rmse 0.0631 worst 0.1455 sat 0.115
+mass x1.20 seed  227 pid  rmse 0.1728 worst 0.4047 sat 0.141
+mass x1.20 seed  227 lqr  rmse 0.0796 worst 0.2458 sat 0.213
+mass x1.20 seed  227 mpc  rmse 0.0722 worst 0.1762 sat 0.142
+mass x1.20 seed  228 pid  rmse 0.1705 worst 0.3311 sat 0.171
+mass x1.20 seed  228 lqr  rmse 0.0709 worst 0.1898 sat 0.270
+mass x1.20 seed  228 mpc  rmse 0.0641 worst 0.1258 sat 0.186
+mass x1.20 seed  229 pid  rmse 0.1675 worst 0.3655 sat 0.174
+mass x1.20 seed  229 lqr  rmse 0.0734 worst 0.1878 sat 0.257
+mass x1.20 seed  229 mpc  rmse 0.0687 worst 0.1592 sat 0.174
+mass x1.20 seed  230 pid  rmse 0.1752 worst 0.3790 sat 0.160
+mass x1.20 seed  230 lqr  rmse 0.0786 worst 0.2176 sat 0.233
+mass x1.20 seed  230 mpc  rmse 0.0715 worst 0.1789 sat 0.166
+--- model_error: done in 520.1 s
+--- tuning: started
+tuning pid  eval  1  a +0.00 b +0.00  cost 0.4473
+tuning pid  eval  2  a -0.85 b +0.82  cost 0.7554
+tuning pid  eval  3  a +0.56 b -0.57  cost 1000.0000
+tuning pid  eval  4  a -0.12 b -0.10  cost 0.5313
+tuning pid  eval  5  a +0.45 b +0.86  cost 0.1702
+tuning pid  eval  6  a +0.96 b -0.95  cost 1000.0000
+tuning pid  eval  7  a +0.08 b +0.20  cost 0.3459
+tuning pid  eval  8  a +0.00 b +0.90  cost 0.2585
+tuning pid  eval  9  a -0.86 b -0.54  cost 1.5682
+tuning pid  eval 10  a -0.46 b +0.10  cost 0.6245
+tuning pid  eval 11  a -0.00 b +0.82  cost 0.2659
+tuning pid  eval 12  a +0.36 b -0.73  cost 1000.0000
+tuning pid  eval 13  a +0.61 b +0.05  cost 500.1358
+tuning pid  eval 14  a -0.24 b +0.50  cost 0.3933
+tuning pid  eval 15  a -0.87 b +0.34  cost 0.9051
+tuning pid  eval 16  a -0.42 b -0.06  cost 0.6606
+tuning lqr  eval  1  a +0.00 b +0.00  cost 0.3100
+tuning lqr  eval  2  a -0.85 b +0.82  cost 0.1205
+tuning lqr  eval  3  a +0.56 b -0.57  cost 0.3400
+tuning lqr  eval  4  a -0.12 b -0.10  cost 0.2965
+tuning lqr  eval  5  a +0.45 b +0.86  cost 0.3512
+tuning lqr  eval  6  a +0.96 b -0.95  cost 0.4288
+tuning lqr  eval  7  a +0.08 b +0.20  cost 0.3188
+tuning lqr  eval  8  a +0.00 b +0.90  cost 0.3025
+tuning lqr  eval  9  a -0.86 b -0.54  cost 0.1842
+tuning lqr  eval 10  a -0.46 b +0.10  cost 0.2334
+tuning lqr  eval 11  a -0.00 b +0.82  cost 0.3038
+tuning lqr  eval 12  a +0.36 b -0.73  cost 0.3278
+tuning lqr  eval 13  a +0.61 b +0.05  cost 0.3354
+tuning lqr  eval 14  a -0.24 b +0.50  cost 0.2652
+tuning lqr  eval 15  a -0.87 b +0.34  cost 0.1323
+tuning lqr  eval 16  a -0.42 b -0.06  cost 0.2482
+tuning mpc  eval  1  a +0.00 b +0.00  cost 0.1995
+tuning mpc  eval  2  a -0.85 b +0.82  cost 0.1183
+tuning mpc  eval  3  a +0.56 b -0.57  cost 0.3005
+tuning mpc  eval  4  a -0.12 b -0.10  cost 0.1928
+tuning mpc  eval  5  a +0.45 b +0.86  cost 0.2100
+tuning mpc  eval  6  a +0.96 b -0.95  cost 0.4144
+tuning mpc  eval  7  a +0.08 b +0.20  cost 0.1981
+tuning mpc  eval  8  a +0.00 b +0.90  cost 0.1712
+tuning mpc  eval  9  a -0.86 b -0.54  cost 0.1561
+tuning mpc  eval 10  a -0.46 b +0.10  cost 0.1595
+tuning mpc  eval 11  a -0.00 b +0.82  cost 0.1729
+tuning mpc  eval 12  a +0.36 b -0.73  cost 0.2862
+tuning mpc  eval 13  a +0.61 b +0.05  cost 0.2612
+tuning mpc  eval 14  a -0.24 b +0.50  cost 0.1634
+tuning mpc  eval 15  a -0.87 b +0.34  cost 0.1267
+tuning mpc  eval 16  a -0.42 b -0.06  cost 0.1679
+tuned seed  201 pid  rmse 0.0471 worst 0.1333 sat 0.203
+tuned seed  201 lqr  rmse 0.0332 worst 0.0818 sat 0.212
+tuned seed  201 mpc  rmse 0.0317 worst 0.0830 sat 0.191
+tuned seed  202 pid  rmse 0.0521 worst 0.1522 sat 0.220
+tuned seed  202 lqr  rmse 0.0377 worst 0.0858 sat 0.217
+tuned seed  202 mpc  rmse 0.0359 worst 0.0898 sat 0.194
+tuned seed  203 pid  rmse 0.0435 worst 0.1315 sat 0.194
+tuned seed  203 lqr  rmse 0.0319 worst 0.0747 sat 0.203
+tuned seed  203 mpc  rmse 0.0307 worst 0.0779 sat 0.181
+tuned seed  204 pid  rmse 0.0469 worst 0.1239 sat 0.213
+tuned seed  204 lqr  rmse 0.0347 worst 0.0909 sat 0.224
+tuned seed  204 mpc  rmse 0.0330 worst 0.0853 sat 0.199
+tuned seed  205 pid  rmse 0.0447 worst 0.1268 sat 0.221
+tuned seed  205 lqr  rmse 0.0314 worst 0.0718 sat 0.216
+tuned seed  205 mpc  rmse 0.0297 worst 0.0745 sat 0.193
+tuned seed  206 pid  rmse 0.0456 worst 0.1180 sat 0.208
+tuned seed  206 lqr  rmse 0.0348 worst 0.0835 sat 0.209
+tuned seed  206 mpc  rmse 0.0335 worst 0.0838 sat 0.187
+tuned seed  207 pid  rmse 0.0531 worst 0.1615 sat 0.224
+tuned seed  207 lqr  rmse 0.0355 worst 0.0816 sat 0.222
+tuned seed  207 mpc  rmse 0.0342 worst 0.0840 sat 0.201
+tuned seed  208 pid  rmse 0.0492 worst 0.1300 sat 0.225
+tuned seed  208 lqr  rmse 0.0343 worst 0.0743 sat 0.234
+tuned seed  208 mpc  rmse 0.0332 worst 0.0766 sat 0.210
+tuned seed  209 pid  rmse 0.0365 worst 0.0977 sat 0.172
+tuned seed  209 lqr  rmse 0.0325 worst 0.0755 sat 0.179
+tuned seed  209 mpc  rmse 0.0315 worst 0.0767 sat 0.158
+tuned seed  210 pid  rmse 0.0510 worst 0.1444 sat 0.225
+tuned seed  210 lqr  rmse 0.0368 worst 0.0801 sat 0.234
+tuned seed  210 mpc  rmse 0.0340 worst 0.0839 sat 0.208
+tuned seed  211 pid  rmse 0.0457 worst 0.1400 sat 0.204
+tuned seed  211 lqr  rmse 0.0348 worst 0.0846 sat 0.200
+tuned seed  211 mpc  rmse 0.0336 worst 0.0851 sat 0.179
+tuned seed  212 pid  rmse 0.0489 worst 0.1362 sat 0.214
+tuned seed  212 lqr  rmse 0.0363 worst 0.0846 sat 0.224
+tuned seed  212 mpc  rmse 0.0339 worst 0.0842 sat 0.202
+tuned seed  213 pid  rmse 0.0451 worst 0.1344 sat 0.184
+tuned seed  213 lqr  rmse 0.0375 worst 0.0937 sat 0.192
+tuned seed  213 mpc  rmse 0.0358 worst 0.0895 sat 0.173
+tuned seed  214 pid  rmse 0.0405 worst 0.1217 sat 0.189
+tuned seed  214 lqr  rmse 0.0314 worst 0.0823 sat 0.195
+tuned seed  214 mpc  rmse 0.0306 worst 0.0844 sat 0.174
+tuned seed  215 pid  rmse 0.0426 worst 0.1216 sat 0.187
+tuned seed  215 lqr  rmse 0.0338 worst 0.0887 sat 0.195
+tuned seed  215 mpc  rmse 0.0323 worst 0.0886 sat 0.175
+tuned seed  216 pid  rmse 0.0427 worst 0.1181 sat 0.180
+tuned seed  216 lqr  rmse 0.0339 worst 0.0808 sat 0.197
+tuned seed  216 mpc  rmse 0.0329 worst 0.0798 sat 0.177
+tuned seed  217 pid  rmse 0.0417 worst 0.1220 sat 0.180
+tuned seed  217 lqr  rmse 0.0338 worst 0.0840 sat 0.185
+tuned seed  217 mpc  rmse 0.0326 worst 0.0862 sat 0.167
+tuned seed  218 pid  rmse 0.0398 worst 0.1112 sat 0.173
+tuned seed  218 lqr  rmse 0.0332 worst 0.0863 sat 0.177
+tuned seed  218 mpc  rmse 0.0322 worst 0.0875 sat 0.158
+tuned seed  219 pid  rmse 0.0435 worst 0.1213 sat 0.178
+tuned seed  219 lqr  rmse 0.0343 worst 0.0719 sat 0.179
+tuned seed  219 mpc  rmse 0.0332 worst 0.0705 sat 0.161
+tuned seed  220 pid  rmse 0.0511 worst 0.1387 sat 0.226
+tuned seed  220 lqr  rmse 0.0360 worst 0.0740 sat 0.221
+tuned seed  220 mpc  rmse 0.0350 worst 0.0782 sat 0.199
+tuned seed  221 pid  rmse 0.0487 worst 0.1414 sat 0.216
+tuned seed  221 lqr  rmse 0.0358 worst 0.0864 sat 0.210
+tuned seed  221 mpc  rmse 0.0339 worst 0.0874 sat 0.188
+tuned seed  222 pid  rmse 0.0452 worst 0.1134 sat 0.193
+tuned seed  222 lqr  rmse 0.0350 worst 0.0739 sat 0.201
+tuned seed  222 mpc  rmse 0.0339 worst 0.0761 sat 0.179
+tuned seed  223 pid  rmse 0.0360 worst 0.0904 sat 0.163
+tuned seed  223 lqr  rmse 0.0311 worst 0.0821 sat 0.167
+tuned seed  223 mpc  rmse 0.0304 worst 0.0827 sat 0.151
+tuned seed  224 pid  rmse 0.0520 worst 0.1559 sat 0.233
+tuned seed  224 lqr  rmse 0.0336 worst 0.0788 sat 0.233
+tuned seed  224 mpc  rmse 0.0319 worst 0.0820 sat 0.207
+tuned seed  225 pid  rmse 0.0439 worst 0.1322 sat 0.170
+tuned seed  225 lqr  rmse 0.0361 worst 0.0889 sat 0.168
+tuned seed  225 mpc  rmse 0.0344 worst 0.0898 sat 0.149
+tuned seed  226 pid  rmse 0.0363 worst 0.0954 sat 0.162
+tuned seed  226 lqr  rmse 0.0307 worst 0.0710 sat 0.164
+tuned seed  226 mpc  rmse 0.0298 worst 0.0729 sat 0.145
+tuned seed  227 pid  rmse 0.0459 worst 0.1463 sat 0.188
+tuned seed  227 lqr  rmse 0.0374 worst 0.1007 sat 0.197
+tuned seed  227 mpc  rmse 0.0351 worst 0.0905 sat 0.174
+tuned seed  228 pid  rmse 0.0466 worst 0.1185 sat 0.215
+tuned seed  228 lqr  rmse 0.0312 worst 0.0618 sat 0.229
+tuned seed  228 mpc  rmse 0.0301 worst 0.0610 sat 0.206
+tuned seed  229 pid  rmse 0.0468 worst 0.1223 sat 0.221
+tuned seed  229 lqr  rmse 0.0341 worst 0.0897 sat 0.229
+tuned seed  229 mpc  rmse 0.0323 worst 0.0775 sat 0.205
+tuned seed  230 pid  rmse 0.0473 worst 0.1382 sat 0.212
+tuned seed  230 lqr  rmse 0.0356 worst 0.0879 sat 0.211
+tuned seed  230 mpc  rmse 0.0343 worst 0.0924 sat 0.188
+--- tuning: done in 792.1 s
+--- compute: started
+compute normal pid  median 14.0 us  p99 30.0 us  max 60.0 us  qp 0.000
+compute normal lqr  median 11.0 us  p99 21.0 us  max 47.0 us  qp 0.000
+compute normal mpc  median 16.0 us  p99 32.0 us  max 58.0 us  qp 0.000
+compute stress pid  median 13.0 us  p99 24.0 us  max 56.0 us  qp 0.000
+compute stress lqr  median 11.0 us  p99 22.0 us  max 47.0 us  qp 0.000
+compute stress mpc  median 17.0 us  p99 2718.1 us  max 2951.0 us  qp 0.273
+--- compute: done in 8.4 s
+--- figures: started
+saved thrust_margin.png (43 KB)
+saved closed_loop_poles.png (54 KB)
+saved gust_and_turbulence.png (156 KB)
+saved metrics_vs_gust.png (92 KB)
+saved paired_differences.png (81 KB)
+saved metrics_vs_share.png (100 KB)
+saved paired_differences.png (82 KB)
+saved metrics_vs_payload.png (95 KB)
+saved paired_differences.png (74 KB)
+saved mass_error.png (99 KB)
+saved paired_differences.png (78 KB)
+saved ablation.png (85 KB)
+saved gust_effect.png (86 KB)
+saved tuned_vs_rule.png (86 KB)
+saved timing.png (52 KB)
+saved hero.png (142 KB)
+saved /tmp/qwt5/assets/flight.gif (115 frames, 3.2 MB)
+saved /tmp/qwt5/assets/social-preview.png (1280 x 640)
+--- figures: done in 167.9 s
+--- pack: started
+PASS  every step finished
+PASS  32 expected tables and figures exist
+PASS  README pictures exist
+PASS  animation is 3.2 MB (limit 8 MB)
+PASS  social preview is 1280 x 640 pixels (1280 x 640 wanted)
+PASS  30 of 30 tests passed
+PASS  calm air: no motor command reached a limit
+PASS  calm air: MPC and LQR RMSE differ by 8.2e-17 m (no bound active, so they must agree)
+NOTE  quadprog returned no solution on 0 control steps in all
+RUN CHECK: PASS (8 checks)
