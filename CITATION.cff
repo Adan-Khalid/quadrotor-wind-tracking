@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Quadrotor Trajectory Tracking in Wind"
+type: software
+authors:
+  - family-names: Khalid
+    given-names: Adan
+    affiliation: "NUST College of Electrical and Mechanical Engineering"
+abstract: >-
+  MATLAB simulation of a quadrotor flying a figure of eight through wind
+  and a gust under cascaded PID, LQR and model predictive control with
+  motor thrust limits, scored on tracking error, worst deviation in the
+  gust, time at the motor limits and compute per control step.
+  Simulation only.
+license: MIT
+repository-code: "https://github.com/Adan-Khalid/quadrotor-wind-tracking"
+keywords:
+  - quadrotor
+  - trajectory tracking
+  - wind gust
+  - PID
+  - LQR
+  - model predictive control
+  - MATLAB

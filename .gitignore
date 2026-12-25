@@ -1,0 +1,23 @@
+# Bundles and result zips stay outside git.
+data/export/
+data/cache/
+config/paths.local.json
+
+# MATLAB editor and build files
+*.asv
+*.autosave
+*.mex*
+slprj/
+codegen/
+resources/project/
+
+# Run state of run_all (reports/logs keeps the logs themselves)
+reports/state/
+
+# The quick run is a smoke test, and the result zips are only for download
+reports/quick/
+reports/logs/*quick*
+*.zip
+
+# Working task list stays on this laptop
+docs/TASKS.md
