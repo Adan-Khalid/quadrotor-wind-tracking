@@ -1,0 +1,34 @@
+{
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 1,
+    "pairs": [["mpc", "lqr"], ["mpc", "pid"], ["lqr", "pid"]]
+  },
+  "payload": {
+    "options_kg": [0.0, 0.5, 1.0],
+    "path": "normal figure of eight, headline gust"
+  },
+  "desaturation": {
+    "controllers": ["pid", "lqr"],
+    "path": "headline stress case, headline gust",
+    "order": "roll and pitch torque first, then collective thrust, then yaw torque"
+  },
+  "model_error": {
+    "mass_factors": [0.8, 1.0, 1.2],
+    "path": "headline stress case, headline gust",
+    "meaning": "controllers and feedforward designed for factor x the true total mass; inertia unchanged"
+  },
+  "tuning": {
+    "evaluations": 16,
+    "quick_evaluations": 2,
+    "log2_scale_range": [-1.0, 1.0],
+    "candidate_seed": 7,
+    "cost": "mean over tuning seeds of (RMSE + worst gust deviation), metres; a flight that leaves the path costs 1000",
+    "path": "headline stress case, headline gust",
+    "parameters": {
+      "pid": ["position natural frequency", "attitude natural frequency"],
+      "lqr": ["Bryson position and position-integral maxima", "Bryson angle and rate maxima"],
+      "mpc": ["Bryson position and position-integral maxima", "Bryson angle and rate maxima"]
+    }
+  }
+}
