@@ -1,0 +1,16 @@
+{
+  "shape": "figure of eight (1:2 Lissajous) in a horizontal plane",
+  "half_length_x_m": 3.0,
+  "half_width_y_m": 1.5,
+  "altitude_m": 10.0,
+  "period_s": 10.0,
+  "laps": 2,
+  "ramp_s": 3.0,
+  "yaw": "held at zero",
+  "stress": {
+    "rule": "lap period at which the still-air feedforward needs this share of one motor's limit (DECISIONS D15); flight length and gust timing as in the normal flight",
+    "peak_motor_share_targets": [0.85, 0.9, 0.95, 1.0],
+    "headline_share": 1.0,
+    "quick_shares": [1.0]
+  }
+}

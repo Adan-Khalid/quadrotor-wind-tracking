@@ -1,0 +1,20 @@
+{
+  "source": "MIL-F-8785C low-altitude Dryden form and 1-cosine discrete gust, as given on the MathWorks Aerospace Blockset pages 'Dryden Wind Turbulence Model (Continuous)' and 'Discrete Wind Gust Model' (R2026b, read 2026-12-25)",
+  "altitude_m": 10.0,
+  "w20_kt": {"light": 15, "moderate": 30, "severe": 45},
+  "turbulence_level": "light",
+  "mean_wind_m_per_s": 3.0,
+  "mean_wind_toward_deg_from_east": 90.0,
+  "frozen_turbulence_speed_floor_m_per_s": 1.0,
+  "gust": {
+    "shape": "1-cosine rise, hold, mirrored 1-cosine fall",
+    "start_s": 12.0,
+    "rise_s": 1.0,
+    "hold_s": 3.0,
+    "fall_s": 1.0,
+    "toward_deg_from_east": 90.0,
+    "amplitudes_m_per_s": [0, 3, 6, 9, 12],
+    "headline_amplitude_m_per_s": 9
+  },
+  "seeds": {"tuning": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], "test_first": 201, "test_count": 30}
+}

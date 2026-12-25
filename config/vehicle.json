@@ -1,0 +1,26 @@
+{
+  "name": "x500 reference quadrotor (PX4 simulation model)",
+  "source": "PX4-gazebo-models, models/x500_base/model.sdf (mass, inertia, rotor poses) and models/x500/model.sdf (motor model), BSD-3-Clause, read 2026-12-25",
+  "frame": "body x forward, y left, z up; world x east, y north, z up",
+  "base_mass_kg": 2.0,
+  "rotor_mass_kg": 0.016076923076923075,
+  "base_inertia_kg_m2": [0.02166666666666667, 0.02166666666666667, 0.04000000000000001],
+  "rotor_positions_m": [
+    [0.174, -0.174, 0.06],
+    [-0.174, 0.174, 0.06],
+    [0.174, 0.174, 0.06],
+    [-0.174, -0.174, 0.06]
+  ],
+  "rotor_turning": ["ccw", "ccw", "cw", "cw"],
+  "motor_constant_N_s2_per_rad2": 8.54858e-06,
+  "moment_constant_m": 0.016,
+  "max_rotor_speed_rad_per_s": 1000.0,
+  "min_rotor_speed_rad_per_s": 0.0,
+  "time_constant_up_s": 0.0125,
+  "time_constant_down_s": 0.025,
+  "rotor_drag_coefficient_N_s2_per_m_rad": 8.06428e-05,
+  "rolling_moment_coefficient": 1e-06,
+  "payload_options_kg": [0.0, 0.5, 1.0],
+  "gravity_m_per_s2": 9.81,
+  "air_density_kg_per_m3": 1.225
+}
