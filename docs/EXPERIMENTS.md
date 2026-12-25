@@ -4,16 +4,20 @@ One entry per experiment: settings, seeds, outputs. The plan is in [PROJECT_PLAN
 
 | # | Experiment | Settings | Seeds | Output | Metrics |
 | --- | --- | --- | --- | --- | --- |
-| E1 | Still air, rule-based designs (baseline for all) | normal path, 0.5 kg | none | `reports/calm/` | [measured] |
-| E2 | Gust strength sweep | normal path, gust 0, 3, 6, 9, 12 m/s | 201 to 230 | `reports/gust_sweep/` | [measured] |
-| E3 | Faster laps (stress case) | lap period set so the still-air peak motor thrust is 0.85, 0.90, 0.95, 1.00 of the limit (headline 1.00), 9 m/s gust; at 1.00 every seed is also flown with no gust | 201 to 230 | `reports/stress/` | [measured] |
-| E4 | Payload | 0, 0.5, 1.0 kg, normal path, 9 m/s gust, each controller designed for its payload | 201 to 230 | `reports/payload/` | [measured] |
-| E5 | Desaturation ablation | PID and LQR, clipping against prioritised desaturation, headline stress case | 201 to 230 | `reports/desat/` | [measured] |
-| E6 | Wrong mass in the design | designed for 0.8, 1.0, 1.2 x true mass, headline stress case | 201 to 230 | `reports/model_error/` | [measured] |
-| E7 | Equal-budget tuning | 16 candidates per controller (rule-based first), two knobs, cost on seeds 1 to 10, best scored on 201 to 230, headline stress case | 1 to 10, then 201 to 230 | `reports/tuning/` | [measured] |
-| E8 | Compute per step | each controller once on the normal path and once on the headline stress case, 9 m/s gust | 201 | `reports/compute/` | [measured] |
+| E1 | Still air, rule-based designs (baseline for all) | normal path, 0.5 kg | none | `reports/calm/` | RMSE 0.017 / 0.0085 / 0.0085 m (PID / LQR / MPC); no motor at a limit |
+| E2 | Gust strength sweep | normal path, gust 0, 3, 6, 9, 12 m/s | 201 to 230 | `reports/gust_sweep/` | worst deviation at 9 m/s 0.209 / 0.144 / 0.144 m; MPC equals LQR at every strength |
+| E3 | Faster laps (stress case) | lap period set so the still-air peak motor thrust is 0.85, 0.90, 0.95, 1.00 of the limit (headline 1.00), 9 m/s gust; at 1.00 every seed is also flown with no gust | 201 to 230 | `reports/stress/` | at 1.00: worst deviation 0.329 / 0.233 / 0.135 m; added by the gust 0.234 / 0.169 / 0.087 m |
+| E4 | Payload | 0, 0.5, 1.0 kg, normal path, 9 m/s gust, each controller designed for its payload | 201 to 230 | `reports/payload/` | no motor at a limit up to 1.0 kg; MPC equals LQR |
+| E5 | Desaturation ablation | PID and LQR, clipping against prioritised desaturation, headline stress case | 201 to 230 | `reports/desat/` | worst deviation with desaturation 0.237 m (PID), 0.133 m (LQR) |
+| E6 | Wrong mass in the design | designed for 0.8, 1.0, 1.2 x true mass, headline stress case | 201 to 230 | `reports/model_error/` | at 0.8 x mass: 0.581 / 0.310 / 0.138 m |
+| E7 | Equal-budget tuning | 16 candidates per controller (rule-based first), two knobs, cost on seeds 1 to 10, best scored on 201 to 230, headline stress case | 1 to 10, then 201 to 230 | `reports/tuning/` | tuned worst deviation 0.128 / 0.082 / 0.082 m |
+| E8 | Compute per step | each controller once on the normal path and once on the headline stress case, 9 m/s gust | 201 | `reports/compute/` | median 13 / 11 / 17 µs on the stress case; MPC 99th percentile 2.7 ms |
 
 Every comparison between controllers over several seeds is paired by seed (`pairs.csv` in each folder: mean difference and 95 % bootstrap interval, 10,000 resamples, stream seed 1).
+
+## Full run
+
+2026-12-25, from a `git archive` of commit 66b0506 (the code has not changed since), in MATLAB Online (MATLAB R2026b, one computation thread): every step finished in about 58 minutes (`reports/logs/progress_full.csv`), 30 of 30 tests passed and the run check passed (`reports/run_check.txt`). No flight left the path, and `quadprog` returned a solution on every step.
 
 ## Smoke runs (tuning seeds only, numbers not reported)
 
