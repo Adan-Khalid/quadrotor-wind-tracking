@@ -1,0 +1,26 @@
+# Experiments
+
+One entry per experiment: settings, seeds, outputs. The plan is in [PROJECT_PLAN.md](PROJECT_PLAN.md), section 6; the reasons for each setting are in [DECISIONS.md](DECISIONS.md). Seeds 1 to 10 are tuning seeds (smoke runs and the tuning search); seeds 201 to 230 are scoring seeds, flown only in the full run. (The first scoring block, 101 to 130, was retired before the full run because one smoke run had flown seed 101; DECISIONS D12.) Metrics are filled from the full run's files.
+
+| # | Experiment | Settings | Seeds | Output | Metrics |
+| --- | --- | --- | --- | --- | --- |
+| E1 | Still air, rule-based designs (baseline for all) | normal path, 0.5 kg | none | `reports/calm/` | [measured] |
+| E2 | Gust strength sweep | normal path, gust 0, 3, 6, 9, 12 m/s | 201 to 230 | `reports/gust_sweep/` | [measured] |
+| E3 | Faster laps (stress case) | lap period set so the still-air peak motor thrust is 0.85, 0.90, 0.95, 1.00 of the limit (headline 1.00), 9 m/s gust; at 1.00 every seed is also flown with no gust | 201 to 230 | `reports/stress/` | [measured] |
+| E4 | Payload | 0, 0.5, 1.0 kg, normal path, 9 m/s gust, each controller designed for its payload | 201 to 230 | `reports/payload/` | [measured] |
+| E5 | Desaturation ablation | PID and LQR, clipping against prioritised desaturation, headline stress case | 201 to 230 | `reports/desat/` | [measured] |
+| E6 | Wrong mass in the design | designed for 0.8, 1.0, 1.2 x true mass, headline stress case | 201 to 230 | `reports/model_error/` | [measured] |
+| E7 | Equal-budget tuning | 16 candidates per controller (rule-based first), two knobs, cost on seeds 1 to 10, best scored on 201 to 230, headline stress case | 1 to 10, then 201 to 230 | `reports/tuning/` | [measured] |
+| E8 | Compute per step | each controller once on the normal path and once on the headline stress case, 9 m/s gust | 201 | `reports/compute/` | [measured] |
+
+Every comparison between controllers over several seeds is paired by seed (`pairs.csv` in each folder: mean difference and 95 % bootstrap interval, 10,000 resamples, stream seed 1).
+
+## Smoke runs (tuning seeds only, numbers not reported)
+
+| Date | Run | What it checked | What changed afterwards |
+| --- | --- | --- | --- |
+| 2026-12-25 | quick 1 | tests, still air, gust sweep at two strengths | no motor reached its limit on the normal path, even with 1 kg and a sharper gust: added the stress case (D15) |
+| 2026-12-25 | quick 2 | stress case at 0.95 and 1.00 of the limit | at 0.95 the motors peaked just below the limit and never saturated: headline set to 1.00, quick runs moved to tuning seeds only (D15, D12) |
+| 2026-12-25 | quick 3 | every step, E1 to E8 | all steps ran; no setting changed |
+| 2026-12-25 | quick 4 | every step with the figures and README pictures | the figures step stopped at one plot (a table column named after a MATLAB keyword); fixed, with layout fixes to several figures |
+| 2026-12-25 | review before publishing | code and documents read against each other, no run | scoring seeds moved to 201 to 230; gust-free control added to E3; clipped share, solver failures and a rule for flights that leave the path added to the scores; PID's second gyroscopic term removed; spectrum tests, pole table and run check added (DECISIONS D18) |
