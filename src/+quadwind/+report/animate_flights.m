@@ -11,7 +11,7 @@ function info = animate_flights(logs, W, file, V, opts)
 %   A timeline at the top marks the gust and the time.
 %   Options (name-value): 'frameStep' simulated seconds per frame (0.2), 'delay' seconds
 %   per frame on playback (0.1, so twice real time), 'height' and 'width' of the GIF in
-%   pixels (520, 960), 'scale' drawing scale of the drones (2.5), 'maxBytes' (8e6): if
+%   pixels (520, 960), 'scale' drawing scale of the drones (3), 'maxBytes' (8e6): if
 %   the file is larger the frame step and the delay are doubled and the GIF written again.
 %   info has the frame count, frame step, delay and file size.
 arguments
@@ -23,7 +23,7 @@ arguments
     opts.delay (1, 1) double = 0.1
     opts.height (1, 1) double = 520
     opts.width (1, 1) double = 960
-    opts.scale (1, 1) double = 2.5
+    opts.scale (1, 1) double = 3
     opts.maxBytes (1, 1) double = 8e6
 end
 file = char(file);
@@ -53,6 +53,8 @@ map = quadwind.report.gif_palette(S);
 fig = figure('WindowStyle', 'normal', 'Units', 'pixels', 'Color', S.surface, ...
     'Position', [20, 20, opts.width, opts.height], 'Renderer', 'opengl');
 cleanup = onCleanup(@() close(fig));
+warned = warning('off', 'MATLAB:hg:DiceyTransformMatrix');
+restore = onCleanup(@() warning(warned));
 n = numel(logs);
 t = logs{1}.t;
 Ts = t(2) - t(1);
@@ -70,8 +72,9 @@ inGust = g > 0.02 * gMax;
 xb = 1:4;
 for i = 1:n
     left = 0.005 + (i - 1) * 0.333;
-    ax = axes(fig, 'Position', [left, 0.27, 0.325, 0.56]);
-    sc{i} = quadwind.report.flight_scene(ax, ref, ref(:, inGust), W.gustDir, 'streaks', 10);
+    ax = axes(fig, 'Position', [left, 0.25, 0.325, 0.6]);
+    sc{i} = quadwind.report.flight_scene(ax, ref, ref(:, inGust), W.gustDir, 'streaks', 10, ...
+        'view', [-50, 30]);
     c = S.ctrl(i).color;
     trail{i} = plot3(ax, NaN, NaN, NaN, '-', 'Color', c, 'LineWidth', 2.2);
     shadow{i} = quadwind.report.draw_quadrotor(ax, V, c, 'shadow', true, 'detail', 14);

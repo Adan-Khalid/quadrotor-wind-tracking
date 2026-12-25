@@ -1,25 +1,25 @@
 function sc = flight_scene(ax, ref, gustPts, gustDir, opts)
-%FLIGHT_SCENE  Shared 3D scene: floor grid, reference path, gust band, wind streaks, lights.
+%FLIGHT_SCENE  Shared 3D scene: floor grid, reference path, wind streaks, lights, camera.
 %   sc = quadwind.report.flight_scene(ax, ref, gustPts, gustDir) draws in axes ax the
-%   reference path ref (3 x n, m) as a dashed line, the part of it flown during the gust
-%   gustPts (3 x m) as a pale band, a floor grid some way below the path carrying the path's
-%   shadow, wind streaks across the gust band blowing along gustDir (3 x 1, world), and
-%   two lights, and sets an equal-scale perspective view without axes.
+%   reference path ref (3 x n, m) as a dashed line, a floor grid some way below the path
+%   carrying the path's shadow, wind streaks over the part of the path flown during the
+%   gust gustPts (3 x m) blowing along gustDir (3 x 1, world), and two lights, and sets an
+%   equal-scale perspective view without axes, aimed at the middle of the scene.
 %   sc has floorZ (height of the floor), streaks (an hgtransform holding the streaks, to
 %   move them) and streakLines (their handles, to fade them).
-%   Options (name-value): 'view' [azimuth, elevation] in degrees ([-35, 24]), 'pad' margin
-%   around the path in m (1.0), 'floorDrop' floor depth below the path in m (1.6),
-%   'streaks' number of wind streaks (12), 'band' (true) whether to draw the gust band.
+%   Options (name-value): 'view' [azimuth, elevation] in degrees ([-35, 24]), 'zoom' camera
+%   zoom (1.12), 'pad' margin around the path in m (0.6), 'floorDrop' floor depth below the
+%   path in m (1.3), 'streaks' number of wind streaks (12).
 arguments
     ax
     ref (3, :) double
     gustPts (3, :) double
     gustDir (3, 1) double
     opts.view (1, 2) double = [-35, 24]
-    opts.pad (1, 1) double = 1.0
-    opts.floorDrop (1, 1) double = 1.6
+    opts.zoom (1, 1) double = 1.12
+    opts.pad (1, 1) double = 0.6
+    opts.floorDrop (1, 1) double = 1.3
     opts.streaks (1, 1) double = 12
-    opts.band (1, 1) logical = true
 end
 S = quadwind.report.style();
 hold(ax, 'on');
@@ -38,10 +38,6 @@ for y = ceil(yl(1) / gridStep) * gridStep:gridStep:yl(2)
 end
 plot3(ax, ref(1, :), ref(2, :), floorZ + 0.002 + 0 * ref(1, :), '-', ...
     'Color', [0.80, 0.80, 0.78], 'LineWidth', 1.2);
-if ~isempty(gustPts) && opts.band
-    plot3(ax, gustPts(1, :), gustPts(2, :), gustPts(3, :), '-', 'Color', S.gust, ...
-        'LineWidth', 9);
-end
 plot3(ax, ref(1, :), ref(2, :), ref(3, :), '--', 'Color', S.reference, 'LineWidth', 1.1);
 
 sc.floorZ = floorZ;
@@ -55,9 +51,11 @@ light(ax, 'Style', 'infinite', 'Position', [0.8, 0.5, 0.2], 'Color', 0.35 * [1, 
 axis(ax, 'equal');
 xlim(ax, xl);
 ylim(ax, yl);
-zlim(ax, [floorZ, zPath + 0.9]);
+zlim(ax, [floorZ, zPath + 0.5]);
 view(ax, opts.view);
 camproj(ax, 'perspective');
+camtarget(ax, [mean(xl), mean(yl), (floorZ + zPath) / 2]);
+camzoom(ax, opts.zoom);
 axis(ax, 'off');
 ax.Clipping = 'off';
 end

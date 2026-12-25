@@ -62,6 +62,8 @@ hPx = 640;
 fig = figure('WindowStyle', 'normal', 'Units', 'pixels', 'Color', S.surface, ...
     'Position', [20, 20, wPx, hPx], 'Renderer', 'opengl');
 cleanup = onCleanup(@() close(fig));
+warned = warning('off', 'MATLAB:hg:DiceyTransformMatrix');
+restore = onCleanup(@() warning(warned));
 backdrop(fig, hPx);
 
 ax = axes(fig, 'Position', [0.37, -0.04, 0.64, 1.08], 'Color', 'none');
@@ -70,7 +72,7 @@ t = logs{1}.t(1:n);
 ref = logs{1}.pRef(:, 1:n);
 inGust = t >= window(1) & t <= window(2);
 sc = quadwind.report.flight_scene(ax, ref, ref(:, inGust), W.gustDir, 'view', [-38, 22], ...
-    'streaks', 14);
+    'zoom', 1.38, 'streaks', 14);
 lap = t >= window(1) - 0.6 & t <= window(2) + 0.6;
 for i = 2:numel(logs)
     plot3(ax, logs{i}.p(1, lap), logs{i}.p(2, lap), logs{i}.p(3, lap), '-', ...
@@ -84,10 +86,6 @@ shadow = quadwind.report.draw_quadrotor(ax, V, S.ctrl(end).color, 'shadow', true
 shadow.Matrix = quadwind.report.pose_matrix(L.p(:, k), Rb, scale, sc.floorZ + 0.003);
 body = quadwind.report.draw_quadrotor(ax, V, S.ctrl(end).color, 'detail', 28);
 body.Matrix = quadwind.report.pose_matrix(L.p(:, k), Rb, scale);
-where = mean(ref(:, inGust), 2) - 1.9 * W.gustDir + [0; 0; 0.75];
-text(ax, where(1), where(2), where(3), sprintf('%g m/s gust', amp), 'Color', ...
-    [0.20, 0.45, 0.75], 'FontSize', 13, 'FontWeight', 'bold', 'HorizontalAlignment', 'center');
-camzoom(ax, 1.12);
 
 txt = axes(fig, 'Position', [0.045, 0.07, 0.36, 0.86], 'Color', 'none');
 hold(txt, 'on');

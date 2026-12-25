@@ -10,7 +10,7 @@
 <p align="center">
   <img src="assets/flight.gif" alt="Animation of three shaded 3D quadrotors, one per controller, flying the same figure of eight side by side while wind streaks show a gust blowing across the path; under each drone, bars for the thrust of its four motors turn red at the motor limit" width="760">
 </p>
-<p align="center"><em>The three controllers on the same fast figure of eight through the same gust, twice real time. Each drone is drawn from its simulated position and attitude, 2.5 times its real size. Under each one: its motors' thrust as a share of the limit, red while the command is at a limit.</em></p>
+<p align="center"><em>The three controllers on the same fast figure of eight through the same gust, twice real time. Each drone is drawn from its simulated position and attitude, 3 times its real size. Under each one: its motors' thrust as a share of the limit, red while the command is at a limit.</em></p>
 
 ## In plain words
 
