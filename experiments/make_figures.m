@@ -221,6 +221,8 @@ for key = {'pid', 'lqr'}
         shape.(k), 'filled', 'MarkerFaceAlpha', 0.75, 'DisplayName', c.label);
 end
 set(ax, 'XScale', 'log');
+f = T.natural_frequency_rad_per_s(T.natural_frequency_rad_per_s > 0);
+xlim(ax, [min(f) / 1.4, max(f) * 1.4]);
 ylim(ax, [0, 1.08]);
 xlabel(ax, 'Natural frequency of the pole (rad/s)');
 ylabel(ax, 'Damping ratio');
@@ -287,6 +289,9 @@ for c = 1:size(cases, 1)
             'FaceAlpha', 0.35, 'EdgeColor', S.ctrl(i).color, 'BaseValue', 1);
     end
     set(ax, 'YScale', 'log');
+    inCase = strcmp(T.scenario, cases{c, 1});
+    top = max([T.median_us(inCase); T.p99_us(inCase)]);
+    ylim(ax, [1, 10^ceil(log10(1.5 * top))]);
     xticks(ax, 1:numel(S.ctrl));
     xticklabels(ax, {'PID', 'LQR', 'MPC'});
     ylabel(ax, 'Controller time per step (\mus)');

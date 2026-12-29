@@ -87,7 +87,7 @@ for i = 1:n
         'FontWeight', 'bold', 'HorizontalAlignment', 'center');
     errText{i} = text(axL, 0.5, 0.12, '', 'Color', S.tick, 'FontSize', S.font + 1, ...
         'HorizontalAlignment', 'center');
-    axB = axes(fig, 'Position', [left + 0.075, 0.06, 0.2, 0.17]);
+    axB = axes(fig, 'Position', [left + 0.075, 0.1, 0.2, 0.14]);
     hold(axB, 'on');
     bars{i} = bar(axB, xb, zeros(1, 4), 0.7, 'FaceColor', 'flat', 'EdgeColor', 'none');
     bars{i}.CData = repmat(c, 4, 1);

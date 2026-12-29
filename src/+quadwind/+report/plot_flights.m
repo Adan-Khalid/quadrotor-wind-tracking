@@ -36,6 +36,9 @@ for i = 1:numel(logs)
     plot(ax1, logs{i}.p(1, 1:n), logs{i}.p(2, 1:n), 'Color', S.ctrl(i).color, ...
         'LineWidth', 1.4, 'DisplayName', S.ctrl(i).label);
 end
+% The limit line is in the right panel; its legend entry sits with the others, so no label
+% is drawn on the line where the thrust curves cross it.
+plot(ax1, NaN, NaN, '-', 'Color', S.limit, 'LineWidth', 1.2, 'DisplayName', 'Motor limit');
 if ~isempty(opts.gustDir)
     d = opts.gustDir(1:2) / max(norm(opts.gustDir(1:2)), eps);
     x0 = min(ref(1, :));
@@ -66,8 +69,7 @@ for i = 1:numel(logs)
     plot(ax2, logs{i}.t(1:n), max(logs{i}.fCmd(:, 1:n), [], 1), 'Color', S.ctrl(i).color, ...
         'LineWidth', 1.1, 'DisplayName', S.ctrl(i).label);
 end
-yline(ax2, fMax, '-', 'Motor limit', 'Color', S.limit, 'LineWidth', 1.2, ...
-    'LabelHorizontalAlignment', 'left', 'HandleVisibility', 'off');
+yline(ax2, fMax, '-', 'Color', S.limit, 'LineWidth', 1.2, 'HandleVisibility', 'off');
 xlabel(ax2, 'Time (s)');
 ylabel(ax2, 'Largest motor command (N)');
 ylim(ax2, yl);
