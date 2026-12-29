@@ -11,13 +11,15 @@ One entry per experiment: settings, seeds, outputs. The plan is in [PROJECT_PLAN
 | E5 | Desaturation ablation | PID and LQR, clipping against prioritised desaturation, fast-lap case (share 1.00) | 201 to 230 | `reports/desat/` | worst deviation with desaturation 0.237 m (PID), 0.133 m (LQR) |
 | E6 | Wrong mass in the design | designed for 0.8, 1.0, 1.2 x true mass, fast-lap case (share 1.00) | 201 to 230 | `reports/model_error/` | at 0.8 x mass: 0.581 / 0.310 / 0.138 m |
 | E7 | Equal-budget tuning | 16 candidates per controller (rule-based first), two knobs, cost on seeds 1 to 10, best scored on 201 to 230, fast-lap case (share 1.00) | 1 to 10, then 201 to 230 | `reports/tuning/` | tuned worst deviation 0.128 / 0.082 / 0.082 m |
-| E8 | Compute per step | each controller once on the normal path and once on the fast-lap case, 9 m/s gust | 201 | `reports/compute/` | median 13 / 11 / 17 µs on the stress case; MPC 99th percentile 2.7 ms |
+| E8 | Compute per step | each controller once on the normal path and once on the fast-lap case, 9 m/s gust | 201 | `reports/compute/` | median 13 / 10 / 16 µs on the fast-lap case; MPC 99th percentile 2.4 ms, 1.4 ms per `quadprog` call |
 
 Every comparison between controllers over several seeds is paired by seed (`pairs.csv` in each folder: mean difference and 95 % bootstrap interval, 10,000 resamples, stream seed 1).
 
 ## Full run
 
-2026-12-25, from a `git archive` of commit 66b0506 (the code has not changed since), in MATLAB Online (MATLAB R2026b, one computation thread): every step finished in about 58 minutes (`reports/logs/progress_full.csv`), 30 of 30 tests passed and the run check passed (`reports/run_check.txt`). No flight left the path, and `quadprog` returned a solution on every step.
+First run, 2026-12-25, from a `git archive` of commit 66b0506, in MATLAB Online (MATLAB R2026b, one computation thread): every step finished in about 58 minutes (`reports/logs/progress_full.csv`), 30 of 30 tests passed and the run check passed. No flight left the path, and `quadprog` returned a solution on every step.
+
+Final run, 2026-12-29, for commit 0bb0e43. The commits between the two changed only drawing code (the 3D scenes, the animation, the social preview, figure titles) and added one test for it. The run started from the first run's files: every step ran again, but each experiment read its flights back from its `flights.csv` instead of flying them again, so every score is the first run's (in the summary and pairs files, `git diff` against commit fa64034 shows changes only in the last one or two of 15 significant digits, from reading the stored values back). Still air and the compute timing were flown again. The compute times are new measurements: the medians are within 1 µs of the first run's, the MPC's 99th percentile on the fast-lap case is 2.4 ms (2.7 ms before, `reports/logs/run_full.txt`) and its median `quadprog` call 1.4 ms (1.5 ms in `reports/compute/compute.csv` at commit fa64034). The log `reports/logs/run_full.txt` gives code and config hash 8db468b6f88fc4a6; 31 of 31 tests passed and the run check passed (`reports/run_check.txt`). A rerun of the previous commit (870760a) earlier that evening was not imported, because the figure text changed after it. Later commits change only documents and the imported results, which the hash does not cover.
 
 ## Smoke runs (numbers not reported)
 

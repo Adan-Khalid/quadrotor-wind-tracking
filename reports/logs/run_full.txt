@@ -1887,3 +1887,195 @@ PASS  calm air: no motor command reached a limit
 PASS  calm air: MPC and LQR RMSE differ by 8.2e-17 m (no bound active, so they must agree)
 NOTE  quadprog returned no solution on 0 control steps in all
 RUN CHECK: PASS (8 checks)
+
+=== run_all('full') started 2026-12-29 20:44:47, MATLAB 2026b, 1 computation thread ===
+restored 12 files from the checkpoint folder
+code and config hash 8db468b6f88fc4a6
+--- design: started
+          <strong>block</strong>                               <strong>quantity</strong>                          <strong>value</strong>         <strong>unit</strong>    
+    <strong>__________________</strong>    <strong>_________________________________________________</strong>    <strong>________</strong>    <strong>___________</strong>
+
+    {'vehicle'       }    {'mass without payload m_0'                     }      2.0643    {'kg'     }
+    {'vehicle'       }    {'centre of mass shift from rotor links'        }      1.8691    {'mm'     }
+    {'vehicle'       }    {'J_xx with rotor point masses'                 }    0.023845    {'kg m^2' }
+    {'vehicle'       }    {'J_yy with rotor point masses'                 }    0.023845    {'kg m^2' }
+    {'vehicle'       }    {'J_zz with rotor point masses'                 }    0.043894    {'kg m^2' }
+    {'vehicle'       }    {'arm length'                                   }     0.24607    {'m'      }
+    {'vehicle'       }    {'maximum thrust per rotor f_max'               }      8.5486    {'N'      }
+    {'vehicle'       }    {'yaw torque per newton of thrust'              }       0.016    {'N m / N'}
+    {'allocation'    }    {'rank of the allocation matrix'                }           4    {0×0 char }
+    {'allocation'    }    {'condition number of the allocation matrix'    }        62.5    {0×0 char }
+    {'trajectory'    }    {'lap length'                                   }      18.292    {'m'      }
+    {'trajectory'    }    {'length along x'                               }           6    {'m'      }
+    {'trajectory'    }    {'width along y'                                }           3    {'m'      }
+    {'trajectory'    }    {'peak speed'                                   }      2.6657    {'m/s'    }
+    {'trajectory'    }    {'peak horizontal acceleration'                 }      2.5167    {'m/s^2'  }
+    {'trajectory'    }    {'peak jerk'                                    }      3.0682    {'m/s^3'  }
+    {'trajectory'    }    {'peak snap'                                    }      3.7551    {'m/s^4'  }
+    {'trajectory'    }    {'peak tilt in calm air'                        }      14.389    {'deg'    }
+    {'payload 0.0 kg'}    {'thrust to weight'                             }      1.6885    {0×0 char }
+    {'payload 0.0 kg'}    {'hover thrust share of maximum'                }     0.59223    {0×0 char }
+    {'payload 0.0 kg'}    {'hover rotor speed'                            }      769.56    {'rad/s'  }
+    {'payload 0.0 kg'}    {'rotor drag coefficient at hover k_d'          }     0.24824    {'N s/m'  }
+    {'payload 0.0 kg'}    {'peak collective thrust share, calm air'       }     0.61224    {0×0 char }
+    {'payload 0.5 kg'}    {'thrust to weight'                             }      1.3593    {0×0 char }
+    {'payload 0.5 kg'}    {'hover thrust share of maximum'                }     0.73567    {0×0 char }
+    {'payload 0.5 kg'}    {'hover rotor speed'                            }      857.71    {'rad/s'  }
+    {'payload 0.5 kg'}    {'rotor drag coefficient at hover k_d'          }     0.27667    {'N s/m'  }
+    {'payload 0.5 kg'}    {'peak collective thrust share, calm air'       }      0.7604    {0×0 char }
+    {'payload 1.0 kg'}    {'thrust to weight'                             }      1.1375    {0×0 char }
+    {'payload 1.0 kg'}    {'hover thrust share of maximum'                }     0.87912    {0×0 char }
+    {'payload 1.0 kg'}    {'hover rotor speed'                            }      937.61    {'rad/s'  }
+    {'payload 1.0 kg'}    {'rotor drag coefficient at hover k_d'          }     0.30245    {'N s/m'  }
+    {'payload 1.0 kg'}    {'peak collective thrust share, calm air'       }     0.90855    {0×0 char }
+    {'choice'        }    {'headline payload (rule in DECISIONS D3)'      }         0.5    {'kg'     }
+    {'wind'          }    {'largest steady side force at full thrust'     }      23.161    {'N'      }
+    {'gust 0 m/s'    }    {'steady drag force in mean wind plus gust'     }     0.83002    {'N'      }
+    {'gust 0 m/s'    }    {'tilt to hold position against it'             }      1.8898    {'deg'    }
+    {'gust 0 m/s'    }    {'peak collective share on the lap in this wind'}     0.76511    {0×0 char }
+    {'gust 3 m/s'    }    {'steady drag force in mean wind plus gust'     }        1.66    {'N'      }
+    {'gust 3 m/s'    }    {'tilt to hold position against it'             }      3.7755    {'deg'    }
+    {'gust 3 m/s'    }    {'peak collective share on the lap in this wind'}     0.77188    {0×0 char }
+    {'gust 6 m/s'    }    {'steady drag force in mean wind plus gust'     }      2.4901    {'N'      }
+    {'gust 6 m/s'    }    {'tilt to hold position against it'             }       5.653    {'deg'    }
+    {'gust 6 m/s'    }    {'peak collective share on the lap in this wind'}     0.77936    {0×0 char }
+    {'gust 9 m/s'    }    {'steady drag force in mean wind plus gust'     }      3.3201    {'N'      }
+    {'gust 9 m/s'    }    {'tilt to hold position against it'             }      7.5185    {'deg'    }
+    {'gust 9 m/s'    }    {'peak collective share on the lap in this wind'}     0.78751    {0×0 char }
+    {'gust 12 m/s'   }    {'steady drag force in mean wind plus gust'     }      4.1501    {'N'      }
+    {'gust 12 m/s'   }    {'tilt to hold position against it'             }       9.368    {'deg'    }
+    {'gust 12 m/s'   }    {'peak collective share on the lap in this wind'}     0.79632    {0×0 char }
+    {'wind'          }    {'headline gust: drag force rise rate'          }      2.4901    {'N/s'    }
+    {'Dryden'        }    {'scale length L_u = L_v'                       }      67.366    {'m'      }
+    {'Dryden'        }    {'scale length L_w'                             }          10    {'m'      }
+    {'Dryden'        }    {'intensity sigma_u = sigma_v'                  }      1.4574    {'m/s'    }
+    {'Dryden'        }    {'intensity sigma_w'                            }     0.77167    {'m/s'    }
+    {'Dryden'        }    {'time constant L_u / V'                        }      22.455    {'s'      }
+    {'Dryden'        }    {'time constant L_w / V'                        }      3.3333    {'s'      }
+    {'PID'           }    {'position kp'                                  }         5.8    {'1/s^2'  }
+    {'PID'           }    {'position kd'                                  }         4.1    {'1/s'    }
+    {'PID'           }    {'position ki'                                  }           2    {'1/s^3'  }
+    {'PID'           }    {'attitude P (outer)'                           }         7.5    {'1/s'    }
+    {'PID'           }    {'roll rate P (inner)'                          }     0.45783    {'N m s'  }
+    {'PID'           }    {'pitch rate P (inner)'                         }     0.45783    {'N m s'  }
+    {'PID'           }    {'yaw kp'                                       }      0.7023    {'N m'    }
+    {'PID'           }    {'yaw kd'                                       }     0.31604    {'N m s'  }
+    {'PID'           }    {'loop separation w_a / w_p'                    }           6    {0×0 char }
+    {'PID'           }    {'motor phase lag at w_a'                       }      16.699    {'deg'    }
+    {'PID'           }    {'hold delay phase lag at w_a'                  }      3.4377    {'deg'    }
+    {'LQR check'     }    {'altitude gain on z (closed form)'             }          40    {'N/m'    }
+    {'LQR check'     }    {'altitude gain on v_z (closed form)'           }      16.406    {'N s/m'  }
+    {'LQR check'     }    {'altitude closed-loop natural frequency'       }      3.9495    {'rad/s'  }
+    {'LQR check'     }    {'altitude closed-loop damping'                 }     0.80993    {0×0 char }
+    {'LQR check'     }    {'yaw gain on psi (closed form)'                }     0.33333    {'N m'    }
+    {'LQR check'     }    {'yaw gain on r (closed form)'                  }     0.17822    {'N m s'  }
+    {'LQR check'     }    {'yaw closed-loop natural frequency'            }      2.7557    {'rad/s'  }
+    {'LQR check'     }    {'yaw closed-loop damping'                      }     0.73669    {0×0 char }
+    {'MPC'           }    {'horizon'                                      }         0.2    {'s'      }
+    {'MPC'           }    {'decision variables'                           }          80    {0×0 char }
+    {'MPC'           }    {'bounds'                                       }         160    {0×0 char }
+    {'MPC'           }    {'condensed Hessian, single precision'          }          25    {'KiB'    }
+    {'MPC'           }    {'multiply-adds for the unconstrained plan'     }        1200    {0×0 char }
+    {'simulation'    }    {'plant step'                                   }           1    {'ms'     }
+    {'simulation'    }    {'fastest plant mode times step'                }        0.08    {0×0 char }
+    {'simulation'    }    {'control steps per flight'                     }        2300    {0×0 char }
+    {'simulation'    }    {'flights in the gust sweep'                    }         450    {0×0 char }
+
+headline payload 0.5 kg
+--- design: done in 1.9 s
+--- tests: started
+Running TestControllers
+.....
+Done TestControllers
+__________
+
+Running TestReport
+....
+Done TestReport
+__________
+
+Running TestRiccati
+.....
+Done TestRiccati
+__________
+
+Running TestTrajectory
+.....
+Done TestTrajectory
+__________
+
+Running TestVehicle
+.....
+Done TestVehicle
+__________
+
+Running TestWind
+.......
+Done TestWind
+__________
+
+tests: 31 passed, 0 failed, 0 incomplete
+--- tests: done in 6.1 s
+--- calm: started
+calm  pid  rmse 0.0171 m  max 0.0230 m  sat 0.000  compute 11.0 us
+calm  lqr  rmse 0.0085 m  max 0.0115 m  sat 0.000  compute 7.0 us
+calm  mpc  rmse 0.0085 m  max 0.0115 m  sat 0.000  compute 11.0 us
+saved paths.png (70 KB)
+--- calm: done in 16.2 s
+--- gust: started
+saved example_flight.png (92 KB)
+--- gust: done in 12.2 s
+--- stress: started
+stress share 0.85 -> period 7.081 s (achieved 0.8500, peak tilt 27.4 deg)
+stress share 0.90 -> period 6.385 s (achieved 0.9000, peak tilt 32.5 deg)
+stress share 0.95 -> period 5.893 s (achieved 0.9500, peak tilt 36.7 deg)
+stress share 1.00 -> period 5.515 s (achieved 1.0000, peak tilt 40.4 deg)
+saved example_flight.png (127 KB)
+--- stress: done in 15.1 s
+--- payload: started
+--- payload: done in 1.6 s
+--- desat: started
+--- desat: done in 1.4 s
+--- model_error: started
+--- model_error: done in 1.9 s
+--- tuning: started
+--- tuning: done in 1.9 s
+--- compute: started
+compute normal pid  median 13.0 us  p99 29.0 us  max 61.0 us  qp 0.000
+compute normal lqr  median 11.0 us  p99 25.0 us  max 45.0 us  qp 0.000
+compute normal mpc  median 15.0 us  p99 37.0 us  max 72.0 us  qp 0.000
+compute stress pid  median 13.0 us  p99 27.0 us  max 48.0 us  qp 0.000
+compute stress lqr  median 10.0 us  p99 22.0 us  max 72.0 us  qp 0.000
+compute stress mpc  median 16.0 us  p99 2384.0 us  max 3194.0 us  qp 0.273
+--- compute: done in 8.5 s
+--- figures: started
+saved thrust_margin.png (42 KB)
+saved closed_loop_poles.png (54 KB)
+saved gust_and_turbulence.png (156 KB)
+saved metrics_vs_gust.png (92 KB)
+saved paired_differences.png (82 KB)
+saved metrics_vs_share.png (99 KB)
+saved paired_differences.png (81 KB)
+saved metrics_vs_payload.png (95 KB)
+saved paired_differences.png (75 KB)
+saved mass_error.png (100 KB)
+saved paired_differences.png (78 KB)
+saved ablation.png (85 KB)
+saved gust_effect.png (85 KB)
+saved tuned_vs_rule.png (87 KB)
+saved timing.png (52 KB)
+saved hero.png (142 KB)
+saved /tmp/qwt8/assets/flight.gif (115 frames, 4.4 MB)
+saved /tmp/qwt8/assets/social-preview.png (1280 x 640)
+--- figures: done in 267.1 s
+--- pack: started
+PASS  every step finished
+PASS  32 expected tables and figures exist
+PASS  README pictures exist
+PASS  animation is 4.4 MB (limit 8 MB)
+PASS  social preview is 1280 x 640 pixels (1280 x 640 wanted)
+PASS  31 of 31 tests passed
+PASS  calm air: no motor command reached a limit
+PASS  calm air: MPC and LQR RMSE differ by 8.2e-17 m (no bound active, so they must agree)
+NOTE  quadprog returned no solution on 0 control steps in all
+RUN CHECK: PASS (8 checks)
