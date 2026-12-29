@@ -27,7 +27,7 @@ The fast-lap case: the figure of eight flown fast enough that the path alone nee
 | Path error, RMSE | 0.122 m | 0.073 m | 0.059 m | `reports/stress/summary.csv` |
 | Share of time with a motor command at a limit, and cut at the limit | 21.6 % / 20.7 % | 25.8 % / 25.0 % | 24.2 % / 0 % (it plans within the limits) | same |
 | Worst deviation in the gust after the same tuning budget for each | 0.128 m | 0.082 m | 0.082 m | `reports/tuning/summary.csv` |
-| Compute per control step (median, one timed flight on seed 201, one thread) | 12 µs | 10 µs | 15 µs (99th percentile 2.1 ms) | `reports/compute/compute.csv` |
+| Compute per control step (median, one timed flight on seed 201, one thread) | 12 µs | 9 µs | 16 µs (99th percentile 2.1 ms) | `reports/compute/compute.csv` |
 | Normal path in still air, RMSE (where the MPC has nothing to add) | 0.017 m | 0.0085 m | 0.0085 m | `reports/calm/summary.csv` |
 
 With the rule-based designs on the same 30 seeds, the MPC's worst deviation is 0.098 m below the LQR's (95 % interval 0.085 to 0.111 m) and 0.194 m below the PID's (0.176 to 0.214 m), from `reports/stress/pairs.csv`. Compute times are MATLAB on a shared cloud machine; they compare the controllers with each other, not with flight hardware.
@@ -118,7 +118,7 @@ Settings for every row are in `config/` (`trajectory.json`, `wind.json`, `experi
 
 **Ablation, allocation:** with prioritised desaturation (keep roll and pitch torque first, then collective thrust, then yaw) instead of plain clipping, the worst deviation on the fast-lap case falls from 0.329 m to 0.237 m for the PID (paired difference -0.092 m, interval -0.108 to -0.077 m) and from 0.233 m to 0.133 m for the LQR (-0.100 m, -0.113 to -0.087 m), at no extra compute (`reports/desat/`).
 
-**Weak cases:** in still air, on the normal path at every gust strength and with every payload, the MPC gives exactly the LQR's flight and only costs more compute (on the timed normal-path flight, a median of 14 µs per step against 10 µs, `reports/compute/compute.csv`). On the fast laps it calls `quadprog` on 26 % of the steps (mean over the 30 seeds, `reports/stress/summary.csv`), at a median of 1.2 ms per call on the timed flight; designed for 1.2 times the true mass, on 61 % (`reports/model_error/summary.csv`).
+**Weak cases:** in still air, on the normal path at every gust strength and with every payload, the MPC gives exactly the LQR's flight and only costs more compute (on the timed normal-path flight, a median of 14 µs per step against 9 µs, `reports/compute/compute.csv`). On the fast laps it calls `quadprog` on 26 % of the steps (mean over the 30 seeds, `reports/stress/summary.csv`), at a median of 1.2 ms per call on the timed flight; designed for 1.2 times the true mass, on 61 % (`reports/model_error/summary.csv`).
 
 All tables and figures: [docs/06_results.md](docs/06_results.md). Every run, its settings and seeds: [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).
 
