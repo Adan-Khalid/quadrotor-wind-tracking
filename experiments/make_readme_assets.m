@@ -5,12 +5,24 @@ function make_readme_assets(outDir, C, payload, seed, assetDir)
 %   first scoring seed in a full run, fixed in config/wind.json before the full run), then
 %   writes to assetDir: hero.png (top view of the paths with the gust marked, and the most
 %   loaded motor's thrust against time), flight.gif (the three controllers side by side in
-%   3D, quadwind.report.animate_flights) and social-preview.png (1280 x 640: a shaded 3D
-%   scene of the MPC drone in the gust with the MPC and LQR tracks, the title, and the
-%   headline worst deviations read from outDir/stress/summary.csv).
+%   3D, quadwind.report.animate_flights) and social-preview.png (1280 x 640: the MPC
+%   drone at its steepest tilt in the gust with the MPC and LQR tracks, over a photo of a
+%   hilltop, with the title and the headline worst deviations read from
+%   outDir/stress/summary.csv).
+%   The pictures start from third-party files listed in config/visuals.json and fetched
+%   into tempdir (quadwind.report.visual_resources): PX4's x500 simulator model, drawn at
+%   each logged position and attitude, a photo of grass seen from above as the ground,
+%   and the hilltop photo behind the preview.
 if ~isfolder(assetDir)
     mkdir(assetDir);
 end
+R = quadwind.report.visual_resources(C.visuals, fullfile(tempdir, 'quadwind_visuals'));
+D = C.visuals.drawing;
+models = quadwind.report.sdf_model(R.x500, [D.gif_share, D.shadow_share, D.preview_share]);
+fprintf('x500 model with %d, %d and %d triangles\n', models.triangles);
+look.model = models(1);
+look.shadow = models(2);
+look.ground = struct('image', imread(R.ground), 'widthM', C.visuals.ground.width_m);
 F = stress_setup(C, payload);
 G = C.wind.gust;
 amp = G.headline_amplitude_m_per_s;
@@ -26,9 +38,10 @@ quadwind.report.plot_flights(logs, fullfile(assetDir, 'hero.png'), ...
     sprintf(['Fast laps (the path alone needs %.0f %% of the motor limit), %g m/s gust, ', ...
     'turbulence seed %d'], 100 * F.share, amp, seed), window, F.V.fMax, ...
     'gustDir', W.gustDir, 'gustLabel', sprintf('Gust up to %g m/s', amp));
-quadwind.report.animate_flights(logs, W, fullfile(assetDir, 'flight.gif'), F.V);
+quadwind.report.animate_flights(logs, W, fullfile(assetDir, 'flight.gif'), F.V, look);
 [worst, nSeeds] = headline_worst(outDir, C);
-social_preview(logs, W, F.V, G, fullfile(assetDir, 'social-preview.png'), worst, nSeeds);
+social_preview(logs, G, fullfile(assetDir, 'social-preview.png'), worst, nSeeds, models(3), ...
+    R.sky, C.visuals.sky.crop_px);
 end
 
 function [v, nSeeds] = headline_worst(outDir, C)
@@ -52,56 +65,81 @@ for i = 1:3
 end
 end
 
-function social_preview(logs, W, V, G, file, worst, nSeeds)
-%SOCIAL_PREVIEW  1280 x 640 picture: the flight in 3D, the title and the headline result.
+function social_preview(logs, G, file, worst, nSeeds, model, skyFile, crop)
+%SOCIAL_PREVIEW  1280 x 640 picture: the x500 in the gust over a hilltop photo, the title
+%   and the headline result. The photo is darkened towards the left for the text.
 S = quadwind.report.style();
 amp = G.headline_amplitude_m_per_s;
 window = [G.start_s, G.start_s + G.rise_s + G.hold_s + G.fall_s];
 wPx = 1280;
 hPx = 640;
-fig = figure('WindowStyle', 'normal', 'Units', 'pixels', 'Color', S.surface, ...
+fig = figure('WindowStyle', 'normal', 'Units', 'pixels', 'Color', [0, 0, 0], ...
     'Position', [20, 20, wPx, hPx], 'Renderer', 'opengl');
 cleanup = onCleanup(@() close(fig));
 warned = warning('off', 'MATLAB:hg:DiceyTransformMatrix');
 restore = onCleanup(@() warning(warned));
-backdrop(fig, hPx);
+photo_backdrop(fig, skyFile, crop, wPx, hPx);
 
 ax = axes(fig, 'Position', [0.37, -0.04, 0.64, 1.08], 'Color', 'none');
+hold(ax, 'on');
 n = min(cellfun(@(L) L.steps, logs));
 t = logs{1}.t(1:n);
 ref = logs{1}.pRef(:, 1:n);
-inGust = t >= window(1) & t <= window(2);
-sc = quadwind.report.flight_scene(ax, ref, ref(:, inGust), W.gustDir, 'view', [-38, 22], ...
-    'zoom', 1.38, 'streaks', 14);
+plot3(ax, ref(1, :), ref(2, :), ref(3, :), '--', 'Color', [1, 1, 1, 0.8], 'LineWidth', 1.3);
 lap = t >= window(1) - 0.6 & t <= window(2) + 0.6;
 for i = 2:numel(logs)
-    plot3(ax, logs{i}.p(1, lap), logs{i}.p(2, lap), logs{i}.p(3, lap), '-', ...
-        'Color', S.ctrl(i).color, 'LineWidth', 3);
+    P = logs{i}.p(:, lap);
+    plot3(ax, P(1, :), P(2, :), P(3, :), '-', 'Color', [1, 1, 1, 0.5], 'LineWidth', 6);
+    plot3(ax, P(1, :), P(2, :), P(3, :), '-', 'Color', S.ctrl(i).color, 'LineWidth', 3);
 end
 L = logs{end};
 k = steepest_bank(L, t, G);
 Rb = quadwind.vehicle.quat_to_rot(quadwind.vehicle.euler_to_quat(L.eta(:, k)));
-scale = 2.5;
-shadow = quadwind.report.draw_quadrotor(ax, V, S.ctrl(end).color, 'shadow', true);
-shadow.Matrix = quadwind.report.pose_matrix(L.p(:, k), Rb, scale, sc.floorZ + 0.003);
-body = quadwind.report.draw_quadrotor(ax, V, S.ctrl(end).color, 'detail', 28);
-body.Matrix = quadwind.report.pose_matrix(L.p(:, k), Rb, scale);
+body = quadwind.report.draw_model(ax, model);
+for j = 1:numel(body.rotors)
+    body.rotors{j}.Matrix = quadwind.report.spin_matrix(body.hubs(:, j), 0.9 * j);
+end
+body.body.Matrix = quadwind.report.pose_matrix(L.p(:, k), Rb, 2.5);
+light(ax, 'Style', 'infinite', 'Position', [0.6, -0.5, 1.1], 'Color', [1, 1, 1]);
+light(ax, 'Style', 'infinite', 'Position', [-0.7, 0.4, 0.3], 'Color', 0.4 * [1, 1, 1]);
+pad = 0.6;
+xl = [min(ref(1, :)) - pad, max(ref(1, :)) + pad];
+yl = [min(ref(2, :)) - pad, max(ref(2, :)) + pad];
+zPath = mean(ref(3, :));
+floorZ = min(ref(3, :)) - 1.3;
+axis(ax, 'equal');
+xlim(ax, xl);
+ylim(ax, yl);
+zlim(ax, [floorZ, zPath + 0.5]);
+view(ax, [-38, 22]);
+camproj(ax, 'perspective');
+camtarget(ax, [mean(xl), mean(yl), (floorZ + zPath) / 2]);
+camzoom(ax, 1.38);
+axis(ax, 'off');
+ax.Clipping = 'off';
 
 txt = axes(fig, 'Position', [0.045, 0.07, 0.36, 0.86], 'Color', 'none');
 hold(txt, 'on');
 axis(txt, 'off');
 xlim(txt, [0, 1]);
 ylim(txt, [0, 1]);
+pale = [0.86, 0.89, 0.93];
 text(txt, 0, 1, 'MATLAB simulation of the PX4 x500 quadrotor', 'FontSize', 12, ...
-    'Color', S.muted, 'VerticalAlignment', 'top');
+    'Color', pale, 'VerticalAlignment', 'top');
 text(txt, 0, 0.92, {'Quadrotor trajectory', 'tracking in wind'}, 'FontSize', 30, ...
-    'FontWeight', 'bold', 'Color', S.text, 'VerticalAlignment', 'top');
+    'FontWeight', 'bold', 'Color', [1, 1, 1], 'VerticalAlignment', 'top');
 text(txt, 0, 0.6, {'Cascaded PID, LQR and an MPC that knows', ...
     'the motor thrust limits, on fast laps', sprintf('through a %g m/s gust', amp)}, ...
-    'FontSize', 15, 'Color', S.tick, 'VerticalAlignment', 'top');
+    'FontSize', 15, 'Color', pale, 'VerticalAlignment', 'top');
 if all(isfinite(worst))
-    headline(txt, S, worst, nSeeds, amp);
+    headline(txt, S, worst, nSeeds, amp, pale);
 end
+credit = axes(fig, 'Position', [0, 0, 1, 1], 'Color', 'none');
+axis(credit, 'off');
+xlim(credit, [0, 1]);
+ylim(credit, [0, 1]);
+text(credit, 0.99, 0.025, 'Photo: Poly Haven (CC0).  x500 model: PX4 (BSD-3).', ...
+    'FontSize', 9, 'Color', [0.95, 0.95, 0.93], 'HorizontalAlignment', 'right');
 drawnow;
 frame = getframe(fig);
 img = quadwind.report.resize_image(frame.cdata, hPx, wPx);
@@ -109,29 +147,34 @@ imwrite(img, file);
 fprintf('saved %s (%d x %d)\n', file, wPx, hPx);
 end
 
-function backdrop(fig, hPx)
-%BACKDROP  A soft vertical gradient behind everything, pale sky at the top.
+function photo_backdrop(fig, file, crop, wPx, hPx)
+%PHOTO_BACKDROP  The cropped hilltop photo behind everything, darker towards the left (for
+%   the text) and along the bottom edge (for the credit line). crop is [left column, top
+%   row, width, height] in pixels of the photo.
+img = imread(file);
+img = img(crop(2):crop(2) + crop(4) - 1, crop(1):crop(1) + crop(3) - 1, :);
+img = double(quadwind.report.resize_image(img, hPx, wPx)) / 255;
+x = linspace(0, 1, wPx);
+shade = 0.4 + 0.6 * min(1, max(0, (x - 0.1) / 0.5)).^1.3;
+y = linspace(0, 1, hPx)';
+foot = 1 - 0.35 * max(0, (y - 0.85) / 0.15);
+img = img .* reshape(shade, 1, wPx) .* foot;
 bg = axes(fig, 'Position', [0, 0, 1, 1]);
-top = [0.905, 0.93, 0.955];
-bottom = [0.985, 0.985, 0.978];
-w = linspace(0, 1, hPx)';
-img = reshape([(1 - w) * top(1) + w * bottom(1), (1 - w) * top(2) + w * bottom(2), ...
-    (1 - w) * top(3) + w * bottom(3)], hPx, 1, 3);
-image(bg, [0, 1], [0, 1], repmat(img, 1, 2, 1));
+image(bg, img);
 axis(bg, 'off');
-bg.YDir = 'reverse';
 bg.HandleVisibility = 'off';
 end
 
-function headline(ax, S, worst, nSeeds, amp)
+function headline(ax, S, worst, nSeeds, amp, pale)
 %HEADLINE  The one result shown: the MPC's worst deviation in the gust, the others below.
+mpc = 0.45 * S.ctrl(3).color + 0.55 * [1, 1, 1];
 number = text(ax, 0, 0.29, sprintf('%.2f m', worst(3)), 'FontSize', 44, ...
-    'FontWeight', 'bold', 'Color', S.ctrl(3).color);
+    'FontWeight', 'bold', 'Color', mpc);
 e = number.Extent;
 text(ax, e(1) + e(3) + 0.03, 0.29, {'MPC worst deviation', sprintf('in the %g m/s gust', amp)}, ...
-    'FontSize', 15, 'Color', S.text);
+    'FontSize', 15, 'Color', [1, 1, 1]);
 text(ax, 0, 0.13, {sprintf('LQR %.2f m, PID %.2f m (same design rules,', worst(2), ...
-    worst(1)), sprintf('mean of %d turbulence seeds)', nSeeds)}, 'FontSize', 14, 'Color', S.tick);
+    worst(1)), sprintf('mean of %d turbulence seeds)', nSeeds)}, 'FontSize', 14, 'Color', pale);
 end
 
 function k = steepest_bank(L, t, G)

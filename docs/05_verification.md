@@ -30,7 +30,8 @@ Known-truth checks first: each block is tested against an answer that does not c
 | | mpcKeepsEveryMotorInsideItsRange | every MPC command stays within `[0, f_max]` when bounds are active |
 | | everyControllerRecoversToHover | from 0.3 m east and 0.2 m low, each controller returns to within 5 cm of hover in 6 s |
 | | desaturationKeepsPriorities | the desaturation keeps roll and pitch torque before yaw and always lands inside the range |
-| TestReport | resizeGivesTheExactSize, resizeKeepsAFlatColour, paletteFitsAGifAndHoldsTheStyleColours | the figure helpers that need no display |
+| TestReport | resizeGivesTheExactSize, resizeKeepsAFlatColour, paletteFitsAGifAndHoldsTheStyleColours, paletteKeepsExtraColours, poseMatrixPlacesAndFlattensTheModel, spinAndArrowMatrices | the figure helpers that need no display |
+| TestReport | digestsMatchKnownValues, colladaReaderAppliesNodesUnitAndMaterials, sdfPoseTurnsRollThenPitchThenYaw, sdfModelPlacesEveryVisual | the file hashes (against known MD5, SHA-256 and git values) and the readers of the simulator model's files, on small files the tests write: nested node transforms, units, up axis, material colours and textures, pose order, mesh scale and which parts turn with which rotor |
 
 The tolerance of each check is in its test and, where it is not rounding error, the reason is in a comment.
 

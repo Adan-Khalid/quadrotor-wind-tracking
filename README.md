@@ -8,9 +8,9 @@
 [![Open in MATLAB Online](https://www.mathworks.com/images/responsive/global/open-in-matlab-online.svg)](https://matlab.mathworks.com/open/github/v1?repo=Adan-Khalid/quadrotor-wind-tracking)
 
 <p align="center">
-  <img src="assets/flight.gif" alt="Animation of three shaded 3D quadrotors, one per controller, flying the same figure of eight side by side while wind streaks show a gust blowing across the path; under each drone, bars for the thrust of its four motors turn red at the motor limit" width="760">
+  <img src="assets/flight.gif" alt="Animation of three x500 quadrotors drawn from PX4's simulator model, one per controller, flying the same figure of eight side by side over a photographed patch of grass, with an arrow that grows while the gust blows; under each drone, bars for the thrust of its four motors turn red at the motor limit" width="760">
 </p>
-<p align="center"><em>The three controllers on the same fast figure of eight through the same gust, twice real time. Each drone is drawn from its simulated position and attitude, 3 times its real size. Under each one: its motors' thrust as a share of the limit, red while the command is at a limit.</em></p>
+<p align="center"><em>The three controllers on the same fast figure of eight through the same gust, twice real time. Each drone is PX4's own x500 simulator model, placed at its simulated position and attitude and drawn 3 times its real size; the ground is a photo of grass at true scale, drawn 1.3 m below the path (the flight is at 10 m). The blue arrow grows and shrinks with the gust. Under each one: its motors' thrust as a share of the limit, red while the command is at a limit.</em></p>
 
 ## In plain words
 
@@ -144,11 +144,13 @@ Both end with `RUN CHECK: PASS` or `RUN CHECK: FAIL` and write `run_check.txt` n
 addpath('src'); results = runtests('tests')
 ```
 
-In MATLAB Online, use the button at the top, or upload the folder (or a zip of it) to MATLAB Drive, unzip it into `tempdir`, change to it and run the same commands.
+The first run of the pictures step downloads about 34 MB into `tempdir`: PX4's x500 model files and two photos, each checked against the size and hash in `config/visuals.json` (see Data). In MATLAB Online, use the button at the top, or upload the folder (or a zip of it) to MATLAB Drive, unzip it into `tempdir`, change to it and run the same commands.
 
 ## Data
 
 No recorded data: everything is simulated. The vehicle parameters come from PX4's x500 simulation model ([PX4-gazebo-models](https://github.com/PX4/PX4-gazebo-models), BSD-3-Clause, pinned to one commit) and the wind model forms from MIL-F-8785C. Sources, versions and licences are in [docs/DATA_CARD.md](docs/DATA_CARD.md) and [data/README.md](data/README.md).
+
+Pictures only: the drone in the animation and the social preview is drawn from the same PX4 model's meshes (BSD-3-Clause, Copyright (c) 2022, Rudis Laboratories), the ground is [Aerial Grass Rock](https://polyhaven.com/a/aerial_grass_rock) by Rob Tuytel and the preview's background is [Kloofendal 48d Partly Cloudy](https://polyhaven.com/a/kloofendal_48d_partly_cloudy) by Greg Zaal, both from Poly Haven (CC0). The run downloads them and checks each file's hash (`config/visuals.json`); none is stored here.
 
 ## Limitations and next steps
 
@@ -163,7 +165,7 @@ No recorded data: everything is simulated. The vehicle parameters come from PX4'
 
 ## Tool experience summary
 
-- MATLAB (base): six-degree-of-freedom dynamics, RK4 integrator, Dryden filters, Riccati solvers, PID and LQR, experiments and every figure ([`src/+quadwind`](src/+quadwind), [`run_all.m`](run_all.m))
+- MATLAB (base): six-degree-of-freedom dynamics, RK4 integrator, Dryden filters, Riccati solvers, PID and LQR, experiments and every figure ([`src/+quadwind`](src/+quadwind), [`run_all.m`](run_all.m)); PX4's x500 simulator model read from its SDFormat, COLLADA and STL files for the animation ([`sdf_model.m`](src/+quadwind/+report/sdf_model.m), [`read_collada.m`](src/+quadwind/+report/read_collada.m))
 - Optimization Toolbox: bounded quadratic program of the MPC with `quadprog` and warm start ([`mpc_step.m`](src/+quadwind/+ctrl/mpc_step.m))
 - matlab.unittest: known-truth tests per block, including a textbook LQR case and the turbulence spectra ([`tests/`](tests))
 - MISS_HIT: style and lint rules for every MATLAB file, checked on every push ([`miss_hit.cfg`](miss_hit.cfg))
@@ -190,6 +192,6 @@ If this helps your work, please cite the repository (see [`CITATION.cff`](CITATI
 
 ## Licence
 
-Code: MIT. The x500 parameters keep PX4's BSD-3-Clause licence (see the data card).
+Code: MIT. The x500 parameters and model files keep PX4's BSD-3-Clause licence, and the two photos are CC0 (see the data card).
 
 **Author:** Adan Khalid · [LinkedIn](https://www.linkedin.com/in/adan-khalid)

@@ -1,25 +1,32 @@
-function sc = flight_scene(ax, ref, gustPts, gustDir, opts)
-%FLIGHT_SCENE  Shared 3D scene: floor grid, reference path, wind streaks, lights, camera.
-%   sc = quadwind.report.flight_scene(ax, ref, gustPts, gustDir) draws in axes ax the
-%   reference path ref (3 x n, m) as a dashed line, a floor grid some way below the path
-%   carrying the path's shadow, wind streaks over the part of the path flown during the
-%   gust gustPts (3 x m) blowing along gustDir (3 x 1, world), and two lights, and sets an
-%   equal-scale perspective view without axes, aimed at the middle of the scene.
-%   sc has floorZ (height of the floor), streaks (an hgtransform holding the streaks, to
-%   move them) and streakLines (their handles, to fade them).
+function sc = flight_scene(ax, ref, gustPts, gustDir, ground, opts)
+%FLIGHT_SCENE  Shared 3D scene: photographed ground, reference path, gust arrow, lights, camera.
+%   sc = quadwind.report.flight_scene(ax, ref, gustPts, gustDir, ground) draws in axes ax
+%   the reference path ref (3 x n, m) as a dashed line and, some way below it, the ground
+%   photo ground (struct with image, an RGB array, and widthM, the ground width the image
+%   covers) at true scale, centred under the path, faded at its edges and carrying the
+%   path's track. An arrow labelled 'gust' starts upwind of the part of the path flown
+%   during the gust, gustPts (3 x m), and points along gustDir (3 x 1, world); it is
+%   hidden until placed with sc.arrow.Matrix = quadwind.report.arrow_matrix(sc, length).
+%   Two lights and an equal-scale perspective view without axes, aimed at the middle of
+%   the scene.
+%   sc has floorZ (height of the ground), arrow (its hgtransform), arrowStart and
+%   arrowYaw.
 %   Options (name-value): 'view' [azimuth, elevation] in degrees ([-35, 24]), 'zoom' camera
-%   zoom (1.12), 'pad' margin around the path in m (0.6), 'floorDrop' floor depth below the
-%   path in m (1.3), 'streaks' number of wind streaks (12).
+%   zoom (1.12), 'pad' margin around the path in m (0.6), 'floorDrop' ground depth below
+%   the path in m (1.3), 'groundPxPerM' resolution the ground photo is resampled to (40
+%   pixels per metre, about the screen resolution; the photo is averaged over blocks of
+%   pixels first, so the texture does not alias).
 arguments
     ax
     ref (3, :) double
     gustPts (3, :) double
     gustDir (3, 1) double
+    ground struct
     opts.view (1, 2) double = [-35, 24]
     opts.zoom (1, 1) double = 1.12
     opts.pad (1, 1) double = 0.6
     opts.floorDrop (1, 1) double = 1.3
-    opts.streaks (1, 1) double = 12
+    opts.groundPxPerM (1, 1) double = 40
 end
 S = quadwind.report.style();
 hold(ax, 'on');
@@ -27,25 +34,13 @@ zPath = mean(ref(3, :));
 floorZ = min(ref(3, :)) - opts.floorDrop;
 xl = [min(ref(1, :)) - opts.pad, max(ref(1, :)) + opts.pad];
 yl = [min(ref(2, :)) - opts.pad, max(ref(2, :)) + opts.pad];
-patch(ax, 'XData', xl([1, 2, 2, 1]), 'YData', yl([1, 1, 2, 2]), 'ZData', floorZ * ones(1, 4), ...
-    'FaceColor', [0.935, 0.94, 0.93], 'EdgeColor', 'none', 'FaceLighting', 'none');
-gridStep = 0.5;
-for x = ceil(xl(1) / gridStep) * gridStep:gridStep:xl(2)
-    plot3(ax, [x, x], yl, floorZ * [1, 1], '-', 'Color', S.grid, 'LineWidth', 0.6);
-end
-for y = ceil(yl(1) / gridStep) * gridStep:gridStep:yl(2)
-    plot3(ax, xl, [y, y], floorZ * [1, 1], '-', 'Color', S.grid, 'LineWidth', 0.6);
-end
+ground_photo(ax, ground, xl, yl, floorZ, opts.groundPxPerM);
 plot3(ax, ref(1, :), ref(2, :), floorZ + 0.002 + 0 * ref(1, :), '-', ...
-    'Color', [0.80, 0.80, 0.78], 'LineWidth', 1.2);
+    'Color', [0.96, 0.95, 0.9, 0.75], 'LineWidth', 1.2);
 plot3(ax, ref(1, :), ref(2, :), ref(3, :), '--', 'Color', S.reference, 'LineWidth', 1.1);
 
 sc.floorZ = floorZ;
-sc.streaks = hgtransform('Parent', ax);
-sc.streakLines = gobjects(0);
-if ~isempty(gustPts) && norm(gustDir) > 0
-    sc.streakLines = streaks(sc.streaks, gustPts, gustDir, zPath, opts.streaks);
-end
+[sc.arrow, sc.arrowStart, sc.arrowYaw] = gust_arrow(ax, gustPts, gustDir, zPath);
 light(ax, 'Style', 'infinite', 'Position', [-0.5, -0.8, 1.2], 'Color', [1, 1, 1]);
 light(ax, 'Style', 'infinite', 'Position', [0.8, 0.5, 0.2], 'Color', 0.35 * [1, 1, 1]);
 axis(ax, 'equal');
@@ -60,31 +55,65 @@ axis(ax, 'off');
 ax.Clipping = 'off';
 end
 
-function h = streaks(parent, gustPts, gustDir, zPath, count)
-%STREAKS  Thin wavy lines with arrow heads, spread over the gust band along gustDir.
-blue = [0.30, 0.55, 0.85];
-d = gustDir / norm(gustDir);
-d(3) = 0;
-d = d / norm(d);
-side = [-d(2); d(1); 0];
-centre = mean(gustPts, 2);
-centre(3) = zPath;
-across = max(abs(side' * (gustPts - centre))) + 0.6;
-h = gobjects(count, 1);
-s = linspace(0, 0.9, 24);
-for i = 1:count
-    a = mod(0.618034 * i, 1);
-    b = mod(0.381966 * i + 0.2, 1);
-    c = mod(0.754878 * i + 0.1, 1);
-    start = centre + side * (2 * a - 1) * across + d * (-1.8 + 2.4 * b) + [0; 0; 0.9 * c - 0.45];
-    wiggle = 0.035 * sin(2 * pi * s / 0.45 + i);
-    P = start + d .* s + [0; 0; 1] .* wiggle;
-    tip = P(:, end);
-    head = [tip - 0.12 * d + 0.06 * side, tip, tip - 0.12 * d - 0.06 * side];
-    x = [P(1, :), NaN, head(1, :), NaN];
-    y = [P(2, :), NaN, head(2, :), NaN];
-    z = [P(3, :), NaN, head(3, :), NaN];
-    h(i) = patch('Parent', parent, 'XData', x, 'YData', y, 'ZData', z, 'FaceColor', 'none', ...
-        'EdgeColor', blue, 'EdgeAlpha', 0.55, 'LineWidth', 1.3);
+function ground_photo(ax, ground, xl, yl, z, pxPerM)
+%GROUND_PHOTO  The part of the ground photo under [xl] x [yl] at true scale, edges faded.
+img = ground.image;
+[h, w, ~] = size(img);
+perM = w / ground.widthM;
+cols = round(w / 2 + (xl - mean(xl)) * perM);
+rows = round(h / 2 - (yl([2, 1]) - mean(yl)) * perM);
+if cols(1) < 1 || rows(1) < 1 || cols(2) > w || rows(2) > h
+    error('quadwind:report:ground', 'the path does not fit on the %.0f m ground photo', ...
+        ground.widthM);
 end
+crop = img(rows(1):rows(2), cols(1):cols(2), :);
+k = round(perM / pxPerM);
+if k > 1
+    crop = box_mean(crop, k);
+end
+nx = max(2, round(diff(xl) * pxPerM));
+ny = max(2, round(diff(yl) * pxPerM));
+crop = quadwind.report.resize_image(crop, ny, nx);
+% Top image row at the north edge, so the photo is not mirrored.
+[X, Y] = meshgrid(xl, yl([2, 1]));
+edge = 0.12 * min(nx, ny);
+[c, r] = meshgrid(1:nx, 1:ny);
+fade = min(min(c - 1, nx - c), min(r - 1, ny - r)) / edge;
+alpha = min(1, fade).^1.5;
+surface(ax, X, Y, z + 0 * X, 'CData', crop, 'FaceColor', 'texturemap', ...
+    'FaceAlpha', 'texturemap', 'AlphaData', alpha, 'AlphaDataMapping', 'none', ...
+    'EdgeColor', 'none', 'FaceLighting', 'none');
+end
+
+function img = box_mean(img, k)
+%BOX_MEAN  Mean over k x k pixels around each pixel, so a photo shrunk by about k times
+%   with linear interpolation does not alias into noise.
+box = ones(k) / k^2;
+out = zeros(size(img));
+for c = 1:size(img, 3)
+    out(:, :, c) = conv2(double(img(:, :, c)), box, 'same');
+end
+img = cast(round(out), 'like', img);
+end
+
+function [h, start, yaw] = gust_arrow(ax, gustPts, gustDir, zPath)
+%GUST_ARROW  A unit arrow along +x under a hidden hgtransform, and where it is placed.
+h = hgtransform('Parent', ax, 'Visible', 'off');
+start = [0; 0; zPath];
+yaw = 0;
+if isempty(gustPts) || norm(gustDir(1:2)) == 0
+    return
+end
+d = [gustDir(1:2); 0] / norm(gustDir(1:2));
+yaw = atan2(d(2), d(1));
+centre = mean(gustPts, 2);
+upwind = max(d' * (centre - gustPts));
+start = [centre(1:2); zPath] - d * (upwind + 1.6);
+blue = [0.16, 0.42, 0.78];
+line('Parent', h, 'XData', [0, 0.78], 'YData', [0, 0], 'ZData', [0, 0], 'Color', blue, ...
+    'LineWidth', 3);
+patch('Parent', h, 'XData', [0.72, 1, 0.72], 'YData', [0.12, 0, -0.12], 'ZData', [0, 0, 0], ...
+    'FaceColor', blue, 'EdgeColor', blue, 'FaceLighting', 'none');
+text('Parent', h, 'Position', [0, 0, 0.25], 'String', 'gust', 'Color', blue, ...
+    'FontWeight', 'bold', 'FontSize', 10, 'HorizontalAlignment', 'left');
 end

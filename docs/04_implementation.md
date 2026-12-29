@@ -10,7 +10,7 @@ Each block of the [block diagram](03_block_diagram.md) is one subpackage of `src
 | Controllers | `+ctrl/design_pid.m`, `design_lqr.m`, `design_mpc.m`, `dare.m`, `care.m`, `c2d_zoh.m`, `*_step.m`, `make.m`, `desaturate.m` | `make` gives all three controllers one interface: design once, then one call per step |
 | Simulation | `+sim/plant_step.m`, `fly.m` | RK4 at 1 kHz under a 100 Hz zero-order-hold controller; logs every control step |
 | Metrics | `+metrics/score.m`, `paired_ci.m` | scores of one flight; paired bootstrap intervals |
-| Report | `+report/style.m` and the plotting functions | one style for every figure, 150 dpi PNGs, the GIF |
+| Report | `+report/style.m` and the plotting functions | one style for every figure, 150 dpi PNGs, the GIF; PX4's x500 model files read for the animation and the preview (`sdf_model.m`, `read_collada.m`), outside files fetched with a size and hash check (`visual_resources.m`) |
 
 ## Choices in the code
 

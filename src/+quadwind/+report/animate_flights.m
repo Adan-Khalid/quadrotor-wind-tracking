@@ -1,14 +1,17 @@
-function info = animate_flights(logs, W, file, V, opts)
+function info = animate_flights(logs, W, file, V, look, opts)
 %ANIMATE_FLIGHTS  Animated GIF: the three controllers side by side, flying through the gust.
-%   info = quadwind.report.animate_flights(logs, W, file, V) for the three flight logs
-%   (quadwind.sim.fly, in the order of quadwind.report.style's controllers) flown through
-%   the wind field W, the GIF file and the vehicle V. One 3D view per controller, all with
-%   the same camera: the reference path, the part flown during the gust, wind streaks while
-%   it blows, and the drone drawn from its flown position and attitude (a shaded model,
-%   quadwind.report.draw_quadrotor, enlarged so it can be seen) with its shadow and a 2.5 s
-%   trail. Above each view, the controller and its live position error; below it, the
-%   thrust of each motor as a share of its limit, red while its command is at a limit.
-%   A timeline at the top marks the gust and the time.
+%   info = quadwind.report.animate_flights(logs, W, file, V, look) for the three flight
+%   logs (quadwind.sim.fly, in the order of quadwind.report.style's controllers) flown
+%   through the wind field W, the GIF file and the vehicle V. look holds model and shadow
+%   (the PX4 x500 simulator model at two levels of detail, quadwind.report.sdf_model) and
+%   ground (the ground photo, see quadwind.report.flight_scene). One 3D view per
+%   controller, all with the same camera: the reference path over the ground photo, an
+%   arrow for the gust that grows and shrinks with it, and the x500 placed at its flown
+%   position and attitude (enlarged so it can be seen), its propellers turning, with its
+%   shadow and a 2.5 s trail. Above each view, the controller and its live position
+%   error; below it, the thrust of each motor as a share of its limit, red while its
+%   command is at a limit. A timeline at the top marks the gust and the time. The colour
+%   map is the style's colours plus 64 main colours of the first frame.
 %   Options (name-value): 'frameStep' simulated seconds per frame (0.2), 'delay' seconds
 %   per frame on playback (0.1, so twice real time), 'height' and 'width' of the GIF in
 %   pixels (520, 960), 'scale' drawing scale of the drones (3), 'maxBytes' (8e6): if
@@ -19,6 +22,7 @@ arguments
     W struct
     file
     V struct
+    look struct
     opts.frameStep (1, 1) double = 0.2
     opts.delay (1, 1) double = 0.1
     opts.height (1, 1) double = 520
@@ -33,7 +37,7 @@ if ~isempty(folder) && ~isfolder(folder)
 end
 step = opts.frameStep;
 for attempt = 1:3
-    nFrames = write_gif(logs, W, file, V, step, opts);
+    nFrames = write_gif(logs, W, file, V, look, step, opts);
     d = dir(file);
     bytes = d.bytes;
     if bytes <= opts.maxBytes
@@ -47,9 +51,8 @@ info = struct('frames', nFrames, 'frame_step_s', step, 'delay_s', opts.delay, 'b
 fprintf('saved %s (%d frames, %.1f MB)\n', file, nFrames, bytes / 1e6);
 end
 
-function nFrames = write_gif(logs, W, file, V, step, opts)
+function nFrames = write_gif(logs, W, file, V, look, step, opts)
 S = quadwind.report.style();
-map = quadwind.report.gif_palette(S);
 fig = figure('WindowStyle', 'normal', 'Units', 'pixels', 'Color', S.surface, ...
     'Position', [20, 20, opts.width, opts.height], 'Renderer', 'opengl');
 cleanup = onCleanup(@() close(fig));
@@ -73,12 +76,12 @@ xb = 1:4;
 for i = 1:n
     left = 0.005 + (i - 1) * 0.333;
     ax = axes(fig, 'Position', [left, 0.25, 0.325, 0.6]);
-    sc{i} = quadwind.report.flight_scene(ax, ref, ref(:, inGust), W.gustDir, 'streaks', 10, ...
+    sc{i} = quadwind.report.flight_scene(ax, ref, ref(:, inGust), W.gustDir, look.ground, ...
         'view', [-50, 30]);
     c = S.ctrl(i).color;
     trail{i} = plot3(ax, NaN, NaN, NaN, '-', 'Color', c, 'LineWidth', 2.2);
-    shadow{i} = quadwind.report.draw_quadrotor(ax, V, c, 'shadow', true, 'detail', 14);
-    body{i} = quadwind.report.draw_quadrotor(ax, V, c, 'detail', 14);
+    shadow{i} = quadwind.report.draw_model(ax, look.shadow, 'shadow', true);
+    body{i} = quadwind.report.draw_model(ax, look.model);
     axL = axes(fig, 'Position', [left, 0.82, 0.325, 0.07]);
     axis(axL, 'off');
     xlim(axL, [0, 1]);
@@ -108,14 +111,24 @@ stride = max(1, round(step / Ts));
 frames = 1:stride:nSteps;
 trailSteps = round(2.5 / Ts);
 tol = 1e-3 * V.fMax;
+map = [];
 for f = 1:numel(frames)
     k = frames(f);
     for i = 1:n
         L = logs{i};
         p = L.p(:, k);
         Rb = quadwind.vehicle.quat_to_rot(quadwind.vehicle.euler_to_quat(L.eta(:, k)));
-        body{i}.Matrix = quadwind.report.pose_matrix(p, Rb, opts.scale);
-        shadow{i}.Matrix = quadwind.report.pose_matrix(p, Rb, opts.scale, sc{i}.floorZ + 0.003);
+        body{i}.body.Matrix = quadwind.report.pose_matrix(p, Rb, opts.scale);
+        shadow{i}.body.Matrix = quadwind.report.pose_matrix(p, Rb, opts.scale, ...
+            sc{i}.floorZ + 0.003);
+        % A turn that is not a multiple of half a revolution, so the two-blade propellers
+        % visibly turn from frame to frame, each in its own direction.
+        for j = 1:numel(body{i}.rotors)
+            turn = V.spin(j) * 1.9 * f;
+            body{i}.rotors{j}.Matrix = quadwind.report.spin_matrix(body{i}.hubs(:, j), turn);
+            shadow{i}.rotors{j}.Matrix = quadwind.report.spin_matrix(shadow{i}.hubs(:, j), ...
+                turn);
+        end
         span = max(1, k - trailSteps):k;
         set(trail{i}, 'XData', L.p(1, span), 'YData', L.p(2, span), 'ZData', L.p(3, span));
         errText{i}.String = sprintf('position error %.2f m', norm(p - L.pRef(:, k)));
@@ -124,9 +137,9 @@ for f = 1:numel(frames)
         colours(atLimit, :) = repmat(S.limit, sum(atLimit), 1);
         bars{i}.YData = V.kf * L.omega(:, k)'.^2 / V.fMax;
         bars{i}.CData = colours;
-        alpha = 0.65 * g(k) / gMax;
-        set(sc{i}.streakLines, 'EdgeAlpha', max(alpha, 0), 'Visible', on_off(alpha > 0.03));
-        sc{i}.streaks.Matrix = makehgtform('translate', W.gustDir * mod(0.8 * t(k), 0.6));
+        share = g(k) / gMax;
+        sc{i}.arrow.Matrix = quadwind.report.arrow_matrix(sc{i}, 1.4 * share);
+        sc{i}.arrow.Visible = on_off(share > 0.03);
     end
     marker.XData = t(k);
     timeText.String = sprintf('t = %4.1f s', t(k));
@@ -134,6 +147,10 @@ for f = 1:numel(frames)
     drawnow;
     frame = getframe(fig);
     img = quadwind.report.resize_image(frame.cdata, opts.height, opts.width);
+    if isempty(map)
+        [~, main] = rgb2ind(img, 64, 'nodither');
+        map = quadwind.report.gif_palette(S, main);
+    end
     ind = rgb2ind(img, map, 'nodither');
     if f == 1
         imwrite(ind, map, file, 'gif', 'LoopCount', Inf, 'DelayTime', opts.delay);

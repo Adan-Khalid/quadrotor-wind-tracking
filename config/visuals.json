@@ -1,0 +1,44 @@
+{
+  "_about": "Third-party files that the README pictures (animation and social preview) start from. They are used only for drawing, never for any number. The run downloads them into a cache folder under tempdir and checks each against its size and hash; none of them is stored in this repository.",
+  "x500": {
+    "source": "PX4-gazebo-models, models/x500_base: the x500 simulator model (model.sdf with the pose of every part, the frame, motor and propeller meshes, the carbon texture). The same repository and commit as the vehicle parameters in vehicle.json.",
+    "licence": "BSD-3-Clause, Copyright (c) 2022, Rudis Laboratories",
+    "home": "https://github.com/PX4/PX4-gazebo-models",
+    "commit": "46f42e7b39d300af2cbe395f1a4a8424a78e5a23",
+    "base_url": "https://raw.githubusercontent.com/PX4/PX4-gazebo-models/46f42e7b39d300af2cbe395f1a4a8424a78e5a23/models/x500_base/",
+    "files": [
+      {"path": "model.sdf", "bytes": 17726, "git_blob_sha1": "b7d0b7b3e238152ed91426e9e8869af938a45d85"},
+      {"path": "meshes/NXP-HGD-CF.dae", "bytes": 22399616, "git_blob_sha1": "92f1ac693ae28f8e5bb5e3c6da4d3fe9880d918e"},
+      {"path": "meshes/5010Base.dae", "bytes": 369574, "git_blob_sha1": "2410622662cef9e2f4cf001b3617647d4c7eedda"},
+      {"path": "meshes/5010Bell.dae", "bytes": 393792, "git_blob_sha1": "24b41e5a3acb46c9e88467c4c7e56ca0057f1cb6"},
+      {"path": "meshes/1345_prop_ccw.stl", "bytes": 522784, "git_blob_sha1": "0bc8fd219df5082e91e4196fe405344474eddf75"},
+      {"path": "meshes/1345_prop_cw.stl", "bytes": 521884, "git_blob_sha1": "38bb36c251181e5e5335619b66e8a9420223d2ae"},
+      {"path": "materials/textures/CF.png", "bytes": 1567802, "git_blob_sha1": "1b52fe90d84ecb3a9fcdacdf7f0465b2d49e1bca"}
+    ]
+  },
+  "ground": {
+    "source": "Poly Haven, Aerial Grass Rock by Rob Tuytel: a photographed patch of grass and rock seen from above, 15 m wide (diffuse map, 2k JPG)",
+    "licence": "CC0",
+    "home": "https://polyhaven.com/a/aerial_grass_rock",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/aerial_grass_rock/aerial_grass_rock_diff_2k.jpg",
+    "bytes": 2624635,
+    "md5": "024018554c0002620127749d1f585f3d",
+    "width_m": 15
+  },
+  "sky": {
+    "source": "Poly Haven, Kloofendal 48d Partly Cloudy by Greg Zaal: a 360 degree photo of a hilltop under a partly cloudy sky (tonemapped JPG, 8192 x 4096)",
+    "licence": "CC0",
+    "home": "https://polyhaven.com/a/kloofendal_48d_partly_cloudy",
+    "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/extra/Tonemapped%20JPG/kloofendal_48d_partly_cloudy.jpg",
+    "bytes": 5275330,
+    "md5": "79255590d87c4d1b7abe4a8b17ffd057",
+    "crop_px": [945, 1250, 2200, 1100],
+    "_crop": "left column, top row, width and height in pixels of the part used behind the social preview: about 97 by 48 degrees around the horizon, sky above and the hill below"
+  },
+  "drawing": {
+    "gif_share": 0.08,
+    "shadow_share": 0.03,
+    "preview_share": 0.35,
+    "_shares": "share of each mesh part's triangles kept for the animation, its shadows and the social preview (quadwind.report.sdf_model)"
+  }
+}

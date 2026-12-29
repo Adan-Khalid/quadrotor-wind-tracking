@@ -204,3 +204,26 @@ The paired percentile bootstrap over seeds suits this setup. The same seed gives
 1. **Why keep both time at a limit and the clipped share?** One alone cannot tell an MPC that plans along a limit from a PID that asks for thrust a motor cannot give. The MPC can spend a long time at a limit with no clipping; a high clipped share means the vehicle got commands that differ from what the controller asked for.
 2. **Why the 99th percentile of compute time, not the mean or the maximum?** A real-time loop has to finish every step before the next one, so the slow tail matters more than the mean. The single maximum can be set by one pause of the operating system or of MATLAB, which says nothing about the controller.
 3. **Why drop a diverged seed from the pair instead of scoring it?** A stopped flight has no error for the rest of the path, so any number put in its place would be made up. Dropping only that seed keeps the remaining pairs on identical air, and the divergence count is reported, so a controller that leaves the path more often is not hidden.
+
+## 11. PX4's model files for the pictures (`+report/sdf_model.m`, `read_collada.m`, `sdf_pose.m`)
+
+**What it does.** Reads PX4's x500 simulator model, the SDFormat file that places every part and the COLLADA and STL meshes it names, into triangle meshes in the body frame, so the animation and the social preview show the vehicle the parameters come from. Nothing here feeds a number in the results.
+
+**Maths.**
+- SDF pose `x y z roll pitch yaw`: `T = [Rz(yaw) Ry(pitch) Rx(roll), t; 0 0 0 1]`, a fixed-axis turn about x, then y, then z. A mesh vertex `x` of a visual lands in the model frame at `T_link T_visual diag(s) x`, with `s` the visual's scale.
+- COLLADA: a node's transform is the product of its `matrix`, `translate`, `rotate` and `scale` elements in the order written, and nested nodes multiply from the outside in: `M = A T_1 T_2 ... T_n`. `A` converts the file's unit (the `meter` attribute) and its up axis (Y up to z up: `(x, y, z) -> (x, -z, y)`). A `matrix` element lists its 16 numbers row by row, so `reshape(v, 4, 4)'`.
+- Triangles: the `p` list holds one index per input for each corner. With stride `n = max offset + 1`, the position index of corner `c` is `p(n c + o_VERTEX)`.
+- On screen: the body is placed with `p + k R x` (`pose_matrix`, `k` the drawing scale); a propeller turns about its hub `h` with `[Rz(a), h - Rz(a) h; 0 0 0 1]` (`spin_matrix`).
+
+**Design choice.** Use the files PX4 publishes, pinned to the same commit as the vehicle parameters, and check each one's size and hash when the run downloads it (`fetch_resource.m`). The readers cover only what these files use (triangles, colours, one texture) and are tested on small files written by the tests (`tests/TestReport.m`). Parts are drawn with flat lighting, because the meshes share vertices across sharp edges and smooth shading would blur them, and `reducepatch` keeps about 8 % of the triangles for the 115 animation frames.
+
+**Alternatives I rejected.**
+- A frame built from cylinders and plates (the first version): only the rotor positions were real, and it looked made up.
+- Converting the meshes once outside MATLAB and committing the result: one more tool in the chain, and third-party files in the repository.
+- A toolbox importer: base MATLAB reads STL (`stlread`) but not COLLADA, and a short reader for the subset these files use was simpler than adding a toolbox.
+
+### Questions and short answers
+
+1. **Why the transpose after `reshape` for a COLLADA matrix?** MATLAB fills a matrix column by column, but COLLADA lists it row by row, so `reshape(v, 4, 4)` gives the transpose. The test puts a translation in the last column of a nested node's matrix; it lands in the right place only with the transpose.
+2. **In what order do roll, pitch and yaw act in an SDF pose, and how does the test check it?** Roll first, then pitch, then yaw, all about fixed axes: `R = Rz Ry Rx`. The test rolls by 90 degrees and yaws by 90 degrees: the y axis must end on z (roll takes y to z, yaw leaves z alone); in the other order it would end on -x.
+3. **Why check a hash for every downloaded file?** If a model or photo changed upstream, the pictures would change with no change in this repository. With the size and hash recorded, the run stops instead, and the record says exactly which file was used.
