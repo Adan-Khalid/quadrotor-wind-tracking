@@ -4,8 +4,9 @@ function file = fetch_resource(url, file, bytes, hashName, hashValue)
 %   file after checking that it has the given size in bytes and hash (hashName 'md5',
 %   'sha256' or 'git_blob_sha1', see quadwind.util.digest_file). A missing or different
 %   file is downloaded again from url (webread as raw bytes, so text files are not
-%   re-encoded). If the download does not match either, the run stops with an error, so a
-%   changed or broken source never reaches a picture.
+%   re-encoded, and with Accept-Encoding: identity, because webread does not unpack a
+%   gzip-compressed binary reply). If the download does not match either, the run stops
+%   with an error, so a changed or broken source never reaches a picture.
 folder = fileparts(file);
 if ~isempty(folder) && ~isfolder(folder)
     mkdir(folder);
@@ -14,7 +15,9 @@ if file_matches(file, bytes, hashName, hashValue)
     return
 end
 fprintf('downloading %s\n', url);
-data = webread(url, weboptions('Timeout', 180, 'ContentType', 'binary'));
+options = weboptions('Timeout', 180, 'ContentType', 'binary', ...
+    'HeaderFields', {'Accept-Encoding', 'identity'});
+data = webread(url, options);
 fid = fopen(file, 'w');
 if fid < 0
     error('quadwind:report:resource', 'cannot write %s', file);
