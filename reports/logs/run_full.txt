@@ -1888,9 +1888,9 @@ PASS  calm air: MPC and LQR RMSE differ by 8.2e-17 m (no bound active, so they m
 NOTE  quadprog returned no solution on 0 control steps in all
 RUN CHECK: PASS (8 checks)
 
-=== run_all('full') started 2026-12-29 20:44:47, MATLAB 2026b, 1 computation thread ===
+=== run_all('full') started 2026-12-29 22:29:44, MATLAB 2026b, 1 computation thread ===
 restored 12 files from the checkpoint folder
-code and config hash 8db468b6f88fc4a6
+code and config hash bf91a32d146423fb
 --- design: started
           <strong>block</strong>                               <strong>quantity</strong>                          <strong>value</strong>         <strong>unit</strong>    
     <strong>__________________</strong>    <strong>_________________________________________________</strong>    <strong>________</strong>    <strong>___________</strong>
@@ -1982,7 +1982,7 @@ code and config hash 8db468b6f88fc4a6
     {'simulation'    }    {'flights in the gust sweep'                    }         450    {0×0 char }
 
 headline payload 0.5 kg
---- design: done in 1.9 s
+--- design: done in 1.6 s
 --- tests: started
 Running TestControllers
 .....
@@ -2015,45 +2015,45 @@ Done TestWind
 __________
 
 tests: 31 passed, 0 failed, 0 incomplete
---- tests: done in 6.1 s
+--- tests: done in 5.7 s
 --- calm: started
 calm  pid  rmse 0.0171 m  max 0.0230 m  sat 0.000  compute 11.0 us
 calm  lqr  rmse 0.0085 m  max 0.0115 m  sat 0.000  compute 7.0 us
 calm  mpc  rmse 0.0085 m  max 0.0115 m  sat 0.000  compute 11.0 us
-saved paths.png (70 KB)
---- calm: done in 16.2 s
+saved paths.png (68 KB)
+--- calm: done in 11.7 s
 --- gust: started
-saved example_flight.png (92 KB)
---- gust: done in 12.2 s
+saved example_flight.png (87 KB)
+--- gust: done in 13.0 s
 --- stress: started
 stress share 0.85 -> period 7.081 s (achieved 0.8500, peak tilt 27.4 deg)
 stress share 0.90 -> period 6.385 s (achieved 0.9000, peak tilt 32.5 deg)
 stress share 0.95 -> period 5.893 s (achieved 0.9500, peak tilt 36.7 deg)
 stress share 1.00 -> period 5.515 s (achieved 1.0000, peak tilt 40.4 deg)
-saved example_flight.png (127 KB)
---- stress: done in 15.1 s
+saved example_flight.png (123 KB)
+--- stress: done in 16.0 s
 --- payload: started
---- payload: done in 1.6 s
+--- payload: done in 2.4 s
 --- desat: started
---- desat: done in 1.4 s
+--- desat: done in 1.9 s
 --- model_error: started
---- model_error: done in 1.9 s
+--- model_error: done in 2.5 s
 --- tuning: started
---- tuning: done in 1.9 s
+--- tuning: done in 2.7 s
 --- compute: started
-compute normal pid  median 13.0 us  p99 29.0 us  max 61.0 us  qp 0.000
-compute normal lqr  median 11.0 us  p99 25.0 us  max 45.0 us  qp 0.000
-compute normal mpc  median 15.0 us  p99 37.0 us  max 72.0 us  qp 0.000
-compute stress pid  median 13.0 us  p99 27.0 us  max 48.0 us  qp 0.000
-compute stress lqr  median 10.0 us  p99 22.0 us  max 72.0 us  qp 0.000
-compute stress mpc  median 16.0 us  p99 2384.0 us  max 3194.0 us  qp 0.273
---- compute: done in 8.5 s
+compute normal pid  median 12.0 us  p99 22.0 us  max 63.0 us  qp 0.000
+compute normal lqr  median 10.0 us  p99 16.0 us  max 49.0 us  qp 0.000
+compute normal mpc  median 14.0 us  p99 27.0 us  max 67.0 us  qp 0.000
+compute stress pid  median 12.0 us  p99 22.0 us  max 51.0 us  qp 0.000
+compute stress lqr  median 10.0 us  p99 20.0 us  max 67.0 us  qp 0.000
+compute stress mpc  median 15.0 us  p99 2104.0 us  max 4677.0 us  qp 0.273
+--- compute: done in 7.9 s
 --- figures: started
 saved thrust_margin.png (42 KB)
-saved closed_loop_poles.png (54 KB)
+saved closed_loop_poles.png (55 KB)
 saved gust_and_turbulence.png (156 KB)
 saved metrics_vs_gust.png (92 KB)
-saved paired_differences.png (82 KB)
+saved paired_differences.png (81 KB)
 saved metrics_vs_share.png (99 KB)
 saved paired_differences.png (81 KB)
 saved metrics_vs_payload.png (95 KB)
@@ -2065,9 +2065,9 @@ saved gust_effect.png (85 KB)
 saved tuned_vs_rule.png (87 KB)
 saved timing.png (52 KB)
 saved hero.png (142 KB)
-saved /tmp/qwt8/assets/flight.gif (115 frames, 4.4 MB)
-saved /tmp/qwt8/assets/social-preview.png (1280 x 640)
---- figures: done in 267.1 s
+saved /tmp/qwt9/assets/flight.gif (115 frames, 4.4 MB)
+saved /tmp/qwt9/assets/social-preview.png (1280 x 640)
+--- figures: done in 194.7 s
 --- pack: started
 PASS  every step finished
 PASS  32 expected tables and figures exist

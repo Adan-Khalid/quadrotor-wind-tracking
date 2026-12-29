@@ -1,7 +1,7 @@
 scenario,controller,steps,median_us,p99_us,max_us,qp_share,median_us_with_qp,median_us_without_qp,mpc_decision_variables,mpc_matrices_kB
-normal,pid,2300,13,29,61,0,NaN,13,0,0
-normal,lqr,2300,11,25,45,0,NaN,11,0,0
-normal,mpc,2300,15,37,72,0,NaN,15,80,68.75
-stress,pid,2300,13,27,48,0,NaN,13,0,0
-stress,lqr,2300,10,22,72,0,NaN,10,0,0
-stress,mpc,2300,16,2384.03,3194,0.27304347826087,1358.5,15,80,68.75
+normal,pid,2300,12,22,63,0,NaN,12,0,0
+normal,lqr,2300,10,16,49,0,NaN,10,0,0
+normal,mpc,2300,14,27.0099999999998,67,0,NaN,14,80,68.75
+stress,pid,2300,12,22,51,0,NaN,12,0,0
+stress,lqr,2300,10,20,67,0,NaN,10,0,0
+stress,mpc,2300,15,2104.01,4677,0.27304347826087,1198,14,80,68.75
