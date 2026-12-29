@@ -124,14 +124,14 @@ bg.HandleVisibility = 'off';
 end
 
 function headline(ax, S, worst, nSeeds, amp)
-%HEADLINE  The one headline result: the MPC's worst deviation in the gust, the others below.
+%HEADLINE  The one result shown: the MPC's worst deviation in the gust, the others below.
 number = text(ax, 0, 0.29, sprintf('%.2f m', worst(3)), 'FontSize', 44, ...
     'FontWeight', 'bold', 'Color', S.ctrl(3).color);
 e = number.Extent;
 text(ax, e(1) + e(3) + 0.03, 0.29, {'MPC worst deviation', sprintf('in the %g m/s gust', amp)}, ...
     'FontSize', 15, 'Color', S.text);
-text(ax, 0, 0.14, sprintf('LQR %.2f m, PID %.2f m (mean of %d seeds)', worst(2), worst(1), ...
-    nSeeds), 'FontSize', 14, 'Color', S.tick);
+text(ax, 0, 0.13, {sprintf('LQR %.2f m, PID %.2f m (same design rules,', worst(2), ...
+    worst(1)), sprintf('mean of %d turbulence seeds)', nSeeds)}, 'FontSize', 14, 'Color', S.tick);
 end
 
 function k = steepest_bank(L, t, G)

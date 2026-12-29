@@ -19,13 +19,13 @@ sweep(outDir, 'gust_sweep', 'amplitude_m_per_s', 'Gust strength (m/s)', ...
     'metrics_vs_gust.png', 'Normal path through gusts of growing strength', B);
 sweep(outDir, 'stress', 'target_share', ...
     {'Peak motor thrust the path itself needs', '(share of the limit)'}, ...
-    'metrics_vs_share.png', 'Faster laps through the headline gust', B, ...
+    'metrics_vs_share.png', 'Faster laps through the gust', B, ...
     @(T) T.gust_m_per_s == amp);
 sweep(outDir, 'payload', 'payload_kg', 'Payload (kg)', 'metrics_vs_payload.png', ...
-    'Normal path, headline gust, growing payload', B);
+    'Normal path through the gust, growing payload', B);
 sweep(outDir, 'model_error', 'mass_factor', ...
     {'Mass the controllers were designed for', '(times the true mass)'}, 'mass_error.png', ...
-    'Wrong mass in the design, headline stress case', B);
+    'Wrong mass in the design, fast laps through the gust', B);
 desat_figure(outDir, C, B);
 gust_effect_figure(outDir, C, B);
 tuning_figure(outDir, C, B);
@@ -52,7 +52,7 @@ b(1).FaceColor = S.muted;
 b(2).FaceColor = S.ctrl(3).color;
 b(1).DisplayName = 'Hover';
 b(2).DisplayName = 'Peak along the normal figure of eight, still air';
-yline(ax, 0.9, '--', 'Rule for the headline payload: peak below 0.9', 'Color', S.text, ...
+yline(ax, 0.9, '--', 'Payload rule: peak below 0.9', 'Color', S.text, ...
     'LabelHorizontalAlignment', 'left', 'HandleVisibility', 'off');
 yline(ax, 1, '-', 'Motor limit', 'Color', S.limit, 'LineWidth', 1.2, ...
     'LabelHorizontalAlignment', 'left', 'HandleVisibility', 'off');
@@ -61,7 +61,7 @@ xticks(ax, payloads);
 names = arrayfun(@(p) sprintf('%g', p), payloads, 'UniformOutput', false);
 k = find(abs(payloads - payload) < 1e-9, 1);
 if ~isempty(k)
-    names{k} = sprintf('%g (headline)', payloads(k));
+    names{k} = sprintf('%g (chosen)', payloads(k));
 end
 xticklabels(ax, names);
 xlabel(ax, 'Payload (kg)');
@@ -176,7 +176,7 @@ if ~isempty(R)
     items(end + 1) = make_item('MPC', 'mpc', 1, M);
 end
 quadwind.report.bar_panels(items, fullfile(outDir, 'desat', 'ablation.png'), ...
-    'Clipping against prioritised desaturation, headline stress case', B);
+    'Clipping against prioritised desaturation, fast laps through the gust', B);
 end
 
 function gust_effect_figure(outDir, C, B)
@@ -197,7 +197,7 @@ for i = 1:3
         R(strcmp(R.controller, k) & R.gust_m_per_s == amp, :)); %#ok<AGROW>
 end
 quadwind.report.bar_panels(items, fullfile(outDir, 'stress', 'gust_effect.png'), ...
-    'Headline stress case with and without the gust, same turbulence seeds', B);
+    'Fast laps with and without the gust, same turbulence seeds', B);
 end
 
 function poles_figure(outDir)
@@ -241,7 +241,7 @@ if isempty(T) || isempty(R)
     return
 end
 common = intersect(unique(R.seed), unique(T.seed));
-titleText = 'Rule-based against tuned designs, headline stress case, same seeds';
+titleText = 'Rule-based against tuned designs, fast laps through the gust, same seeds';
 if isempty(common)
     titleText = 'Rule-based against tuned designs (different seeds: quick run only)';
 else
@@ -270,7 +270,7 @@ end
 T = readtable(file, 'TextType', 'char');
 S = quadwind.report.style();
 cases = {'normal', 'Normal path (no motor limit reached)'; ...
-    'stress', 'Headline stress case (limits reached)'};
+    'stress', 'Fast laps (limits reached)'};
 [fig, tl] = quadwind.report.new_figure(S, 1000, 430, 1, 2);
 cleanup = onCleanup(@() close(fig));
 for c = 1:size(cases, 1)
