@@ -1,16 +1,16 @@
 # 6. Results
 
-All numbers below come from the full run (`run_all('full')`) on the 30 scoring seeds (201 to 230), with the files named in each section. Intervals are 95 % paired bootstrap intervals over seeds. Means are over the flights that stayed on the path; the tables give the number that did not. The run's own check is in `reports/run_check.txt`.
+All numbers below come from the full run (`run_all('full')`), with the files named in each section. Results over several seeds use the 30 scoring seeds (201 to 230); still air and the compute timing are one flight each, and the tuning search used seeds 1 to 10. Intervals are 95 % paired bootstrap intervals over seeds. A flight that leaves the path would be counted (`diverged` in each `summary.csv`) and left out of the means; none did. The run's own check is in `reports/run_check.txt`.
 
 ## 6.1 Design and wind
 
 ![Thrust margin per payload](../reports/design/thrust_margin.png)
 
-*Hover share and the still-air peak along the normal path for each payload; the headline payload is the heaviest below the 0.9 rule.* Table: `reports/design/design_table.csv`.
+*Hover share and the still-air peak along the normal path for each payload; the chosen payload is the heaviest below the 0.9 rule.* Table: `reports/design/design_table.csv`.
 
 ![Wind over one flight](../reports/wind/gust_and_turbulence.png)
 
-*The headline gust on the mean wind, with three turbulence seeds.*
+*The 9 m/s gust on the mean wind, with three turbulence seeds.*
 
 ![Closed-loop poles](../reports/design/closed_loop_poles.png)
 
@@ -47,25 +47,25 @@ Up to 0.95 no motor saturates (largest command 0.997 of the limit at 0.95), so t
 
 ![With and without the gust](../reports/stress/gust_effect.png)
 
-*The headline stress case flown with and without the gust on the same seeds.* `reports/stress/gust_effect.csv` (the error the gust adds, per controller) and `gust_added_pairs.csv` (that added error compared between controllers): without the gust the worst deviations are 0.095 m (PID), 0.063 m (LQR) and 0.048 m (MPC), so the fast path alone already saturates the motors (15 to 22 % of the time). The gust adds 0.234 m (95 % interval 0.219 to 0.250 m), 0.169 m (0.157 to 0.181 m) and 0.087 m (0.081 to 0.092 m). The MPC's added error is 0.083 m smaller than the LQR's (0.071 to 0.094 m), and the LQR's 0.065 m smaller than the PID's (0.056 to 0.074 m).
+*The fast-lap case (share 1.00) flown with and without the gust on the same seeds.* `reports/stress/gust_effect.csv` (the error the gust adds, per controller) and `gust_added_pairs.csv` (that added error compared between controllers): without the gust the worst deviations are 0.095 m (PID), 0.063 m (LQR) and 0.048 m (MPC), so the fast path alone already saturates the motors (15 to 22 % of the time). The gust adds 0.234 m (95 % interval 0.219 to 0.250 m), 0.169 m (0.157 to 0.181 m) and 0.087 m (0.081 to 0.092 m). The MPC's added error is 0.083 m smaller than the LQR's (0.071 to 0.094 m), and the LQR's 0.065 m smaller than the PID's (0.056 to 0.074 m).
 
 ## 6.5 Payload
 
 ![Scores against payload](../reports/payload/metrics_vs_payload.png)
 
-`reports/payload/summary.csv`, `pairs.csv`: on the normal path with the 9 m/s gust, no motor reaches its limit even with 1.0 kg (largest command 0.97 of the limit), so the MPC again equals the LQR. Worst deviation for 0, 0.5 and 1.0 kg: 0.151, 0.144 and 0.139 m (LQR and MPC), 0.215, 0.209 and 0.205 m (PID). It falls slightly with payload, consistent with the same drag force acting on more mass.
+`reports/payload/summary.csv`, `pairs.csv`: on the normal path with the 9 m/s gust, no motor reaches its limit even with 1.0 kg (largest command 0.97 of the limit), so the MPC again equals the LQR. Worst deviation for 0, 0.5 and 1.0 kg: 0.151, 0.144 and 0.139 m (LQR and MPC), 0.215, 0.209 and 0.205 m (PID). It falls slightly with payload. Each payload has its own design, and the rotor drag coefficient also grows with payload (0.248 to 0.302 N s/m, `reports/design/design_table.csv`), so this run does not isolate the cause.
 
 ## 6.6 Desaturation ablation
 
 ![Clipping against prioritised desaturation](../reports/desat/ablation.png)
 
-`reports/desat/summary.csv`, `pairs.csv`: on the headline case, prioritised desaturation lowers the PID's worst deviation from 0.329 m to 0.237 m (paired difference -0.092 m, 95 % interval -0.108 to -0.077 m) and the LQR's from 0.233 m to 0.133 m (-0.100 m, -0.113 to -0.087 m), with the same compute. The LQR with desaturation (0.133 m) is level with the MPC (0.135 m, `reports/stress/summary.csv`) on the same seeds; that pair was not tested directly.
+`reports/desat/summary.csv`, `pairs.csv`: on the fast-lap case, prioritised desaturation lowers the PID's worst deviation from 0.329 m to 0.237 m (paired difference -0.092 m, 95 % interval -0.108 to -0.077 m) and the LQR's from 0.233 m to 0.133 m (-0.100 m, -0.113 to -0.087 m), with the same compute. The LQR with desaturation (0.133 m) is close to the MPC (0.135 m, `reports/stress/summary.csv`) on the same seeds, but that pair was not compared seed by seed, so this does not rank them.
 
 ## 6.7 Wrong mass in the design
 
 ![Scores against the design mass](../reports/model_error/mass_error.png)
 
-`reports/model_error/summary.csv`, `pairs.csv`: on the headline case with each controller designed for a wrong mass, worst deviation:
+`reports/model_error/summary.csv`, `pairs.csv`: on the fast-lap case with each controller's rule-based design computed for a wrong mass, worst deviation:
 
 | Design mass | PID | LQR | MPC | MPC minus LQR (95 % interval) |
 | --- | --- | --- | --- | --- |
@@ -73,13 +73,13 @@ Up to 0.95 no motor saturates (largest command 0.997 of the limit at 0.95), so t
 | 1.0 x true | 0.329 m | 0.233 m | 0.135 m | -0.098 m (-0.111 to -0.085) |
 | 1.2 x true | 0.368 m | 0.192 m | 0.161 m | -0.030 m (-0.040 to -0.021) |
 
-Underestimating the mass hurts the PID and LQR most. Designed for 1.2 times the mass, the MPC calls `quadprog` on 61 % of the steps (median compute 1.1 ms).
+Underestimating the mass hurts the PID and LQR most. Overestimating it is different: the LQR's worst deviation falls (0.233 to 0.192 m) and the MPC's rises (0.135 to 0.161 m), though the MPC stays lower. Mass errors were not tested on the tuned or desaturated designs. Designed for 1.2 times the mass, the MPC calls `quadprog` on 61 % of the steps (median compute 1.1 ms).
 
 ## 6.8 Equal-budget tuning
 
 ![Rule-based against tuned designs](../reports/tuning/tuned_vs_rule.png)
 
-`reports/tuning/evals.csv`, `best.csv`, `summary.csv`, `pairs.csv`: the best of 16 candidates lowered the tuning cost (mean of RMSE plus worst gust deviation on seeds 1 to 10) to 0.38 (PID), 0.39 (LQR) and 0.59 (MPC) of the rule-based design's. Scored on seeds 201 to 230, the tuned worst deviations are 0.128 m (PID), 0.082 m (LQR) and 0.082 m (MPC). The tuned MPC and LQR differ by 0.0003 m (95 % interval -0.0011 to +0.0016 m) in worst deviation and by -0.0014 m (-0.0016 to -0.0013 m) in RMSE; both beat the tuned PID by 0.046 m. Tuning changed the result more than the choice between LQR and MPC did.
+`reports/tuning/evals.csv`, `best.csv`, `summary.csv`, `pairs.csv`: the best of 16 candidates lowered the tuning cost (mean of RMSE plus worst gust deviation on seeds 1 to 10) to 0.38 (PID), 0.39 (LQR) and 0.59 (MPC) of the rule-based design's. Scored on seeds 201 to 230, the tuned worst deviations are 0.128 m (PID), 0.082 m (LQR) and 0.082 m (MPC). The tuned MPC and LQR differ by 0.0003 m (95 % interval -0.0011 to +0.0016 m) in worst deviation and by -0.0014 m (-0.0016 to -0.0013 m) in RMSE; both beat the tuned PID by 0.046 m. The tuned PID (0.128 m) and LQR also do better than the rule-based MPC (0.135 m). Tuning changed the result more than the choice between LQR and MPC did.
 
 ## 6.9 Compute
 
@@ -90,6 +90,6 @@ Underestimating the mass hurts the PID and LQR most. Designed for 1.2 times the 
 ## 6.10 What this does not show
 
 - In still air, on the normal path at every gust strength and with every payload, the MPC gives exactly the LQR's flight and only costs more compute.
-- On the headline case, a prioritised desaturation step gives the LQR about the MPC's worst deviation, and equal tuning makes the two equal. The MPC's clear advantage is with a wrong mass.
+- On the fast-lap case, a prioritised desaturation step brings the LQR's worst deviation close to the MPC's (not compared seed by seed), and equal tuning makes the two equal. The MPC's clear advantage is over the rule-based designs when the mass is underestimated by 20 %; with the mass overestimated by 20 % its own error grows.
 - The MPC's worst-case compute (2.7 ms at the 99th percentile here, in MATLAB) is far from the 10 ms control period, but this says nothing about a flight controller's processor.
 - Everything rests on one simulated vehicle, one path, one gust shape, true full-state feedback and a hover model. The limitations section of the README lists these and more.

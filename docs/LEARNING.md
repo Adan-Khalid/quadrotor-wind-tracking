@@ -153,7 +153,7 @@ The paired percentile bootstrap over seeds suits this setup. The same seed gives
 
 1. **Why paired?** The same seed gives the same air to both controllers, so most of the seed-to-seed spread cancels in the difference.
 2. **Why bootstrap?** It does not assume the differences are normally distributed, and worst-case deviations often are not.
-3. **Why separate tuning and scoring seeds?** Seeds 1 to 10 are for tuning and quick checks, seeds 201 to 230 for scoring (`config/wind.json`: `test_first` 201, `test_count` 30), so no design choice has seen the numbers it is judged on. An earlier scoring block, 101 to 130, was dropped before the full run, because one smoke-run flight on seed 101 had been looked at while choosing the stress-case share. Every quick run since then uses tuning seeds only, so seeds 201 to 230 are flown for the first time in the full run. The README pictures use seed 201, the first scoring seed.
+3. **Why separate tuning and scoring seeds?** Seeds 1 to 10 are for tuning and quick checks, seeds 201 to 230 for scoring (`config/wind.json`: `test_first` 201, `test_count` 30), so no design choice has seen the numbers it is judged on. An earlier scoring block, 101 to 130, was dropped before the full run, because the first two smoke runs had flown seeds 101 and 102, and the seed 101 fast-lap flight had been looked at while choosing the stress-case share. Every quick run since then uses tuning seeds only, so seeds 201 to 230 are flown for the first time in the full run. The README pictures use seed 201, the first scoring seed.
 
 ## 9. Trajectory and feedforward (`+traj/figure8.m`, `reference.m`, `+vehicle/tilt_rot.m`)
 

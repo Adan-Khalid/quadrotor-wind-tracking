@@ -36,7 +36,7 @@ The tolerance of each check is in its test and, where it is not rounding error, 
 
 ## Smoke runs
 
-Before the full run, `run_all('quick')` runs every step on tuning seeds only (seeds 1 and 2), so the scoring seeds stay unseen. These runs check that every step works and found two things that changed the plan: on the normal path no motor reached its limit, which led to the stress case ([DECISIONS](DECISIONS.md) D15), and at 0.95 of the limit the motors still did not saturate, which set the headline at 1.00. One of those runs flew seed 101 from the first scoring block, so the scoring seeds were moved to 201 to 230 before the final run (D12). Smoke-run numbers are not results and are not reported.
+Before the full run, `run_all('quick')` runs every step on tuning seeds only (seeds 1 and 2), so the scoring seeds stay unseen. The smoke runs check that every step works and found two things that changed the plan: on the normal path no motor reached its limit, which led to the stress case ([DECISIONS](DECISIONS.md) D15), and at 0.95 of the limit the motors still did not saturate, which set the headline at 1.00. The first two smoke runs came before this rule and flew seeds 101 and 102 from the first scoring block, so the scoring seeds were moved to 201 to 230 before the full run (D12). Smoke-run numbers are not results and are not reported.
 
 ## Run check
 

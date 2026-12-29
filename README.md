@@ -1,6 +1,6 @@
 # Quadrotor Trajectory Tracking in Wind
 
-**Cascaded PID, LQR and an MPC that respects motor thrust limits fly the same figure of eight through the same gust on a simulated PX4 x500 quadrotor, compared over 30 turbulence seeds with paired confidence intervals. Simulation only.**
+**Cascaded PID, LQR and an MPC that respects motor thrust limits fly the same figure of eight through the same gust on a quadrotor model with PX4 x500 parameters, compared over 30 turbulence seeds with paired confidence intervals. Simulation only.**
 
 ![MATLAB](https://img.shields.io/badge/MATLAB-R2026b-orange)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -14,28 +14,29 @@
 
 ## In plain words
 
-A delivery or inspection drone has to stay on its path when the wind gusts, and its motors can only push so hard. I wrote the drone's equations of motion by hand, added a standard gust and turbulence model, and built three controllers: a chain of PID loops (the structure most flight software uses), an LQR that weighs all errors at once, and a model predictive controller (MPC) that plans 0.2 s ahead and never asks a motor for more than it can give. All three fly the same figure of eight through the same gust and the same turbulence. I measured how far each one is pushed off the path, how often a motor sits at its limit, and how long each takes to compute a command, over 30 random turbulence seeds.
+A delivery or inspection drone has to stay on its path when the wind gusts, and its motors can only push so hard. I wrote the drone's equations of motion by hand, added a standard gust and turbulence model, and built three controllers: a chain of PID loops (the cascaded structure PX4 and ArduPilot use), an LQR that weighs all errors at once, and a model predictive controller (MPC) that plans 0.2 s ahead and never asks a motor for more than it can give. All three fly the same figure of eight through the same gust and the same turbulence. I measured how far each one is pushed off the path, how often a motor sits at its limit, and how long each takes to compute a command, over 30 random turbulence seeds.
 
 ## Results at a glance
 
-Headline case: the figure of eight flown fast enough that the path alone needs the full thrust of the busiest motor, through a 9 m/s gust. Means over turbulence seeds 201 to 230, which were flown for the first time in the final run and played no part in any design or tuning choice.
+The fast-lap case: the figure of eight flown fast enough that the path alone needs the full thrust of the busiest motor, through a 9 m/s gust. Each controller uses its rule-based design (gains from one set of specifications, not tuned on flights) unless a row says otherwise. Means over turbulence seeds 201 to 230. The seeds change only the light turbulence; the path, the gust and the vehicle are the same in every flight. These seeds were first flown in the full run and played no part in any design or tuning choice, but the lap speed itself was chosen after looking at one smoke-run flight on seed 101 (see [What changed along the way](#what-changed-along-the-way)).
 
-| Question | Cascaded PID | LQR | MPC | Source |
+| Question (rule-based designs unless noted) | Cascaded PID | LQR | MPC | Source |
 | --- | --- | --- | --- | --- |
 | Worst deviation in the gust | 0.329 m | 0.233 m | 0.135 m | `reports/stress/summary.csv` |
 | Of that, added by the gust (same seeds flown without it) | 0.234 m | 0.169 m | 0.087 m | `reports/stress/gust_effect.csv` |
 | Path error, RMSE | 0.122 m | 0.073 m | 0.059 m | `reports/stress/summary.csv` |
-| Share of time with a motor command at a limit, and cut at the limit | 21.6 % / 20.7 % | 25.8 % / 25.0 % | 24.2 % / 0 % | same |
+| Share of time with a motor command at a limit, and cut at the limit | 21.6 % / 20.7 % | 25.8 % / 25.0 % | 24.2 % / 0 % (it plans within the limits) | same |
+| Worst deviation in the gust after the same tuning budget for each | 0.128 m | 0.082 m | 0.082 m | `reports/tuning/summary.csv` |
 | Compute per control step (median, one thread) | 13 µs | 11 µs | 17 µs (99th percentile 2.7 ms) | `reports/compute/compute.csv` |
 | Normal path in still air, RMSE (where the MPC has nothing to add) | 0.017 m | 0.0085 m | 0.0085 m | `reports/calm/summary.csv` |
 
-On the same 30 seeds, the MPC's worst deviation is 0.098 m below the LQR's (95 % interval 0.085 to 0.111 m) and 0.194 m below the PID's (0.176 to 0.214 m), from `reports/stress/pairs.csv`. Compute times are MATLAB on a shared cloud machine; they compare the controllers with each other, not with flight hardware.
+With the rule-based designs on the same 30 seeds, the MPC's worst deviation is 0.098 m below the LQR's (95 % interval 0.085 to 0.111 m) and 0.194 m below the PID's (0.176 to 0.214 m), from `reports/stress/pairs.csv`. Compute times are MATLAB on a shared cloud machine; they compare the controllers with each other, not with flight hardware.
 
 **What the numbers say**
 
 - **The MPC only helps when a motor saturates.** On the normal path no motor reaches its limit even in a 12 m/s gust (largest command 0.82 of the limit), so the MPC and LQR fly the same paths (paired differences below 1e-15 m) and the MPC only adds compute. The same holds on the fast laps up to 0.95 of the limit.
-- **Two cheaper fixes close most of the gap.** On the headline case, prioritised desaturation brings the LQR's worst deviation from 0.233 m to 0.133 m, the same as the MPC's 0.135 m (`reports/desat/summary.csv`; these two were not paired directly). With the same tuning budget, the tuned LQR and MPC differ by 0.0003 m (95 % interval -0.0011 to +0.0016 m, `reports/tuning/pairs.csv`).
-- **The MPC holds up best when the model is wrong.** Designed for 0.8 times the true mass, its worst deviation is 0.138 m against 0.310 m for the LQR and 0.581 m for the PID; the MPC minus LQR difference is -0.172 m (-0.185 to -0.160 m, `reports/model_error/pairs.csv`).
+- **Two cheaper fixes close the gap.** On the fast-lap case, prioritised desaturation brings the LQR's worst deviation from 0.233 m to 0.133 m, against the MPC's 0.135 m (`reports/desat/summary.csv`; these two were not compared seed by seed). With the same tuning budget (16 candidates each, tuned on seeds 1 to 10), the tuned LQR and MPC differ by 0.0003 m (95 % interval -0.0011 to +0.0016 m, `reports/tuning/pairs.csv`), and the tuned PID (0.128 m) and LQR (0.082 m) both do better than the rule-based MPC.
+- **The MPC holds up best when the mass is underestimated.** With the rule-based designs computed for 0.8 times the true mass, its worst deviation is 0.138 m against 0.310 m for the LQR and 0.581 m for the PID; the MPC minus LQR difference is -0.172 m (-0.185 to -0.160 m, `reports/model_error/pairs.csv`). Overestimating the mass is different: designed for 1.2 times the mass, the MPC's error rises from 0.135 m to 0.161 m while the LQR's falls from 0.233 m to 0.192 m. Mass errors were not tested on the tuned or desaturated designs.
 
 ## The problem
 
@@ -73,7 +74,7 @@ The equations are in [docs/01_theory.md](docs/01_theory.md), the design numbers 
 - Same reference, feedforward, 100 Hz control rate, full state, motor allocation and clipping for all three.
 - All three have integral action on the position error, frozen by the same rule while any motor command is at a limit, so none loses to a steady offset in the mean wind.
 - Same turbulence seeds for every controller. Differences are taken seed by seed and given with a 95 % bootstrap interval. A flight that leaves the path is counted and left out of the means and pairs.
-- The headline uses rule-based designs from one set of specifications. An equal-budget tuning pass (16 candidates per controller, tuning seeds only) is reported beside it.
+- The main results use rule-based designs from one set of specifications. An equal-budget tuning pass (16 candidates per controller, tuning seeds only) is reported beside them.
 - The closed-loop poles of the PID and LQR designs on the hover model are in `reports/design/closed_loop_poles.csv`, so their bandwidths can be compared.
 - What still differs between them:
   - the MPC sees the feedforward of the next 0.2 s in its bounds;
@@ -85,7 +86,7 @@ The equations are in [docs/01_theory.md](docs/01_theory.md), the design numbers 
 <p align="center">
   <img src="assets/hero.png" alt="Left: top view of the reference figure of eight and the three flown paths, with the part flown during the gust shaded and an arrow for the gust direction. Right: thrust of the most loaded motor against time for the three controllers, with the motor limit and the gust window." width="760">
 </p>
-<p align="center"><em>One flight of the headline case on the first scoring seed (201), fixed in the configuration before the final run. During the gust (shaded) the PID and LQR ask a motor for more than it can give and the excess is cut; the MPC plans its commands to stay within the limit.</em></p>
+<p align="center"><em>One flight of the fast-lap case on the first scoring seed (201), fixed in the configuration before the full run. The PID and LQR ask a motor for more than it can give at almost every turn of the path, and far more during the gust (shaded); the excess is cut. The MPC plans its commands to stay within the limit.</em></p>
 
 <p align="center">
   <img src="reports/stress/metrics_vs_share.png" alt="Three panels: path error, worst deviation in the gust and share of time at a motor limit against how much of the motor limit the path itself needs, one line per controller with 95 % intervals" width="760">
@@ -93,40 +94,39 @@ The equations are in [docs/01_theory.md](docs/01_theory.md), the design numbers 
 <p align="center"><em>Faster laps leave less spare thrust. Up to 0.95 of the limit no motor saturates and the MPC and LQR lines lie on top of each other; at 1.00 the motors sit at a limit 22 to 26 % of the time and the lines separate.</em></p>
 
 <p align="center">
-  <img src="reports/stress/gust_effect.png" alt="Bars for each controller with and without the gust on the headline fast laps: worst deviation, path error and share of time at a motor limit, with 95 % intervals" width="760">
+  <img src="reports/stress/gust_effect.png" alt="Bars for each controller with and without the gust on the fast laps: worst deviation, path error and share of time at a motor limit, with 95 % intervals" width="760">
 </p>
-<p align="center"><em>The headline fast laps with and without the gust on the same seeds. The light bars are the error the fast path causes by itself. The gust adds 0.087 m to the MPC's worst deviation, 0.169 m to the LQR's and 0.234 m to the PID's.</em></p>
+<p align="center"><em>The fast-lap case with and without the gust on the same seeds. The light bars are the error the fast path causes by itself. The gust adds 0.087 m to the MPC's worst deviation, 0.169 m to the LQR's and 0.234 m to the PID's.</em></p>
 
 <p align="center">
   <img src="reports/gust_sweep/paired_differences.png" alt="MPC minus LQR and MPC minus PID worst deviation and path error against gust strength on the normal path, with 95 % intervals and a zero line" width="680">
 </p>
 <p align="center"><em>On the normal path, paired differences against gust strength. Below zero means the MPC did better on the same seeds.</em></p>
 
-| Experiment | Seeds | PID | LQR | MPC | Config |
-| --- | --- | --- | --- | --- | --- |
 | Experiment | Seeds | PID | LQR | MPC | Source |
 | --- | --- | --- | --- | --- | --- |
 | Still air, normal path, RMSE (m) | one flight | 0.017 | 0.0085 | 0.0085 | `reports/calm/summary.csv` |
 | 9 m/s gust, normal path, worst deviation (m) | 30 scoring seeds | 0.209 | 0.144 | 0.144 | `reports/gust_sweep/summary.csv` |
-| Headline stress case, worst deviation (m) | 30 scoring seeds | 0.329 | 0.233 | 0.135 | `reports/stress/summary.csv` |
-| Headline stress case without the gust, worst deviation (m) | same 30 seeds | 0.095 | 0.063 | 0.048 | same |
+| Fast-lap case, worst deviation (m) | 30 scoring seeds | 0.329 | 0.233 | 0.135 | `reports/stress/summary.csv` |
+| Fast-lap case without the gust, worst deviation (m) | same 30 seeds | 0.095 | 0.063 | 0.048 | same |
 | 1.0 kg payload, normal path, 9 m/s gust, worst deviation (m) | 30 scoring seeds | 0.205 | 0.139 | 0.139 | `reports/payload/summary.csv` |
-| Headline stress case, designed for 0.8 x true mass, worst deviation (m) | 30 scoring seeds | 0.581 | 0.310 | 0.138 | `reports/model_error/summary.csv` |
-| Headline stress case, designed for 1.2 x true mass, worst deviation (m) | 30 scoring seeds | 0.368 | 0.192 | 0.161 | same |
-| Headline stress case, tuned with the same budget, worst deviation (m) | tuned on seeds 1 to 10, scored on the 30 scoring seeds | 0.128 | 0.082 | 0.082 | `reports/tuning/summary.csv` |
+| Fast-lap case, designed for 0.8 x true mass, worst deviation (m) | 30 scoring seeds | 0.581 | 0.310 | 0.138 | `reports/model_error/summary.csv` |
+| Fast-lap case, designed for 1.2 x true mass, worst deviation (m) | 30 scoring seeds | 0.368 | 0.192 | 0.161 | same |
+| Fast-lap case, tuned with the same budget, worst deviation (m) | tuned on seeds 1 to 10, scored on the 30 scoring seeds | 0.128 | 0.082 | 0.082 | `reports/tuning/summary.csv` |
 
 Settings for every row are in `config/` (`trajectory.json`, `wind.json`, `experiments.json`).
 
-**Ablation, allocation:** with prioritised desaturation (keep roll and pitch torque first, then collective thrust, then yaw) instead of plain clipping, the worst deviation on the headline case falls from 0.329 m to 0.237 m for the PID (paired difference -0.092 m, interval -0.108 to -0.077 m) and from 0.233 m to 0.133 m for the LQR (-0.100 m, -0.113 to -0.087 m), at no extra compute (`reports/desat/`).
+**Ablation, allocation:** with prioritised desaturation (keep roll and pitch torque first, then collective thrust, then yaw) instead of plain clipping, the worst deviation on the fast-lap case falls from 0.329 m to 0.237 m for the PID (paired difference -0.092 m, interval -0.108 to -0.077 m) and from 0.233 m to 0.133 m for the LQR (-0.100 m, -0.113 to -0.087 m), at no extra compute (`reports/desat/`).
+
 **Weak cases:** in still air, on the normal path at every gust strength and with every payload, the MPC gives exactly the LQR's flight at about 1.5 times its median compute (16 µs against 11 µs). On the fast laps it calls `quadprog` on 27 % of the steps, which takes 1.5 ms (median) each time. Designed for 1.2 times the true mass it calls it on 61 % of the steps.
 
 All tables and figures: [docs/06_results.md](docs/06_results.md). Every run, its settings and seeds: [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md).
 
 ## What changed along the way
 
-- A stress case was added. The plan was a gust sweep on the normal path. In the first smoke runs no motor reached its limit there, even in the strongest gust, so the MPC had nothing to do: with only rotor drag on the airframe, the gust's force is small next to the spare thrust. I added faster laps, with the lap time set by a rule so the path alone needs a fixed share of the motor limit. At the headline share every seed is also flown without the gust, so the gust's own effect stays visible ([D15](docs/DECISIONS.md)).
-- The scoring seeds were replaced. One smoke run flew seed 101 from the first scoring block, and I looked at that flight when choosing the headline share. That block (101 to 130) was retired before the final run; the scores use seeds 201 to 230 ([D12](docs/DECISIONS.md)).
-- A review before publishing changed the code. The PID added the gyroscopic torque twice, once in the shared feedforward and once in its own law; it now uses the shared feedforward only. The same review added the clipped-time score, a count of solver failures, a rule for flights that leave the path, turbulence spectrum tests, the pole table and a final run check ([D18](docs/DECISIONS.md)).
+- A stress case was added. The plan was a gust sweep on the normal path. In the first smoke runs no motor reached its limit there, even in the strongest gust, so the MPC had nothing to do: with only rotor drag on the airframe, the gust's force is small next to the spare thrust. I added faster laps, with the lap time set by a rule so the path alone needs a fixed share of the motor limit. On the fastest laps every seed is also flown without the gust, so the gust's own effect stays visible ([D15](docs/DECISIONS.md)).
+- The scoring seeds were replaced. The first two smoke runs flew seeds 101 and 102 from the first scoring block, and I looked at the seed 101 flight on the fast laps when choosing their speed. That block (101 to 130) was retired before the full run; the scores use seeds 201 to 230 ([D12](docs/DECISIONS.md)).
+- Reading the code against the documents before the full run found a bug. The PID added the gyroscopic torque twice, once in the shared feedforward and once in its own law; it now uses the shared feedforward only. The same pass added the clipped-time score, a count of solver failures, a rule for flights that leave the path, turbulence spectrum tests, the pole table and a final run check ([D18](docs/DECISIONS.md)).
 
 ## Quickstart
 
@@ -156,7 +156,7 @@ No recorded data: everything is simulated. The vehicle parameters come from PX4'
 - Every controller gets the true full state with no sensor noise or estimation delay; a real vehicle would see both.
 - One vehicle, one path and one gust shape. The gust always starts at the same time and from the same direction relative to the path.
 - Only rotor drag acts on the airframe (no body drag), so the gust's force is modest. The gust-free control shows how much of the error the gust adds.
-- The LQR and MPC use one model linearised at hover. On the headline fast laps the reference tilts the vehicle up to 40 degrees (`reports/stress/periods.csv`), so part of any gap to the PID comes from model error, not from the motor limits.
+- The LQR and MPC use one model linearised at hover. On the fast laps the reference tilts the vehicle up to 40 degrees (`reports/stress/periods.csv`), where that model is least accurate. This error works against the LQR and MPC; the PID's attitude loop needs no linearisation.
 - The turbulence is frozen and carried at the mean wind speed (3 m/s), so its slow components change over about the length of one flight and act mostly as an offset that differs from seed to seed.
 - Compute times are MATLAB on a shared cloud machine and include MATLAB's call overhead; they rank the controllers but say nothing about a flight controller's microprocessor.
 - **Next:** a body-drag sensitivity study; LQR and MPC relinearised along the reference; a noisy state estimate in the loop; an own fixed-iteration QP solver, then C code timed on embedded hardware; a random gust start time and direction.
