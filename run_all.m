@@ -18,12 +18,17 @@ function run_all(mode, opts)
 %
 %   Each step is resumable: when it finishes it writes a marker
 %   (reports/state/<mode>/<step>.json) holding a hash of the code and configs, and a later
-%   run skips a step whose marker matches. The gust experiment also resumes flight by
-%   flight. reports/logs/progress_<mode>.csv gets one row per step with its status and
-%   duration; reports/logs/run_<mode>.txt keeps the full log.
+%   run skips a step whose marker matches. After a failed step the later ones still run but
+%   leave no marker, so the next call repeats them with complete tables. The experiments
+%   also resume flight by flight, but only from flights made by the same flight code and
+%   settings: after a change to either, or in a fresh copy of the repository, every flight
+%   is flown again (quadwind.util.keep_flights). reports/logs/progress_<mode>.csv gets one
+%   row per step with its status and duration; reports/logs/run_<mode>.txt keeps the full
+%   log.
 %
 %   Options (name-value):
-%     'force'       cell of step names to run again ({'all'} for every step)
+%     'force'       cell of step names to run again, flights included ({'all'} for every
+%                   step)
 %     'checkpoint'  folder that keeps a copy of finished results, so a new session with a
 %                   fresh copy of the code continues from there; 'auto' (default) uses
 %                   /MATLAB Drive/qwt_ckpt in MATLAB Online and none elsewhere; '' is off
@@ -35,12 +40,18 @@ arguments
 end
 root = fileparts(mfilename('fullpath'));
 addpath(fullfile(root, 'src'), fullfile(root, 'experiments'), fullfile(root, 'design'));
-ckpt = opts.checkpoint;
-if strcmp(ckpt, 'auto')
-    ckpt = '';
+codeHash = quadwind.util.code_hash(root, 'all');
+flightHash = quadwind.util.code_hash(root, 'flights');
+zipFolder = opts.checkpoint;
+if strcmp(zipFolder, 'auto')
+    zipFolder = '';
     if quadwind.util.online()
-        ckpt = fullfile('/MATLAB Drive', 'qwt_ckpt', mode);
+        zipFolder = fullfile('/MATLAB Drive', 'qwt_ckpt');
     end
+end
+ckpt = '';
+if ~isempty(zipFolder)
+    ckpt = fullfile(zipFolder, mode, flightHash(1:12));
 end
 setappdata(0, 'quadwind_checkpoint', ckpt);
 restored = quadwind.util.checkpoint_restore(ckpt);
@@ -54,9 +65,9 @@ else
 end
 logDir = fullfile(root, 'reports', 'logs');
 stateDir = fullfile(root, 'reports', 'state', mode);
-for folder = {outRoot, logDir, stateDir}
-    if ~isfolder(folder{1})
-        mkdir(folder{1});
+for item = {outRoot, logDir, stateDir}
+    if ~isfolder(item{1})
+        mkdir(item{1});
     end
 end
 diary(fullfile(logDir, ['run_', mode, '.txt']));
@@ -66,20 +77,30 @@ fprintf('\n=== run_all(''%s'') started %s, MATLAB %s, 1 computation thread ===\n
 if restored > 0
     fprintf('restored %d files from the checkpoint folder\n', restored);
 end
-codeHash = code_hash(root);
-fprintf('code and config hash %s\n', codeHash(1:16));
+fprintf('code and config hash %s, flight code and settings %s\n', codeHash(1:16), ...
+    flightHash(1:12));
 
 C = quadwind.util.config();
 steps = {'design', 'tests', 'calm', 'gust', 'stress', 'payload', 'desat', 'model_error', ...
-    'tuning', 'compute', 'figures', 'pack'};
-ctx = struct('root', root, 'outRoot', outRoot, 'mode', mode, 'C', C, 'payload', NaN);
+    'mass_desat', 'tuning', 'gust_timing', 'many_seeds', 'compute', 'figures', 'pack'};
+flightSteps = struct('gust', 'gust_sweep', 'stress', 'stress', 'payload', 'payload', ...
+    'desat', 'desat', 'model_error', 'model_error', 'tuning', 'tuning', ...
+    'mass_desat', 'mass_desat', 'gust_timing', 'gust_timing', ...
+    'many_seeds', 'many_seeds');
+ctx = struct('root', root, 'outRoot', outRoot, 'mode', mode, 'C', C, 'payload', NaN, ...
+    'zipFolder', zipFolder);
 ctx.failed = {};
 ctx.checkPassed = false;
 for i = 1:numel(steps)
     name = steps{i};
     marker = fullfile(stateDir, [name, '.json']);
+    savedMarker = '';
+    if ~isempty(ckpt)
+        savedMarker = fullfile(ckpt, relative(root, marker));
+    end
     forced = any(strcmp(opts.force, name)) || any(strcmp(opts.force, 'all'));
-    if ~forced && ~strcmp(name, 'pack') && is_done(marker, codeHash)
+    if ~forced && ~strcmp(name, 'pack') && ...
+            quadwind.util.step_marker('done', marker, savedMarker, codeHash)
         fprintf('--- %s: done earlier with the same code, skipped\n', name);
         ctx = after_skip(name, ctx);
         log_progress(logDir, mode, name, 'skipped', 0, '');
@@ -88,10 +109,27 @@ for i = 1:numel(steps)
     fprintf('--- %s: started\n', name);
     started = tic;
     try
+        quadwind.util.step_marker('clear', marker, savedMarker);
+        if isfield(flightSteps, name)
+            stamp = fullfile(stateDir, ['flights_', name, '.json']);
+            folder = fullfile(outRoot, flightSteps.(name));
+            saved = '';
+            if ~isempty(ckpt)
+                saved = fullfile(ckpt, relative(root, folder));
+            end
+            kept = quadwind.util.keep_flights(folder, stamp, flightHash, forced, saved);
+            quadwind.util.checkpoint(relative(root, stamp));
+            if kept
+                fprintf('going on from the flights this code has already flown\n');
+            end
+        end
         ctx = run_step(name, ctx);
         elapsed = toc(started);
-        write_marker(marker, codeHash, mode);
-        quadwind.util.checkpoint(relative(root, marker));
+        if quadwind.util.step_marker('write', marker, savedMarker, codeHash, mode, ctx.failed)
+            quadwind.util.checkpoint(relative(root, marker));
+        else
+            fprintf('an earlier step failed: this step runs again next time\n');
+        end
         log_progress(logDir, mode, name, 'done', elapsed, '');
         fprintf('--- %s: done in %.1f s\n', name, elapsed);
     catch err
@@ -181,6 +219,12 @@ switch name
         e6_model_error(ctx.outRoot, C, ctx.payload, C.experiments.model_error.mass_factors, ...
             scoring_seeds(ctx));
         checkpoint_folder(ctx, 'model_error');
+    case 'mass_desat'
+        ctx = ensure_payload(ctx);
+        factors = C.experiments.model_error.mass_factors;
+        e10_mass_desat(ctx.outRoot, C, ctx.payload, factors(factors ~= 1), ...
+            scoring_seeds(ctx));
+        checkpoint_folder(ctx, 'mass_desat');
     case 'tuning'
         ctx = ensure_payload(ctx);
         X = C.experiments.tuning;
@@ -192,6 +236,19 @@ switch name
                 scoring_seeds(ctx));
         end
         checkpoint_folder(ctx, 'tuning');
+    case 'gust_timing'
+        ctx = ensure_payload(ctx);
+        e11_gust_timing(ctx.outRoot, C, ctx.payload, scoring_seeds(ctx));
+        checkpoint_folder(ctx, 'gust_timing');
+    case 'many_seeds'
+        ctx = ensure_payload(ctx);
+        X = C.experiments.many_seeds;
+        seeds = X.first_seed + (0:X.count - 1);
+        if strcmp(ctx.mode, 'quick')
+            seeds = C.wind.seeds.tuning(1:2);
+        end
+        e9_many_seeds(ctx.outRoot, C, ctx.payload, seeds);
+        checkpoint_folder(ctx, 'many_seeds');
     case 'compute'
         ctx = ensure_payload(ctx);
         seeds = scoring_seeds(ctx);
@@ -311,10 +368,12 @@ zipFile = fullfile(ctx.root, ['qwt_', ctx.mode, '_results.zip']);
 zip(zipFile, paths, ctx.root);
 info = dir(zipFile);
 fprintf('packed %d files into %s (%.0f KB)\n', numel(paths), zipFile, info.bytes / 1024);
-ckpt = getappdata(0, 'quadwind_checkpoint');
-if ~isempty(ckpt)
-    copyfile(zipFile, fullfile(fileparts(ckpt), ['qwt_', ctx.mode, '_results.zip']), 'f');
-    fprintf('copied the zip to %s\n', fileparts(ckpt));
+if ~isempty(ctx.zipFolder)
+    if ~isfolder(ctx.zipFolder)
+        mkdir(ctx.zipFolder);
+    end
+    copyfile(zipFile, fullfile(ctx.zipFolder, ['qwt_', ctx.mode, '_results.zip']), 'f');
+    fprintf('copied the zip to %s\n', ctx.zipFolder);
 end
 end
 
@@ -331,9 +390,13 @@ need = {'design/design_table.csv', 'design/closed_loop_poles.csv', ...
     'stress/gust_effect.csv', 'stress/gust_added_pairs.csv', 'stress/metrics_vs_share.png', ...
     'stress/gust_effect.png', 'payload/summary.csv', 'payload/pairs.csv', ...
     'payload/metrics_vs_payload.png', 'desat/summary.csv', 'desat/pairs.csv', ...
+    'desat/against_rule_mpc.csv', 'tuning/against_rule_mpc.csv', ...
     'desat/ablation.png', 'model_error/summary.csv', 'model_error/pairs.csv', ...
     'model_error/mass_error.png', 'tuning/summary.csv', 'tuning/pairs.csv', ...
-    'tuning/tuned_vs_rule.png', 'compute/compute.csv', 'compute/timing.png'};
+    'tuning/tuned_vs_rule.png', 'many_seeds/summary.csv', 'compute/compute.csv', ...
+    'gust_timing/summary.csv', 'gust_timing/pairs.csv', ...
+    'mass_desat/summary.csv', 'mass_desat/against_mpc.csv', 'compute/limiting.csv', ...
+    'compute/timing.png'};
 present = cellfun(@(f) isfile(fullfile(out, f)), need);
 checks(end + 1, :) = {all(present), sprintf('%d expected tables and figures exist%s', ...
     numel(need), missing_text(need(~present)))};
@@ -402,35 +465,6 @@ s = '';
 if ~isempty(names)
     s = [' (missing or failed: ', strjoin(names, ', '), ')'];
 end
-end
-
-function h = code_hash(root)
-files = [dir(fullfile(root, 'src', '**', '*.m')); dir(fullfile(root, 'experiments', '*.m')); ...
-    dir(fullfile(root, 'design', '*.m')); dir(fullfile(root, 'config', '*.json')); ...
-    dir(fullfile(root, 'tests', '*.m')); dir(fullfile(root, 'run_all.m'))];
-parts = cell(numel(files), 1);
-for i = 1:numel(files)
-    file = fullfile(files(i).folder, files(i).name);
-    parts{i} = [relative(root, file), ':', quadwind.util.sha256_file(file)];
-end
-parts = sort(strrep(parts, '\', '/'));
-h = quadwind.util.sha256_bytes(uint8(strjoin(parts, newline)));
-end
-
-function tf = is_done(marker, codeHash)
-tf = false;
-if isfile(marker)
-    m = quadwind.util.read_json(marker);
-    tf = isfield(m, 'code_hash') && strcmp(m.code_hash, codeHash);
-end
-end
-
-function write_marker(marker, codeHash, mode)
-m = struct('code_hash', codeHash, 'mode', mode, 'finished', ...
-    char(datetime('now', 'Format', 'yyyy-MM-dd HH:mm:ss')));
-fid = fopen(marker, 'w');
-fprintf(fid, '%s', jsonencode(m));
-fclose(fid);
 end
 
 function log_progress(logDir, mode, step, status, seconds, message)
