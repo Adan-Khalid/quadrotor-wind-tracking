@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "Quadrotor Trajectory Tracking in Wind"
 type: software
+version: 1.0.0
+date-released: 2026-12-31
 authors:
   - family-names: Khalid
     given-names: Adan
