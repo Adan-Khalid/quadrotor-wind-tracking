@@ -8,7 +8,7 @@ function make_readme_assets(outDir, C, payload, seed, assetDir)
 %   3D, quadwind.report.animate_flights) and social-preview.png (1280 x 640: the MPC
 %   drone at its steepest tilt in the gust with the MPC and LQR tracks, over a photo of a
 %   hilltop, with the title and the headline worst deviations read from
-%   outDir/stress/summary.csv).
+%   outDir/gust_timing/summary.csv).
 %   The pictures start from third-party files listed in config/visuals.json and fetched
 %   into tempdir (quadwind.report.visual_resources): PX4's x500 simulator model, drawn at
 %   each logged position and attitude, a photo of grass seen from above as the ground,
@@ -39,33 +39,34 @@ quadwind.report.plot_flights(logs, fullfile(assetDir, 'hero.png'), ...
     'turbulence seed %d'], 100 * F.share, amp, seed), window, F.V.fMax, ...
     'gustDir', W.gustDir, 'gustLabel', sprintf('Gust up to %g m/s', amp));
 quadwind.report.animate_flights(logs, W, fullfile(assetDir, 'flight.gif'), F.V, look);
-[worst, nSeeds] = headline_worst(outDir, C);
-social_preview(logs, G, fullfile(assetDir, 'social-preview.png'), worst, nSeeds, models(3), ...
-    R.sky, C.visuals.sky.crop_px);
+[worst, nStarts] = headline_worst(outDir, C);
+social_preview(logs, G, fullfile(assetDir, 'social-preview.png'), worst, nStarts, models(3), ...
+    R.sky, C.visuals.sky.crop_px, payload);
 end
 
-function [v, nSeeds] = headline_worst(outDir, C)
-%HEADLINE_WORST  Mean worst gust deviation per controller in the headline stress case.
-file = fullfile(outDir, 'stress', 'summary.csv');
-v = nan(1, 3);
-nSeeds = 0;
+function [v, nStarts] = headline_worst(outDir, C)
+%HEADLINE_WORST  Mean worst gust deviation on the fast laps with the gust's start spread over
+%   one lap (E11, the direction of the other experiments): PID, LQR and MPC, then the LQR
+%   with prioritised desaturation. nStarts is the number of start times averaged, one per seed.
+file = fullfile(outDir, 'gust_timing', 'summary.csv');
+v = nan(1, 4);
+nStarts = 0;
 if ~isfile(file)
     return
 end
 T = readtable(file, 'TextType', 'char');
-T = T(abs(T.target_share - C.trajectory.stress.headline_share) < 1e-9 & ...
-    T.gust_m_per_s == C.wind.gust.headline_amplitude_m_per_s, :);
-keys = {'pid', 'lqr', 'mpc'};
-for i = 1:3
-    r = T(strcmp(T.controller, keys{i}), :);
+T = T(T.toward_deg == C.wind.gust.toward_deg_from_east, :);
+keys = {'pid clip', 'lqr clip', 'mpc', 'lqr desat'};
+for i = 1:numel(keys)
+    r = T(strcmp(T.design, keys{i}), :);
     if ~isempty(r)
         v(i) = r.mean_worst_gust_m(1);
-        nSeeds = r.seeds(1);
+        nStarts = r.seeds(1) - r.diverged(1);
     end
 end
 end
 
-function social_preview(logs, G, file, worst, nSeeds, model, skyFile, crop)
+function social_preview(logs, G, file, worst, nStarts, model, skyFile, crop, payload)
 %SOCIAL_PREVIEW  1280 x 640 picture: the x500 in the gust over a hilltop photo, the title
 %   and the headline result. The photo is darkened towards the left for the text.
 S = quadwind.report.style();
@@ -124,7 +125,7 @@ axis(txt, 'off');
 xlim(txt, [0, 1]);
 ylim(txt, [0, 1]);
 pale = [0.86, 0.89, 0.93];
-text(txt, 0, 1, 'MATLAB simulation of the PX4 x500 quadrotor', 'FontSize', 12, ...
+text(txt, 0, 1, sprintf('MATLAB simulation, PX4 x500, %g kg payload', payload), 'FontSize', 12, ...
     'Color', pale, 'VerticalAlignment', 'top');
 text(txt, 0, 0.92, {'Quadrotor trajectory', 'tracking in wind'}, 'FontSize', 30, ...
     'FontWeight', 'bold', 'Color', [1, 1, 1], 'VerticalAlignment', 'top');
@@ -132,7 +133,7 @@ text(txt, 0, 0.6, {'Cascaded PID, LQR and an MPC that knows', ...
     'the motor thrust limits, on fast laps', sprintf('through a %g m/s gust', amp)}, ...
     'FontSize', 15, 'Color', pale, 'VerticalAlignment', 'top');
 if all(isfinite(worst))
-    headline(txt, S, worst, nSeeds, amp, pale);
+    headline(txt, S, worst, nStarts, amp, pale);
 end
 credit = axes(fig, 'Position', [0, 0, 1, 1], 'Color', 'none');
 axis(credit, 'off');
@@ -165,7 +166,7 @@ axis(bg, 'off');
 bg.HandleVisibility = 'off';
 end
 
-function headline(ax, S, worst, nSeeds, amp, pale)
+function headline(ax, S, worst, nStarts, amp, pale)
 %HEADLINE  The one result shown: the MPC's worst deviation in the gust, the others below.
 mpc = 0.45 * S.ctrl(3).color + 0.55 * [1, 1, 1];
 number = text(ax, 0, 0.29, sprintf('%.2f m', worst(3)), 'FontSize', 44, ...
@@ -173,8 +174,9 @@ number = text(ax, 0, 0.29, sprintf('%.2f m', worst(3)), 'FontSize', 44, ...
 e = number.Extent;
 text(ax, e(1) + e(3) + 0.03, 0.29, {'MPC worst deviation', sprintf('in the %g m/s gust', amp)}, ...
     'FontSize', 15, 'Color', [1, 1, 1]);
-text(ax, 0, 0.13, {sprintf('LQR %.2f m, PID %.2f m (same design rules,', worst(2), ...
-    worst(1)), sprintf('mean of %d turbulence seeds)', nSeeds)}, 'FontSize', 14, 'Color', pale);
+text(ax, 0, 0.13, {sprintf('LQR %.2f m, or %.2f m with a better limiter,', worst(2), worst(4)), ...
+    sprintf('PID %.2f m (means over %d gust start times)', worst(1), nStarts)}, ...
+    'FontSize', 14, 'Color', pale);
 end
 
 function k = steepest_bank(L, t, G)

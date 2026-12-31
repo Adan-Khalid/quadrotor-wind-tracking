@@ -172,10 +172,13 @@ tOn = t(find(inGust, 1, 'first'));
 tOff = t(find(inGust, 1, 'last'));
 if ~isempty(tOn)
     patch(axT, [tOn, tOff, tOff, tOn], [0.1, 0.1, 0.9, 0.9], S.gust, 'EdgeColor', 'none');
-    text(axT, (tOn + tOff) / 2, 0.5, 'gust', 'Color', S.tick, 'FontSize', S.font - 1, ...
-        'HorizontalAlignment', 'center');
 end
 plot(axT, [0, t(end)], [0.5, 0.5], '-', 'Color', S.muted, 'LineWidth', 1.2);
+if ~isempty(tOn)
+    % Beside the bar, not in it, so the marker does not cover the word during the gust.
+    text(axT, tOn - 0.01 * t(end), 0.5, 'gust', 'Color', S.tick, 'FontSize', S.font - 1, ...
+        'HorizontalAlignment', 'right', 'BackgroundColor', S.surface, 'Margin', 1);
+end
 marker = plot(axT, 0, 0.5, 'o', 'MarkerSize', 8, 'MarkerFaceColor', S.text, ...
     'MarkerEdgeColor', S.surface);
 timeText = text(axT, -0.02 * t(end), 0.5, '', 'Color', S.text, ...
