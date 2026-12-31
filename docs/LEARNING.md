@@ -1,6 +1,6 @@
 # Learning notes
 
-One section per module I wrote by hand: what it does, the maths in short (the full equations are in [01_theory.md](01_theory.md)), why I built it this way, what I decided against, and three questions with short answers.
+One section per core module: what it does, the maths in short (the full equations are in [01_theory.md](01_theory.md)), why I built it this way, what I decided against, and three questions with short answers.
 
 ## 1. Rigid-body dynamics and motors (`+vehicle`, `+sim`)
 
@@ -53,7 +53,7 @@ One section per module I wrote by hand: what it does, the maths in short (the fu
 
 ### Questions and short answers
 
-1. **Why must the inner loop be faster?** The position loop assumes the attitude follows its command almost at once. With the attitude six times faster, the inner loop barely moves the outer loop's poles.
+1. **Why must the inner loop be faster?** The position loop assumes the attitude follows its command almost at once. Six times faster is only just enough here. The lateral position pair was placed at 2 rad/s (damping 0.9) and the attitude pair at 12 rad/s (damping 0.8), each on its own loop; closed together on the hover model they become real poles at 1.45 and 11.1 rad/s and an oscillating pair at 6.1 rad/s with damping 0.60 (`reports/design/closed_loop_poles.csv`).
 2. **What does the PID do when a motor saturates?** Nothing special: the clipped motor no longer delivers the torque the loop asked for, and the PID does not know. Its integral is frozen so it does not wind up, and the desaturation experiment tests whether a smarter allocation helps.
 3. **Where does the feedforward enter?** The reference acceleration in the position loop, the reference body rates in the attitude loop and the reference torque in the rate loop. All three controllers get the same feedforward, so the feedback is what is compared.
 
@@ -93,7 +93,7 @@ One section per module I wrote by hand: what it does, the maths in short (the fu
 
 1. **Why does the MPC equal the LQR when no bound is active?** With the Riccati solution as terminal cost, the cost of the remaining infinite horizon is exactly accounted for, so the best first move is the LQR's.
 2. **Why compute the unconstrained answer first?** Most steps need no limit, and then the answer is one matrix-vector product. The compute experiment reports times with and without `quadprog` separately.
-3. **Where does its advantage come from?** It sees the limits over the next 0.2 s, including where the path itself will need the most thrust, and redistributes the motor thrusts so the roll and pitch torques it needs are actually delivered, instead of having one motor clipped.
+3. **Where does its advantage come from?** It sees the limits over the next 0.2 s, including where the path itself will need the most thrust, and redistributes the motor thrusts so the roll and pitch torques it needs are actually delivered, instead of having one motor clipped. The LQR with prioritised desaturation has no look-ahead and comes out level with it, so the gain seen here comes from delivering those torques, not from looking ahead.
 
 ## 6. Wind model (`+wind`)
 
@@ -107,7 +107,7 @@ One section per module I wrote by hand: what it does, the maths in short (the fu
 
 **Checks** (`tests/TestWind.m`). Besides the stationary variance and the spread of generated vertical turbulence, two tests check the spectrum itself. `drydenFiltersFollowTheMilSpectra` checks that `|H(j omega)|^2` of each shaping filter equals the one-sided MIL-F-8785C spectrum per rad/s at nine frequencies from 0.01 to 100 times `V / L`, to a relative tolerance of 1e-9 (this holds because the driving noise has intensity `pi`). `generatedTurbulenceHasTheMilSpectrum` generates 300 segments of 120 s of vertical turbulence, averages their periodograms, scaled to a one-sided spectrum per rad/s, and checks the mean in three frequency bands around `V / L_w` (0.3 to 1, 1 to 3 and 3 to 10 times it) against the formula, within 20 %.
 
-**Design choice.** A deterministic gust so every controller meets the same worst case, plus seeded random turbulence so results come with confidence intervals over seeds.
+**Design choice.** A deterministic gust so every controller meets the same gust, plus seeded random turbulence so results come with confidence intervals over seeds.
 
 **Alternatives I rejected.**
 - The von Karman spectrum: closer to measured turbulence, but not rational, so it needs approximate filters. Dryden filters are exact in state space and easy to test.

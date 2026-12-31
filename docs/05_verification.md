@@ -1,6 +1,6 @@
 # 5. Verification
 
-Known-truth checks first: each block is tested against an answer that does not come from the code under test. The tests are in `tests/` (`matlab.unittest`) and run with every `run_all` and on every push.
+Known-truth checks first: the vehicle, wind, path, controllers, limits, scores and figure helpers are tested against answers that do not come from the code under test. The experiment scripts themselves are covered by the run check only. The tests are in `tests/` (`matlab.unittest`) and run with every `run_all` and on every push.
 
 | Test class | Test | Known truth it checks |
 | --- | --- | --- |
@@ -30,6 +30,13 @@ Known-truth checks first: each block is tested against an answer that does not c
 | | mpcKeepsEveryMotorInsideItsRange | every MPC command stays within `[0, f_max]` when bounds are active |
 | | everyControllerRecoversToHover | from 0.3 m east and 0.2 m low, each controller returns to within 5 cm of hover in 6 s |
 | | desaturationKeepsPriorities | the desaturation keeps roll and pitch torque before yaw and always lands inside the range |
+| TestMetrics | scoreUsesItsOwnTimeWindows | the scores of a ten-step flight worked out by hand |
+| | pairedIntervalOfEqualDifferencesIsAPoint, pairedIntervalHasTheWidthOfTheStandardError | the bootstrap interval is a point for equal differences, and close to 1.96 standard errors for 1 to 100 |
+| | wilsonIntervalMatchesKnownValues | the interval of a share for 5 of 10 and 0 of 300 |
+| | flightMarksLimitsAndCutsAndFreezesTheIntegral | five known motor commands give the known limit and cut marks, and the integral stands still at a limit |
+| TestResume | freshCopyFliesEverythingAgain, interruptedRunGoesOn, changedCodeOrForceFliesAgain, tableMissingFromTheCheckpointIsNotOurs | saved flights are deleted or kept as they should be |
+| | stepAfterAFailedOneIsNotMarkedDone, startingAStepRemovesItsMarkerAndTheSavedCopy | a step that may have read incomplete tables, or was interrupted, runs again |
+| | settingsChangeTheFlightHashAndDrawingDoesNot | which files decide whether flights are flown again |
 | TestReport | resizeGivesTheExactSize, resizeKeepsAFlatColour, paletteFitsAGifAndHoldsTheStyleColours, paletteKeepsExtraColours, poseMatrixPlacesAndFlattensTheModel, spinAndArrowMatrices | the figure helpers that need no display |
 | TestReport | digestsMatchKnownValues, colladaReaderAppliesNodesUnitAndMaterials, sdfPoseTurnsRollThenPitchThenYaw, sdfModelPlacesEveryVisual | the file hashes (against known MD5, SHA-256 and git values) and the readers of the simulator model's files, on small files the tests write: nested node transforms, units, up axis, material colours and textures, pose order, mesh scale and which parts turn with which rotor |
 

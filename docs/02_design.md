@@ -10,7 +10,7 @@ Every number in this step comes from `design/design_calculations.m`, which reads
 
 ## 2.2 Payload choice (DECISIONS D3)
 
-For each payload in `config/vehicle.json`, the script computes the peak collective thrust the calm figure of eight needs (`m |a + g e_z| + k_d |v_xy|` at the worst point) as a share of `4 f_max`. The headline payload is the heaviest one with that share below 0.9, so the calm flight leaves at least 10 % for the controllers and the gust is what pushes the motors to their limits.
+For each payload in `config/vehicle.json`, the script computes the peak collective thrust the calm figure of eight needs (`m |a + g e_z| + k_d |v_xy|` at the worst point) as a share of `4 f_max`. The headline payload is the heaviest one with that share below 0.9, so the calm flight leaves at least 10 % for the controllers. The idea was that the gust would then push the motors to their limits; the runs showed that on the normal path it does not, which is why the fast laps were added (DECISIONS D15).
 
 ## 2.3 Trajectory
 
