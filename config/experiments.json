@@ -18,6 +18,17 @@
     "path": "headline stress case, headline gust",
     "meaning": "controllers and feedforward designed for factor x the true total mass; inertia unchanged"
   },
+  "many_seeds": {
+    "first_seed": 1001,
+    "count": 300,
+    "large_error_m": 1.0,
+    "path": "headline stress case, headline gust, rule-based designs"
+  },
+  "gust_timing": {
+    "toward_deg_from_east": [90, 0, 270, 180],
+    "start": "spread evenly over one lap, one start per seed; the last start leaves 3 s after the gust",
+    "path": "headline stress case, headline gust, rule-based and tuned designs"
+  },
   "tuning": {
     "evaluations": 16,
     "quick_evaluations": 2,

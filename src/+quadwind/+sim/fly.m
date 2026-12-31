@@ -12,8 +12,9 @@ function log = fly(c, V, R, W, opts)
 %   limiting), fOut (after), sat (any motor command at a limit), clip (a command outside
 %   [0, f_max] had to be cut), qp (MPC used quadprog), qpFail (quadprog ran and returned
 %   no solution, so the clipped unconstrained plan was used), compute (s, controller call
-%   only); plus fMax (N), diverged (true if the error passed
-%   opts.divergeAt metres or the state stopped being finite) and steps.
+%   only), limiting (s, the clipping or desaturation after it); plus fMax (N), diverged
+%   (true if the error passed opts.divergeAt metres or the state stopped being finite)
+%   and steps.
 arguments
     c (1, 1) struct
     V (1, 1) struct
@@ -50,6 +51,7 @@ log.clip = false(1, n);
 log.qp = false(1, n);
 log.qpFail = false(1, n);
 log.compute = nan(1, n);
+log.limiting = nan(1, n);
 log.diverged = false;
 log.fMax = V.fMax;
 log.steps = n;
@@ -59,11 +61,13 @@ for k = 1:n
     started = tic;
     [fCmd, cs, info] = c.step(cs, x, R, k);
     log.compute(k) = toc(started);
+    started = tic;
     if opts.desaturate
         fOut = quadwind.ctrl.desaturate(fCmd, V);
     else
         fOut = min(max(fCmd, 0), V.fMax);
     end
+    log.limiting(k) = toc(started);
     sat = any(fCmd <= tol | fCmd >= V.fMax - tol);
     if ~sat
         cs.z = cs.z + Ts * (x(1:3) - R.p(:, k));

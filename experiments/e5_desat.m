@@ -5,7 +5,8 @@ function T = e5_desat(outDir, C, payload, seeds)
 %   and once with quadwind.ctrl.desaturate (roll and pitch first, then thrust, then yaw).
 %   This asks whether a better allocator gives PID and LQR most of what the MPC gains
 %   from knowing the limits. Writes outDir/desat/flights.csv (resumable), summary.csv
-%   and pairs.csv (desat minus clip, per controller).
+%   pairs.csv (desat minus clip, per controller) and against_rule_mpc.csv (each design with
+%   desaturation minus the rule-based MPC of the stress experiment, same seeds).
 folder = fullfile(outDir, 'desat');
 if ~isfolder(folder)
     mkdir(folder);
@@ -47,4 +48,7 @@ writetable(T, fullfile(folder, 'summary.csv'));
 P = paired_table(done, 'controller', 'allocation', {{'desat', 'clip'}}, ...
     {'rmse_m', 'worst_gust_m', 'sat_share'}, C.experiments.bootstrap);
 writetable(P, fullfile(folder, 'pairs.csv'));
+D = done(strcmp(done.allocation, 'desat'), :);
+against_rule_mpc(outDir, C, D, strcat(D.controller, {' desat'}), ...
+    fullfile(folder, 'against_rule_mpc.csv'));
 end

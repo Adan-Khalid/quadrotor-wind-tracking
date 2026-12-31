@@ -8,7 +8,8 @@ function T = e7_tuning(outDir, C, payload, nEval, tuneSeeds, scoreSeeds)
 %   through the headline gust on every tuning seed; the cost is the mean of RMSE plus
 %   worst gust deviation (a flight that leaves the path costs 1000). The best candidate
 %   of each controller is then flown on scoreSeeds. Writes outDir/tuning/evals.csv
-%   (resumable), best.csv, flights.csv (resumable), summary.csv and pairs.csv.
+%   (resumable), best.csv, flights.csv (resumable), summary.csv, pairs.csv and
+%   against_rule_mpc.csv (each tuned design minus the rule-based MPC, same seeds).
 folder = fullfile(outDir, 'tuning');
 if ~isfolder(folder)
     mkdir(folder);
@@ -101,4 +102,6 @@ done.scenario = repmat({'tuned'}, height(done), 1);
 P = paired_table(done, 'scenario', 'controller', C.experiments.bootstrap.pairs, ...
     {'rmse_m', 'worst_gust_m', 'sat_share'}, C.experiments.bootstrap);
 writetable(P, fullfile(folder, 'pairs.csv'));
+against_rule_mpc(outDir, C, done, strcat(done.controller, {' tuned'}), ...
+    fullfile(folder, 'against_rule_mpc.csv'));
 end
